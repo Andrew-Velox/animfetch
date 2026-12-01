@@ -17,6 +17,7 @@ use crate::color::{RESET, Rgb};
 use crate::config::Config;
 use crate::fetch::{Item, Live};
 use crate::layout::{Fetch, Layout};
+use crate::pin;
 use crate::render::{self, Pane};
 use crate::term;
 
@@ -372,12 +373,21 @@ fn list(
 pub struct Screen {
     /// What undoes the recolouring, for a list that does any.
     restore: Option<String>,
+    /// The terminal's other splits, out of the way: a pin's art has a split of
+    /// its own, and a second fetch below it is not wanted. Dropped after the
+    /// screen is given back, which is when they return.
+    _alone: Option<pin::Zoomed>,
 }
 
 impl Screen {
     fn enter(restore: Option<String>) -> io::Result<Self> {
+        // First, so everything below is sized for the whole terminal.
+        let alone = pin::Zoomed::new();
         terminal::enable_raw_mode()?;
-        let screen = Self { restore };
+        let screen = Self {
+            restore,
+            _alone: alone,
+        };
         let mut out = io::stdout();
         if screen.restore.is_some() {
             write!(out, "{PUSH_COLOURS}")?;
