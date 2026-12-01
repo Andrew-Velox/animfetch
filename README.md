@@ -17,7 +17,7 @@ macOS.
 
 </div>
 
-![animfetch running with a pinned fetch above a working shell](.github/assets/animfetch-demo.gif)
+https://github.com/user-attachments/assets/daf9703f-69a7-4042-9893-5ba3943dcefd
 
 ## Animations
 
