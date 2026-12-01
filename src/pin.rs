@@ -162,9 +162,10 @@ pub fn start(
     let own = match own {
         Some(shell) => {
             let want = shared.pane_h as u16 + 1;
-            match split::open(shell, want, rows, &pid_file).and_then(|own| {
+            let colours = colours.filter(|_| fetch.cfg.color).unwrap_or_default();
+            match split::open(shell, want, rows, &pid_file, colours).and_then(|own| {
                 std::fs::write(&split_file, own.windows.record())?;
-                adopt(&own, colours.filter(|_| fetch.cfg.color))?;
+                adopt(&own)?;
                 Ok(own)
             }) {
                 Ok(own) => Some(own),
@@ -208,16 +209,12 @@ pub fn start(
 }
 
 /// Make a new split what is drawn on.
-fn adopt(own: &split::Opened, colours: Option<&str>) -> io::Result<()> {
+fn adopt(own: &split::Opened) -> io::Result<()> {
     // Everything drawn from here on goes to the split. Standard input stays the
     // shell's terminal, which is how the shell is watched.
     // SAFETY: both descriptors are open, and ours.
     if unsafe { libc::dup2(own.tty.as_raw_fd(), libc::STDOUT_FILENO) } < 0 {
         return Err(io::Error::last_os_error());
-    }
-    // The new split has none of the theme's colours yet.
-    if let Some(colours) = colours {
-        io::stdout().write_all(colours.as_bytes())?;
     }
     Ok(())
 }
@@ -273,6 +270,7 @@ fn end_owner(out: &mut impl Write) -> io::Result<Option<Ended>> {
     {
         // Closed here and now, so a pin that follows finds the room free.
         windows.close();
+        split::sweep(&pid_path()?, pid);
         let _ = std::fs::remove_file(record);
         return Ok(Some(Ended {
             pid,
