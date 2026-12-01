@@ -261,6 +261,29 @@ fn layout_of(listing: &str) -> Option<&str> {
     after.trim_start().strip_prefix('"')?.split('"').next()
 }
 
+/// Give the whole of the shell's tab to the shell's window, which hides the
+/// art's split without closing it. Fails where the layout that does so is not
+/// enabled. Waits for the window to have its new size, as what is shown in it
+/// next is sized by that.
+pub fn zoom(shell: u32) -> io::Result<()> {
+    let before = term::size();
+    let payload = format!(r#"{{"layout":"stack","match":"window_id:{shell}"}}"#);
+    remote("goto-layout", &payload)?;
+
+    let deadline = Instant::now() + Duration::from_millis(100);
+    while term::size() == before && Instant::now() < deadline {
+        std::thread::sleep(LOOK_AGAIN);
+    }
+    Ok(())
+}
+
+/// Bring the art's split back, as it was: kitty keeps the arrangement of a
+/// layout while another is in use.
+pub fn unzoom(shell: u32) {
+    let payload = format!(r#"{{"layout":"splits","match":"window_id:{shell}"}}"#);
+    let _ = remote("goto-layout", &payload);
+}
+
 /// Keep a split open until the drawer lets go of the lock. `args` are the
 /// lock, the file to report our tty in, the shell's window and the colours.
 pub fn hold(args: &[String]) -> io::Result<()> {

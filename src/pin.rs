@@ -226,6 +226,31 @@ fn forget_split(own: &split::Opened, record: &Path) {
     let _ = std::fs::remove_file(record);
 }
 
+/// The whole of the terminal, lent to a full-screen program while the art's
+/// split is out of sight, and given back when this goes. Nothing at all where
+/// the pin does not have a split.
+pub struct Zoomed {
+    shell: u32,
+}
+
+impl Zoomed {
+    pub fn new() -> Option<Self> {
+        // Only the split of the window that is asking: what is run in another
+        // window is no business of this one's art.
+        let mine = split::shell_window()?;
+        let record = std::fs::read_to_string(split_path().ok()?).ok()?;
+        let windows = split::Windows::from_record(&record)?;
+        let live = windows.art != 0 && windows.shell == mine && pinned_here();
+        (live && split::zoom(mine).is_ok()).then_some(Self { shell: mine })
+    }
+}
+
+impl Drop for Zoomed {
+    fn drop(&mut self) {
+        split::unzoom(self.shell);
+    }
+}
+
 /// Whether a fetch is pinned to this terminal.
 pub fn pinned_here() -> bool {
     matches!(live_owner(), Ok(Some(_)))
