@@ -21,35 +21,15 @@ https://github.com/user-attachments/assets/daf9703f-69a7-4042-9893-5ba3943dcefd
 
 ## Animations
 
+Plain animations take the colours of your theme. Coloured ones bring their own.
 
-### Non-colored
-|   |   |   |   |   |
-|:---:|:---:|:---:|:---:|:---:|
-|cat-run|cat-tail|fox-run|dolphin-swim|blackhole|
-| ![](.github/assets/cat-run.gif) | ![](.github/assets/cat-tail.gif) | ![](.github/assets/fox-run.gif) | ![](.github/assets/dolphin-swim.gif) | ![](.github/assets/blackhole.gif) |
-|butterfly|icosahedron|rabbit-run|mew|yin-yang|
-| ![](.github/assets/butterfly.gif) | ![](.github/assets/icosahedron.gif) | ![](.github/assets/rabbit-run.gif) | ![](.github/assets/mew.gif) | ![](.github/assets/yin-yang.gif) |
-|tree|boxing|chicken-run|deer-run|horse-run|
-| ![](.github/assets/tree.gif) | ![](.github/assets/boxing.gif) | ![](.github/assets/chicken-run.gif) | ![](.github/assets/deer-run.gif) | ![](.github/assets/horse-run.gif) |
-|squirrel-run|earth|saturn|||
-| ![](.github/assets/squirrel-run.gif) | ![](.github/assets/earth.gif) | ![](.github/assets/saturn.gif) | ![](.github/assets/rocket.gif) | ![](.github/assets/fire.gif) |
-| ![](.github/assets/morty-dance.gif) | ![](.github/assets/bird.gif) |
+| | |
+|---|---|
+| Plain | `blackhole`, `butterfly`, `cat-run`, `cat-tail`, `chicken-run`, `deer-run`, `dolphin-swim`, `earth`, `fox-run`, `girl-dance`, `horse-run`, `icosahedron`, `rabbit-run`, `saturn`, `squirrel-run`, `suba-cat`, `tree`, `yin-yang` |
+| Coloured | `bat`, `bird`, `boxing`, `coelho`, `conejito`, `dragon`, `fire`, `fire2`, `gojo-dance`, `gojo-dance2`, `mew`, `morty-dance`, `osaka-spin`, `pikachu`, `rabbit-sit`, `rocket` |
+| Grown | `bonsai`, `maple`: see [Bonsai](#bonsai) |
 
-### Coloured
-<details>
-<summary>Click to expand</summary>
-
-|   |   |   |   |   |
-|:---:|:---:|:---:|:---:|:---:|
-|dragon|mew|fire|rocket|rabbit-sit|
-| ![](.github/assets/coloured/dragon.gif) | ![](.github/assets/coloured/mew.gif) | ![](.github/assets/coloured/fire.gif) | ![](.github/assets/coloured/rocket.gif) | ![](.github/assets/coloured/rabbit-sit.gif) |
-|gojo-dance|gojo-dance2|morty-dance|mew|conjito|
-| ![](.github/assets/coloured/gojo-dance.gif) | ![](.github/assets/coloured/gojo-dance2.gif) | ![](.github/assets/coloured/morty-dance.gif) | ![](.github/assets/coloured/mew.gif) | ![](.github/assets/coloured/conjito.gif) |
-|boxing|coelho|
-| ![](.github/assets/coloured/boxing.gif) | ![](.github/assets/coloured/coelho.gif) |
-
-</details>
-
+To see them move, run `animfetch animation`: it lists them by kind and previews each one live as you move through the list.
 
 Pick one with `-a <name>`, or set the default with `--set <name>`.
 
