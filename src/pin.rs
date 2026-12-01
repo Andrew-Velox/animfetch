@@ -404,7 +404,8 @@ fn animate(
             layout.animate(phase, &theme);
 
             if let Some((pane_h, _)) = split {
-                let lines = render::compose(&layout.scene_with(phase, live.items()), &theme);
+                let scene = layout.scene_with(phase, live.items()).kept_within(pane_h);
+                let lines = render::compose(&scene, &theme);
                 // A failed write means the terminal is gone.
                 let painted = pane.paint_with(&mut stdout, &lines, pane_h, |all, out| {
                     layout.draw_art(all, pane_h, &theme, out);

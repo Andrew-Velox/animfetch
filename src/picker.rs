@@ -541,7 +541,8 @@ fn show(
             if let Some((layout, cfg, live)) = &mut preview {
                 live.tick();
                 layout.animate(phase, cfg);
-                let lines = render::compose(&layout.scene_with(phase, live.items()), cfg);
+                let scene = layout.scene_with(phase, live.items()).kept_within(grid.preview);
+                let lines = render::compose(&scene, cfg);
                 pane.paint_with(&mut out, &lines, grid.preview, |all, buf| {
                     layout.draw_art(all, grid.preview, cfg, buf);
                 })?;

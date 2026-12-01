@@ -49,7 +49,8 @@ pub fn shell_loop(fetch: &Fetch<'_>) -> io::Result<u8> {
 
         layout.animate(phase, cfg);
         if let Some(split) = &split {
-            let lines = render::compose(&layout.scene_with(phase, live.items()), cfg);
+            let scene = layout.scene_with(phase, live.items()).kept_within(split.pane_h);
+            let lines = render::compose(&scene, cfg);
             pane.paint_with(&mut stdout, &lines, split.pane_h, |all, out| {
                 layout.draw_art(all, split.pane_h, cfg, out);
             })?;
