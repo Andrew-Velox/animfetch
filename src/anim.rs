@@ -391,6 +391,8 @@ pub struct Entry {
     pub name: String,
     /// `0` for a grown animation, which has none.
     pub frames: usize,
+    /// Whether its frames carry colours of their own.
+    pub coloured: bool,
     /// Where it came from, or `None` when it is compiled into the binary.
     pub path: Option<std::path::PathBuf>,
 }
@@ -401,12 +403,14 @@ pub fn list(dir: Option<&Path>) -> Vec<Entry> {
         .map(|(name, frames)| Entry {
             name: (*name).to_string(),
             frames: frames.len(),
+            coloured: carries_colour(frames),
             path: None,
         })
         .collect();
     entries.extend(bonsai::GROWN.map(|(name, _)| Entry {
         name: name.to_string(),
         frames: 0,
+        coloured: false,
         path: None,
     }));
 
@@ -421,14 +425,15 @@ pub fn list(dir: Option<&Path>) -> Vec<Entry> {
             let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
                 continue;
             };
-            let frames = read_frame_dir(&path).map_or(0, |f| f.len());
-            if frames == 0 {
+            let texts = read_frame_dir(&path).unwrap_or_default();
+            if texts.is_empty() {
                 continue;
             }
 
             let entry = Entry {
                 name: name.to_string(),
-                frames,
+                frames: texts.len(),
+                coloured: carries_colour(&texts),
                 path: Some(path.clone()),
             };
             match entries.iter_mut().find(|e| e.name == name) {
@@ -440,6 +445,11 @@ pub fn list(dir: Option<&Path>) -> Vec<Entry> {
 
     entries.sort_by(|a, b| a.name.cmp(&b.name));
     entries
+}
+
+/// Whether any of these frames holds a colour: an escape in the text.
+fn carries_colour(frames: &[impl AsRef<str>]) -> bool {
+    frames.iter().any(|f| f.as_ref().contains('\x1b'))
 }
 
 /// Every `.txt` in `dir`, sorted. Sorting defines frame order, so zero-pad.
@@ -751,6 +761,24 @@ mod tests {
         assert_eq!(mine[0].frames, 1);
 
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn the_list_knows_which_art_carries_colour() {
+        let listed = list(None);
+        let coloured = |name: &str| listed.iter().find(|e| e.name == name).unwrap().coloured;
+        assert!(coloured("dragon") && coloured("fire"));
+        assert!(!coloured("cat-run") && !coloured("saturn") && !coloured("bonsai"));
+
+        // The same answer as the frames themselves give once read.
+        for entry in listed.iter().filter(|e| e.frames > 0) {
+            let anim = Animation::load(None, &entry.name).unwrap();
+            let read = anim
+                .frames
+                .iter()
+                .any(|f| f.art.iter().any(|(_, colour)| colour.is_some()));
+            assert_eq!(entry.coloured, read, "{}", entry.name);
+        }
     }
 
     #[test]

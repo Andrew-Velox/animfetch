@@ -42,7 +42,7 @@ use std::process::ExitCode;
 
 use anim::Animation;
 use cli::{Args, Parsed};
-use config::Config;
+use config::{Choice, Config, Style};
 use layout::Fetch;
 use setting::Setting;
 use theme::Theme;
@@ -80,6 +80,8 @@ fn run() -> io::Result<ExitCode> {
         theme_command(args, dir, cfg)
     } else if args.preset_command.is_some() {
         preset_command(args, dir)
+    } else if let Some(named) = args.animation_command.clone() {
+        animation_command(args, dir, cfg, named)
     } else if let Some((setting, named)) = args.setting_command.clone() {
         setting_command(args, dir, cfg, setting, named)
     } else {
@@ -545,6 +547,102 @@ fn preset_command(args: Args, dir: Option<PathBuf>) -> io::Result<ExitCode> {
         note.push_str(&format!(
             "\nthe {} theme still colours it; `animfetch theme default` takes that off",
             cfg.theme
+        ));
+    }
+    kept(dir, note)
+}
+
+/// What the list says about an animation, under `style`.
+fn about_animation(entry: &anim::Entry, style: Style) -> String {
+    let mut about = match entry.frames {
+        0 => "Grown on the spot".to_string(),
+        1 => "1 frame".to_string(),
+        n => format!("{n} frames"),
+    };
+    if entry.coloured {
+        about.push_str(", in its own colours");
+        if style != Style::Raw {
+            about.push_str(" (sets the raw style)");
+        }
+    }
+    if entry.path.is_some() {
+        about.push_str(", yours");
+    }
+    about
+}
+
+/// The style `entry` is shown and kept in: art with colours of its own needs
+/// `raw` to wear them, and any other art takes the style in use.
+fn style_for(entry: &anim::Entry, style: Style) -> Style {
+    if entry.coloured { Style::Raw } else { style }
+}
+
+/// `animfetch animation`: choose the art, on screen or by name, and keep it.
+fn animation_command(
+    args: Args,
+    dir: Option<PathBuf>,
+    cfg: Config,
+    named: Option<String>,
+) -> io::Result<ExitCode> {
+    let anim_dir = dir.as_ref().map(|d| d.join("anim"));
+    let mut found = anim::list(anim_dir.as_deref());
+
+    let entry = match named {
+        Some(name) => match found.iter().position(|e| e.name == name) {
+            Some(i) => found.swap_remove(i),
+            // The loader says where it looked.
+            None => {
+                Animation::load(anim_dir.as_deref(), &name)?;
+                return Err(io::Error::other(format!("no animation named {name:?}")));
+            }
+        },
+        // Nothing to draw a list on, so print it.
+        None if !is_interactive() => {
+            list_animations(anim_dir.as_deref(), &cfg.animation);
+            return Ok(ExitCode::SUCCESS);
+        }
+        None => {
+            let text = preset::config_text(dir.as_deref());
+            let entries: Vec<picker::Entry> = found
+                .iter()
+                .map(|e| picker::Entry {
+                    name: e.name.clone(),
+                    description: about_animation(e, cfg.style),
+                    swatch: cfg.accent.0,
+                })
+                .collect();
+            let current = found.iter().position(|e| e.name == cfg.animation);
+            let picked = picker::pick("Animations", &entries, current, None, None, |i| {
+                let base: Config = toml::from_str(&text).unwrap_or_default();
+                prepare(&args, dir.as_deref(), base, |cfg| {
+                    // Over the flags: the entry being looked at is the point.
+                    cfg.animation = found[i].name.clone();
+                    cfg.style = style_for(&found[i], cfg.style);
+                })
+            })?;
+            match picked {
+                Some(picker::Picked::Entry(i)) => found.swap_remove(i),
+                _ => return Ok(ExitCode::SUCCESS),
+            }
+        }
+    };
+
+    // Art that cannot be read is an error now, not at every start afterwards.
+    Animation::load(anim_dir.as_deref(), &entry.name)?;
+
+    let target = require_dir(dir.as_deref())?;
+    let style = style_for(&entry, cfg.style);
+    let mut settings = vec![("animation", format!("{:?}", entry.name))];
+    if style != cfg.style {
+        settings.push(("style", format!("{:?}", style.word())));
+    }
+    let path = config::set_keys(target, &settings)?;
+
+    let mut note = format!("animation {} saved to {}", entry.name, path.display());
+    if style != cfg.style {
+        note.push_str(&format!(
+            "\nstyle set to raw for its colours; `animfetch style {}` puts yours back",
+            cfg.style.word()
         ));
     }
     kept(dir, note)

@@ -306,6 +306,21 @@ while one is your animation the list shows them on `cat-run`. The layouts are
 `classic`, `boxed`, `tree`, `sections`, `chips`, `iconic`, `card` and
 `minimal`. `--style` and `--info` still change either for a single run.
 
+## Choosing an animation
+
+```sh
+animfetch animation              # all of them: pick one, previewed live
+animfetch animation maple        # keep one by name
+```
+
+The list has every built-in animation, the bonsai and maple, and your own, each
+shown moving as you reach it, with the arrows or the mouse. `Enter` or a click
+keeps it; `Esc` cancels. `animfetch anim` is the same command.
+
+Art with colours of its own needs the `raw` style to wear them, so the list
+shows it that way and keeping it sets `style = "raw"`, saying so. `-a` still
+changes the animation for a single run.
+
 ## Interactive mode keys
 
 | Key | Action |

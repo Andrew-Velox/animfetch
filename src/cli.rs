@@ -24,6 +24,8 @@ pub struct Args {
     /// `animfetch presets`, with the name after it if one was given.
     pub preset_command: Option<Option<String>>,
     pub list_presets: bool,
+    /// `animfetch animation`, with the name after it if one was given.
+    pub animation_command: Option<Option<String>>,
     /// `animfetch style` or `animfetch layout`, with the word after it if one
     /// was given.
     pub setting_command: Option<(Setting, Option<String>)>,
@@ -154,6 +156,9 @@ impl Args {
                 }
                 "theme" => args.theme_command = Some(last_word(argv, &arg)?),
                 "style" => args.setting_command = Some((Setting::Style, last_word(argv, &arg)?)),
+                "animation" | "animations" | "anim" => {
+                    args.animation_command = Some(last_word(argv, &arg)?);
+                }
                 "layout" => {
                     args.setting_command = Some((Setting::Layout, last_word(argv, &arg)?));
                 }
@@ -401,6 +406,7 @@ animfetch: animated system fetch with a live prompt
 Usage: animfetch [OPTIONS]
        animfetch [OPTIONS] theme [NAME]
        animfetch [OPTIONS] presets [NAME]
+       animfetch [OPTIONS] animation [NAME]
        animfetch [OPTIONS] style [NAME]
        animfetch [OPTIONS] layout [NAME]
 
@@ -436,6 +442,8 @@ Art style and info layout, each from a list previewed live:
   layout                  How the info is laid out; `layout <NAME>` keeps one
 
 Animations:
+  animation               Choose one from a list previewed live;
+                          `animation <NAME>` keeps one (also: anim)
   -a, --animation <NAME>  Use NAME for this run only
   -l, --list              List available animations (* = current)
       --set <NAME>        Make NAME the default, saved to config.toml
@@ -636,6 +644,22 @@ mod tests {
             run(&["--pin", "--theme", "nord"]).existing_pin(),
             crate::pin::Existing::Replace
         );
+    }
+
+    #[test]
+    fn the_animation_command() {
+        for word in ["animation", "animations", "anim"] {
+            assert_eq!(run(&[word]).animation_command, Some(None), "{word}");
+        }
+        assert_eq!(
+            run(&["anim", "maple"]).animation_command,
+            Some(Some("maple".to_string()))
+        );
+        // The flag is still the one for a single run.
+        let flag = run(&["--animation", "maple"]);
+        assert_eq!(flag.animation.as_deref(), Some("maple"));
+        assert_eq!(flag.animation_command, None);
+        assert_eq!(err(&["anim", "-x"]), "options go before `anim`: -x");
     }
 
     #[test]
