@@ -12,7 +12,7 @@
 mod bitmap;
 mod catalog;
 mod cells;
-mod kitty;
+pub(crate) mod kitty;
 
 use std::path::Path;
 
@@ -579,6 +579,7 @@ pub fn clear(out: &mut String) {
 pub fn clear_if_supported(out: &mut String) {
     if kitty::supported() {
         clear(out);
+        crate::bonsai::clear_pictures(out);
     }
 }
 

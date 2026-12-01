@@ -48,6 +48,32 @@ fn deflate(bytes: &[u8]) -> Vec<u8> {
 /// Send RGBA pixels as image `id`, replacing any earlier one of that id.
 /// Nothing is shown until it is placed.
 pub fn transmit(out: &mut String, id: u32, w: usize, h: usize, rgba: &[u8]) {
+    send(out, &format!("a=t,f=32,o=z,s={w},v={h},i={id}"), rgba);
+}
+
+/// [`transmit`] and show it at once, pixel for pixel, with its top-left at the
+/// cursor, which stays put. `z` below zero is under the text, and of two
+/// pictures the higher one is in front.
+pub fn show(out: &mut String, id: u32, w: usize, h: usize, rgba: &[u8], z: i32) {
+    let control = format!("a=T,f=32,o=z,s={w},v={h},i={id},p=1,z={z},C=1");
+    send(out, &control, rgba);
+}
+
+/// Put another copy of image `id` at the cursor, `x` and `y` pixels into its
+/// cell. Using the same `placement` again moves that copy.
+pub fn put(out: &mut String, id: u32, placement: usize, x: usize, y: usize, z: i32) {
+    out.push_str(&format!(
+        "\x1b_Ga=p,i={id},p={placement},X={x},Y={y},z={z},C=1,q=2\x1b\\"
+    ));
+}
+
+/// Take one copy of image `id` off the screen, keeping the image.
+pub fn lift(out: &mut String, id: u32, placement: usize) {
+    out.push_str(&format!("\x1b_Ga=d,d=i,i={id},p={placement},q=2\x1b\\"));
+}
+
+/// A command carrying pixels, cut into as many pieces as the protocol needs.
+fn send(out: &mut String, control: &str, rgba: &[u8]) {
     let data = base64(&deflate(rgba));
     let pieces: Vec<&str> = data
         .as_bytes()
@@ -60,7 +86,7 @@ pub fn transmit(out: &mut String, id: u32, w: usize, h: usize, rgba: &[u8]) {
         let more = u8::from(n + 1 < pieces.len());
         if n == 0 {
             out.push_str(&format!(
-                "\x1b_Ga=t,f=32,o=z,s={w},v={h},i={id},q=2,m={more};{piece}\x1b\\"
+                "\x1b_G{control},q=2,m={more};{piece}\x1b\\"
             ));
         } else {
             out.push_str(&format!("\x1b_Gq=2,m={more};{piece}\x1b\\"));

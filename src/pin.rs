@@ -9,6 +9,7 @@ use std::io::{self, Write};
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
+use crate::bonsai;
 use crate::layout::{Fetch, Layout, Split};
 use crate::render::Pane;
 use crate::{palette, render, term};
@@ -243,14 +244,21 @@ fn animate(fetch: &Fetch<'_>, shell_pgid: libc::pid_t, shell_pid: libc::pid_t) -
                 let top = split.as_ref().map_or(1, |s| s.scroll_top);
                 reassert_region(&mut stdout, top, rows)?;
                 pane.invalidate();
+                // Something else had the terminal and has finished with it.
+                layout.react(bonsai::Event::Finished);
             }
 
             live.tick();
+            layout.animate(phase, &theme);
 
             if let Some(split) = &split {
                 let lines = render::compose(&layout.scene_with(phase, live.items()), &theme);
                 // A failed write means the terminal is gone.
-                if pane.paint(&mut stdout, &lines, split.pane_h).is_err() {
+                let pane_h = split.pane_h;
+                let painted = pane.paint_with(&mut stdout, &lines, pane_h, |all, out| {
+                    layout.draw_art(all, pane_h, &theme, out);
+                });
+                if painted.is_err() {
                     return Ok(());
                 }
             }

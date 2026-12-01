@@ -131,7 +131,8 @@ jobs:
           # was skipped, which used to happen silently when the table in
           # src/anim.rs was maintained by hand.
           on_disk=$(find assets/anim -name '*.txt' -printf '%h\n' | sort -u | wc -l)
-          bundled=$(printf '%s\n' $names | wc -l)
+          # The bonsai is grown rather than bundled, so it has no folder.
+          bundled=$(run --list | grep -c ' frames ')
           if [ "$on_disk" -ne "$bundled" ]; then
             echo "::error::$on_disk animation directories on disk but $bundled bundled"
             exit 1

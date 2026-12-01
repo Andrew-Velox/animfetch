@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
 
+use crate::bonsai::FormChoice;
 use crate::color::{Color, Gradient, Rgb};
 use crate::rows::{CustomRow, Override};
 
@@ -399,6 +400,14 @@ impl Module {
 pub struct Config {
     /// Directory name under `<config>/anim/`, or the bundled animation.
     pub animation: String,
+    /// The style of bonsai, when `animation` is `bonsai`.
+    pub bonsai_form: FormChoice,
+    /// Which tree to grow: the same number grows the same one. `0` grows a new
+    /// one every time.
+    pub bonsai_seed: u32,
+    /// How the bonsai is drawn: `auto` is real pixels where the terminal shows
+    /// pictures and blocks of text elsewhere; `cells` is always text.
+    pub bonsai_render: BorderRender,
     /// Frames per second. Also the cadence at which input is drained.
     pub fps: f32,
     /// How the art is drawn. `ramp` only applies when this is `"ramp"`.
@@ -485,6 +494,9 @@ impl Default for Config {
     fn default() -> Self {
         Self {
             animation: crate::anim::DEFAULT_NAME.into(),
+            bonsai_form: FormChoice::default(),
+            bonsai_seed: 0,
+            bonsai_render: BorderRender::Auto,
             fps: 12.0,
             style: Style::Half,
             art_color: ArtColor::Own,

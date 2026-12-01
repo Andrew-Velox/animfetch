@@ -13,6 +13,14 @@ use std::time::{Duration, Instant};
 /// decodes without a visible cost, inside the frame's own synchronised write.
 const PICTURE_REFRESH: Duration = Duration::from_secs(1);
 
+/// How long an unchanged row is trusted to still be on screen.
+///
+/// `clear` wipes the pane too, and is usually over before the next frame, so
+/// nothing notices it ran. A row that never changes, as every row beside a
+/// pictured animation, would then stay blank. Writing them again a few times a
+/// second costs a few kilobytes and puts them back almost at once.
+const ROW_REFRESH: Duration = Duration::from_millis(250);
+
 /// Incremental painter for the pinned pane. Rewrites only changed lines and
 /// leaves the cursor where it found it, since the user is typing below.
 pub struct Pane {
@@ -33,6 +41,10 @@ pub struct Pane {
     overlay_sent: Option<Instant>,
     /// How long the overlay is left before it goes out again.
     refresh: Duration,
+    /// When every row was last written.
+    rows_sent: Instant,
+    /// How long unchanged rows are left before they are written again.
+    row_refresh: Duration,
 }
 
 /// Save/restore cursor position and attributes (DECSC/DECRC).
@@ -53,6 +65,8 @@ impl Pane {
             overlay: String::new(),
             overlay_sent: None,
             refresh: PICTURE_REFRESH,
+            rows_sent: Instant::now(),
+            row_refresh: ROW_REFRESH,
         }
     }
 
@@ -77,6 +91,13 @@ impl Pane {
         self
     }
 
+    /// Write unchanged rows again after this long.
+    #[cfg(test)]
+    fn with_row_refresh(mut self, every: Duration) -> Self {
+        self.row_refresh = every;
+        self
+    }
+
     pub fn has_overlay(&self) -> bool {
         !self.overlay.is_empty()
     }
@@ -88,11 +109,25 @@ impl Pane {
 
     /// Draw `lines` into rows `1..=height`, as one write so nothing can
     /// interleave with it.
+    #[cfg(test)]
     pub fn paint(
         &mut self,
         out: &mut impl Write,
         lines: &[String],
         height: usize,
+    ) -> io::Result<()> {
+        self.paint_with(out, lines, height, |_, _| {})
+    }
+
+    /// Paint the rows, with pictures that change from frame to frame added by
+    /// `art` inside the same write. It is told whether everything has to be
+    /// sent, which is when the overlay is, and not only what has changed.
+    pub fn paint_with(
+        &mut self,
+        out: &mut impl Write,
+        lines: &[String],
+        height: usize,
+        art: impl FnOnce(bool, &mut String),
     ) -> io::Result<()> {
         let visible = lines.len().min(height);
         let full = self.needs_clear;
@@ -118,12 +153,21 @@ impl Pane {
             self.needs_clear = false;
         }
 
+        let again = full || self.rows_sent.elapsed() >= self.row_refresh;
         for (y, line) in lines[..visible].iter().enumerate() {
             if self.prev.get(y).is_some_and(|p| p == line) {
+                // Over the top of itself, with nothing erased first, so a row
+                // that is still there does not so much as blink.
+                if again && !line.is_empty() {
+                    let _ = write!(buf, "\x1b[{};1H{line}", y + 1);
+                }
                 continue;
             }
             // Absolute per line; never trust where the last write left it.
             let _ = write!(buf, "\x1b[{};1H\x1b[2K{line}", y + 1);
+        }
+        if again {
+            self.rows_sent = Instant::now();
         }
 
         // The frame shrank: erase the rows the previous one occupied.
@@ -132,10 +176,12 @@ impl Pane {
         }
 
         let stale = self.overlay_sent.is_none_or(|at| at.elapsed() >= self.refresh);
-        if !self.overlay.is_empty() && (full || stale) {
+        let all = full || stale;
+        if all {
             buf.push_str(&self.overlay);
             self.overlay_sent = Some(Instant::now());
         }
+        art(all, &mut buf);
 
         if self.origin_mode {
             buf.push_str(crate::term::SET_ORIGIN_MODE);
@@ -193,6 +239,38 @@ mod tests {
         assert!(written.contains("<PLACE>"), "{written:?}");
         // Only the pictures: the rows are not wiped and drawn again.
         assert!(!written.contains("\x1b[2K"), "{written:?}");
+    }
+
+    #[test]
+    fn unchanged_rows_are_written_again_after_a_while_and_never_erased() {
+        // `clear` blanks them, and a frame that only sent changes would leave
+        // them blank for good.
+        let mut pane = Pane::new().with_row_refresh(Duration::ZERO);
+        let lines = ["OS: Arch".to_string(), String::new(), "Shell: fish".to_string()];
+        let mut buf = Vec::new();
+        pane.paint(&mut buf, &lines, 4).unwrap();
+
+        buf.clear();
+        pane.paint(&mut buf, &lines, 4).unwrap();
+        let written = String::from_utf8(buf).unwrap();
+        assert!(written.contains("\x1b[1;1HOS: Arch"), "{written:?}");
+        assert!(written.contains("\x1b[3;1HShell: fish"), "{written:?}");
+        // Erasing first would make the text flicker.
+        assert!(!written.contains("\x1b[2K"), "{written:?}");
+        // An empty row has nothing to put back.
+        assert!(!written.contains("\x1b[2;1H"), "{written:?}");
+    }
+
+    #[test]
+    fn unchanged_rows_are_left_alone_until_then() {
+        let mut pane = Pane::new().with_row_refresh(Duration::from_secs(3600));
+        let lines = ["OS: Arch".to_string()];
+        let mut buf = Vec::new();
+        pane.paint(&mut buf, &lines, 4).unwrap();
+
+        buf.clear();
+        pane.paint(&mut buf, &lines, 4).unwrap();
+        assert!(!String::from_utf8(buf).unwrap().contains("Arch"));
     }
 
     #[test]

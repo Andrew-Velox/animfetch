@@ -20,6 +20,7 @@ use std::hint::black_box;
 use std::time::{Duration, Instant};
 
 use crate::anim::{self, Animation, Ink};
+use crate::bonsai::{FormChoice, Garden};
 use crate::border::{self, Bitmap, Borders, Mode, Slot};
 use crate::cli::Args;
 use crate::config::{self, ArtColor, Config, InfoStyle, Module, Style};
@@ -426,6 +427,35 @@ fn borders(b: &mut Bench) {
     }
 }
 
+fn bonsai(b: &mut Bench) {
+    let cfg = Config::default();
+    for (size, cols, rows) in [("30x10", 30, 10), ("56x20", 56, 20)] {
+        b.run(&format!("bonsai/grow/{size}"), || {
+            Garden::new(FormChoice::default(), 7, cols, rows)
+        });
+        let mut garden = Garden::new(FormChoice::default(), 7, cols, rows);
+        let mut phase = 0usize;
+        // One tick: the wind moved on and the picture drawn again.
+        b.run(&format!("bonsai/frame/{size}"), || {
+            phase += 1;
+            garden.advance(phase, 1.0 / 12.0);
+            garden.lines(&cfg)
+        });
+    }
+
+    // The same tick in pixels, on cells of 10 by 20: what changed, sent.
+    let mut garden = Garden::pictured(FormChoice::default(), 7, 56, 20, (10, 20));
+    let mut phase = 0usize;
+    let mut out = String::new();
+    b.run("bonsai/frame_pictured/56x20", || {
+        phase += 1;
+        out.clear();
+        garden.advance(phase, 1.0 / 12.0);
+        garden.send(false, &cfg, &mut out, |_, _, _| {});
+        out.len()
+    });
+}
+
 fn configuration(b: &mut Bench) {
     let example = include_str!("../config.example.toml");
     b.run("config/parse_example", || {
@@ -493,6 +523,7 @@ fn microbenchmarks() {
     composing(&mut b);
     pipeline(&mut b);
     borders(&mut b);
+    bonsai(&mut b);
     configuration(&mut b);
     system(&mut b);
     assert!(b.ran > 0, "BENCH_FILTER matched nothing");

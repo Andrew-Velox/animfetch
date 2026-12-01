@@ -4,10 +4,12 @@
 use std::io::{self, Write};
 
 use crate::anim::Animation;
+use crate::bonsai::{self, Event, Garden};
 use crate::border::{self, Borders, Frame, Plan};
 use crate::config::Config;
 use crate::fetch::Item;
 use crate::render;
+use crate::term;
 
 /// What the drawing code needs and never changes. Passed as one value because
 /// these four travel together through every mode.
@@ -32,6 +34,12 @@ pub struct Layout<'a> {
     width: usize,
     /// The borders, sized for this terminal.
     frame: Option<Frame>,
+    /// A grown animation, which draws its one frame afresh as it goes.
+    garden: Option<Garden>,
+    /// The pane row the art starts on, for art that is a picture.
+    art_top: usize,
+    /// Whether the art may have left pictures on the screen to take away.
+    may_picture: bool,
 }
 
 impl<'a> Layout<'a> {
@@ -54,9 +62,9 @@ impl<'a> Layout<'a> {
         } = fetch;
         let w = cols as usize;
 
-        let (frames, art_w, frame) = if w < Self::MIN_SPLIT_WIDTH {
+        let (frames, art_w, frame, garden) = if w < Self::MIN_SPLIT_WIDTH {
             // One empty frame, so `phase % len` needs no special case.
-            (vec![Vec::new()], 0, None)
+            (vec![Vec::new()], 0, None, None)
         } else {
             let widest = render::info_width(title, items, cfg);
 
@@ -92,7 +100,20 @@ impl<'a> Layout<'a> {
             let ramp = cfg.ramp();
             let ink = cfg.ink(&ramp);
 
-            let frames = if cfg.art {
+            let garden = animation.bonsai.as_ref().filter(|_| cfg.art).map(|planting| {
+                let seed = planting.seed(cfg.bonsai_seed);
+                let cell = planting.pictures().then(term::cell_pixels).flatten();
+                match cell {
+                    Some(cell) => {
+                        Garden::pictured(cfg.bonsai_form, seed, art_w, art_h, cell)
+                    }
+                    None => Garden::new(cfg.bonsai_form, seed, art_w, art_h),
+                }
+            });
+
+            let frames = if let Some(garden) = &garden {
+                vec![garden.lines(cfg)]
+            } else if cfg.art {
                 animation
                     .frames
                     .iter()
@@ -108,16 +129,82 @@ impl<'a> Layout<'a> {
             let frame = borders
                 .filter(|_| plan != Plan::default())
                 .map(|b| b.frame(&plan, art_h.max(info_h), art_end));
-            (frames, art_w, frame)
+            (frames, art_w, frame, garden)
         };
 
+        // Where `compose` will put the art: centred against the info.
+        let art_top = garden.as_ref().map_or(0, |g| {
+            let rows = g.rows();
+            (render::info_height(title, items, cfg).max(rows) - rows) / 2
+        });
+
         Self {
+            art_top,
+            may_picture: animation.bonsai.as_ref().is_some_and(|p| p.pictures()),
             frames,
             art_w,
             title,
             items,
             width: w,
             frame,
+            garden,
+        }
+    }
+
+    /// Move the art on to frame `phase`. Frames read from files are all there
+    /// already; a grown one is drawn here.
+    pub fn animate(&mut self, phase: usize, cfg: &Config) {
+        let dt = cfg.frame_interval().as_secs_f64();
+        if let Some(garden) = &mut self.garden
+            && garden.advance(phase, dt)
+        {
+            self.frames[0] = garden.lines(cfg);
+        }
+    }
+
+    /// Add what has changed in a pictured art to `out`, or `all` of it, for a
+    /// pane `pane_h` rows tall at the top of the screen.
+    pub fn draw_art(&mut self, all: bool, pane_h: usize, cfg: &Config, out: &mut String) {
+        let top = self.art_top;
+        if let Some(garden) = &mut self.garden
+            // A picture is not cut off as rows are: it must fit or stay away.
+            && top + garden.rows() <= pane_h
+        {
+            garden.send(all, cfg, out, |out, col, row| {
+                out.push_str(&term::move_to((top + row + 1) as u16, col as u16 + 1));
+            });
+        }
+    }
+
+    /// The same for the modes that print down the page, the cursor standing at
+    /// the pane's top-left, where it is left.
+    pub fn draw_art_here(&mut self, all: bool, cfg: &Config, out: &mut String) {
+        let top = self.art_top;
+        let Some(garden) = &mut self.garden else {
+            return;
+        };
+        let start = out.len();
+        out.push_str("\x1b7");
+        let marked = out.len();
+        garden.send(all, cfg, out, |out, col, row| {
+            out.push_str("\x1b8");
+            // `0` would mean one to a terminal, so there is no move at all.
+            if top + row > 0 {
+                out.push_str(&format!("\x1b[{}B", top + row));
+            }
+            out.push_str(&format!("\x1b[{}G", col + 1));
+        });
+        if out.len() == marked {
+            out.truncate(start); // nothing to send
+        } else {
+            out.push_str("\x1b8");
+        }
+    }
+
+    /// Let the art answer something that happened, if it is the kind that can.
+    pub fn react(&mut self, event: Event) {
+        if let Some(garden) = &mut self.garden {
+            garden.react(event);
         }
     }
 
@@ -184,6 +271,9 @@ impl<'a> Layout<'a> {
         if pane.has_overlay() {
             border::clear(&mut escapes);
         }
+        if self.may_picture {
+            bonsai::clear_pictures(&mut escapes);
+        }
 
         // The pictures go out with the pane's next paint, and again after
         // that, so that a screen cleared under them does not lose them.
@@ -215,6 +305,7 @@ impl<'a> Layout<'a> {
     /// Whether this layout draws any picture, as opposed to cells or nothing.
     pub fn has_pictures(&self) -> bool {
         self.frame.as_ref().is_some_and(Frame::has_images)
+            || self.garden.as_ref().is_some_and(Garden::is_pictured)
     }
 }
 
@@ -296,6 +387,64 @@ mod tests {
 
     fn both(mode: Mode) -> Borders {
         Borders::new(Some(slab(60, 300)), Some(slab(400, 60)), mode)
+    }
+
+    #[test]
+    fn a_bonsai_is_laid_out_moves_and_survives_a_resize() {
+        let animation = Animation::load(None, "bonsai").unwrap();
+        let cfg = Config {
+            color: true,
+            ..Config::default()
+        };
+        let items = sample_items();
+        let borders = both(Mode::Cells);
+        let fetch = Fetch {
+            animation: &animation,
+            cfg: &cfg,
+            title: "me@host",
+            items: &items,
+            borders: Some(&borders),
+        };
+
+        for cols in [30, 41, 60, 80, 120, 240] {
+            let mut layout = Layout::pinned(&fetch, cols, 50);
+            let height = compose(&layout.scene(0), &cfg).len();
+            layout.react(Event::Failure);
+            for phase in 1..30 {
+                layout.animate(phase, &cfg);
+                let lines = compose(&layout.scene(phase), &cfg);
+                // The pane's height fixes the scroll region, so it may not move.
+                assert_eq!(lines.len(), height, "{cols} columns");
+                for line in &lines {
+                    assert!(width_of(line) <= cols as usize, "{cols}: {line:?}");
+                }
+            }
+        }
+
+        // A narrower terminal and back again shows the tree it showed before.
+        let first = compose(&Layout::still(&fetch, 100, 50).scene(0), &cfg);
+        let _ = Layout::still(&fetch, 50, 50);
+        assert_eq!(compose(&Layout::still(&fetch, 100, 50).scene(0), &cfg), first);
+    }
+
+    #[test]
+    fn with_the_art_off_a_bonsai_is_not_grown() {
+        let animation = Animation::load(None, "bonsai").unwrap();
+        let cfg = Config {
+            art: false,
+            ..Config::default()
+        };
+        let items = sample_items();
+        let fetch = Fetch {
+            animation: &animation,
+            cfg: &cfg,
+            title: "me@host",
+            items: &items,
+            borders: None,
+        };
+        let layout = Layout::pinned(&fetch, 100, 50);
+        assert!(layout.garden.is_none());
+        assert_eq!(layout.art_w, 0);
     }
 
     #[test]
