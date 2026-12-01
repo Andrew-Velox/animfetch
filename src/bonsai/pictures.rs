@@ -86,11 +86,11 @@ impl Pictures {
         let mut rgba = vec![0u8; w * h * 4];
         for (row, line) in rgba.chunks_exact_mut(w * 4).enumerate() {
             let from = (y + row) / self.zoom * across;
-            for (col, out) in line.chunks_exact_mut(4).enumerate() {
+            for (col, out) in line.as_chunks_mut::<4>().0.iter_mut().enumerate() {
                 let p = layer[from + (x + col) / self.zoom];
                 if p != 0 {
                     let Rgb(r, g, b) = cfg.tone(colour_of(p));
-                    out.copy_from_slice(&[r, g, b, 255]);
+                    *out = [r, g, b, 255];
                 }
             }
         }
@@ -132,9 +132,9 @@ impl Pictures {
         let [r, g, b] = colour.map(|v| v.round() as u8);
         let Rgb(r, g, b) = cfg.tone(Rgb(r, g, b));
         let mut rgba = vec![0u8; w * h * 4];
-        for (i, out) in rgba.chunks_exact_mut(4).enumerate() {
+        for (i, out) in rgba.as_chunks_mut::<4>().0.iter_mut().enumerate() {
             if art[i / w / u].as_bytes()[i % w / u] == b'#' {
-                out.copy_from_slice(&[r, g, b, 255]);
+                *out = [r, g, b, 255];
             }
         }
         (w, h, rgba)
