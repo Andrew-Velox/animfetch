@@ -1,5 +1,6 @@
-description = "Saturn in blue and violet"
+description = "Saturn over a city at night"
 
+theme = "tokyo-night"
 animation = "saturn"
 style = "raw"
 art_color = "own"

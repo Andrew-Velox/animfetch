@@ -1,5 +1,6 @@
-description = "A violet bonsai"
+description = "A violet bonsai on soft pastels"
 
+theme = "catppuccin-mocha"
 animation = "bonsai"
 style = "half"
 art_color = "own"

@@ -245,8 +245,9 @@ The other themes are `catppuccin-mocha`, `catppuccin-latte`, `dracula`, `nord`,
 Keeping one writes `theme = "<name>"` to the config. animfetch then sends the
 colours to each terminal it draws on, so the shell startup line above is what
 colours new terminals. It changes no terminal's settings files. A theme also
-sets the fetch's `accent`, `value`, `gradient` and leaf colour, over what the
-config says; `--palette` and `--leaves` still win for a run.
+sets the fetch's `accent`, `value` and `gradient`, over what the config says, and
+the leaf colour where `bonsai_leaves` is `auto`; `--palette` and `--leaves`
+still win for a run.
 
 Anything else that recolours open terminals, such as a wallpaper tool, will
 override a fixed theme there until animfetch draws on a new one. That is what
@@ -257,7 +258,7 @@ Your own go in `~/.config/animfetch/themes/<name>.toml`: copy one from
 
 ## Presets
 
-A preset is a whole look: animation, info layout, colours and borders.
+A preset is a whole look: colour theme, animation, info layout and borders.
 
 ```sh
 animfetch presets                # pick one, previewed live
@@ -267,9 +268,19 @@ animfetch --list-presets
 animfetch --save-preset evening  # keep the look you have now
 ```
 
-The presets are `classic`, `zen`, `sakura`, `momiji`, `autumn`, `lavender`,
-`midnight`, `ocean`, `ember`, `dragon`, `mono` and `wallpaper` (a bonsai
-coloured by your desktop palette).
+| presets | what they are |
+|---|---|
+| `classic` | the default look, on your terminal's own colours |
+| `wallpaper` | a bonsai following your desktop's colours (`theme = "auto"`) |
+| `zen` `sakura` `lavender` `paper` `latte` | bonsai; the last two are light |
+| `momiji` `autumn` `sky` `golden` | maples in four colours |
+| `midnight` `galaxy` `aurora` `ocean` | Saturn, a black hole, a turning solid, the earth |
+| `retro` `lagoon` `forest` `balance` | a cat, dolphins, a fox, yin and yang |
+| `ember` `dragon` `neon` `inferno` `liftoff` | coloured art |
+| `mono` `gothic` | grey, the second with silver borders |
+
+Each sets a colour theme, so the list recolours the terminal as you move through
+it and `Esc` puts your colours back. `classic`, `mono` and `gothic` set none.
 
 To keep the look you have, choose `+ save mine` at the head of the list and
 give it a name (small letters, digits, `-` and `_`), or use `--save-preset`.
@@ -279,11 +290,11 @@ file takes it off.
 Keeping a preset writes its settings into `config.toml`, replacing those of the
 same names, and leaves the rest of the file as it was. What was there before is
 copied to `config.toml.before-preset`. The settings are ordinary ones, so you
-can change any of them afterwards. A colour theme, if you have one, stays on
-top of a preset.
+can change any of them afterwards: `animfetch theme default` keeps a preset's
+art and layout and takes its colours off.
 
 Your own go in `~/.config/animfetch/presets/<name>.toml`, using the same keys
-as the config. A preset can set only how the fetch looks (`animation`, `style`,
+as the config. A preset can set only how things look (`theme`, `animation`, `style`,
 `art`, `art_color`, `info_style`, `icons`, `color`, `gray`, `color_source`,
 `accent`, `value`, `gradient`, `gradient_scroll`, `fps`, `gap`, the `bonsai_`
 and `border_` keys) and a `description`. It cannot add rows or run commands.

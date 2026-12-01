@@ -134,6 +134,9 @@ const BOLD: &str = "\x1b[1m";
 /// exactly what it had. Others ignore both.
 const PUSH_COLOURS: &str = "\x1b]30001\x1b\\";
 const POP_COLOURS: &str = "\x1b]30101\x1b\\";
+/// Shows the colours the terminal had when the list was opened, where the
+/// terminal can bring them back.
+pub const ORIGINAL_COLOURS: &str = "\x1b]30101\x1b\\\x1b]30001\x1b\\";
 /// Rows the sample of the terminal's colours takes, and the gap after it.
 const SAMPLE: usize = 3;
 

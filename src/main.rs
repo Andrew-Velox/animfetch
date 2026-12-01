@@ -41,6 +41,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use anim::{Animation, Kind};
+use bonsai::LeavesChoice;
 use cli::{Args, Parsed};
 use config::{Choice, Config, Style};
 use layout::Fetch;
@@ -76,6 +77,20 @@ fn run() -> io::Result<ExitCode> {
 
     let dir = config::config_dir();
     let (mut cfg, warning) = config::load(dir.as_deref());
+    // A preset for this run goes under the flags, which `dispatch` lays over
+    // it. One that takes a colour theme off has the terminal's colours put back.
+    let mut args = args;
+    if let Some(name) = &args.preset
+        && args.preset_command.is_none()
+    {
+        let preset = preset::find(dir.as_deref(), name).map_err(io::Error::other)?;
+        let themed = !cfg.theme.is_empty();
+        cfg = preset.over(&preset::config_text(dir.as_deref()));
+        if themed && cfg.theme.is_empty() && args.theme.is_none() {
+            args.theme = Some(theme::NONE.to_string());
+        }
+    }
+
     let result = if args.theme_command.is_some() {
         theme_command(args, dir, cfg)
     } else if args.preset_command.is_some() {
@@ -85,11 +100,6 @@ fn run() -> io::Result<ExitCode> {
     } else if let Some((setting, named)) = args.setting_command.clone() {
         setting_command(args, dir, cfg, setting, named)
     } else {
-        // Under the flags, which `dispatch` lays over it.
-        if let Some(name) = &args.preset {
-            let preset = preset::find(dir.as_deref(), name).map_err(io::Error::other)?;
-            cfg = preset.over(&preset::config_text(dir.as_deref()));
-        }
         dispatch(args, dir, cfg)
     };
 
@@ -307,6 +317,9 @@ fn wear_theme(args: &Args, dir: Option<&Path>, cfg: &mut Config) -> io::Result<O
     if cfg.theme.is_empty() || args.palette {
         return Ok(None);
     }
+    // A leaf colour asked for, by a flag or in the config, is kept; `auto`
+    // leaves it to the theme.
+    cfg.leaves_chosen |= cfg.bonsai_leaves != LeavesChoice::default();
     if cfg.theme == theme::AUTO {
         let leaves = !cfg.leaves_chosen;
         return Ok(Some(theme::follow(cfg, leaves)));
@@ -503,8 +516,22 @@ fn preset_command(args: Args, dir: Option<PathBuf>) -> io::Result<ExitCode> {
                     check: &check,
                 };
                 let at = current.map(|i| i + 1);
+                let now: Config = toml::from_str(&text).unwrap_or_default();
+                let colours = |i: usize| {
+                    let preset = i.checked_sub(1).and_then(|i| presets.get(i));
+                    let theme = preset.and_then(|p| p.theme()).unwrap_or(&now.theme);
+                    shown_colours(dir.as_deref(), &now, theme)
+                };
+                let recolour = picker::Recolour {
+                    show: &colours,
+                    restore: if now.theme.is_empty() {
+                        theme::reset()
+                    } else {
+                        colours(0)
+                    },
+                };
                 let picked =
-                    picker::pick("Presets", &entries, at, None, Some(naming), |i| {
+                    picker::pick("Presets", &entries, at, Some(recolour), Some(naming), |i| {
                         let cfg = match i.checked_sub(1) {
                             Some(i) => presets[i].over(&text),
                             None => toml::from_str(&text).unwrap_or_default(),
@@ -533,6 +560,7 @@ fn preset_command(args: Args, dir: Option<PathBuf>) -> io::Result<ExitCode> {
     };
 
     let target = require_dir(dir.as_deref())?;
+    let themed = !config::load(dir.as_deref()).0.theme.is_empty();
     let backup = preset::apply(target, &preset)?;
     let mut note = format!(
         "preset {} saved to {}",
@@ -542,12 +570,20 @@ fn preset_command(args: Args, dir: Option<PathBuf>) -> io::Result<ExitCode> {
     if let Some(backup) = backup {
         note.push_str(&format!("\nyour settings before it: {}", backup.display()));
     }
-    let (cfg, _) = config::load(dir.as_deref());
+    let (mut cfg, _) = config::load(dir.as_deref());
     if !cfg.theme.is_empty() {
         note.push_str(&format!(
-            "\nthe {} theme still colours it; `animfetch theme default` takes that off",
+            "\nit colours the terminal with the {} theme; `animfetch theme default` takes that off",
             cfg.theme
         ));
+    }
+    // This terminal takes the preset's colours now, or gives up the old ones.
+    if io::stdout().is_terminal() {
+        match wear_theme(&args, dir.as_deref(), &mut cfg)? {
+            Some(sequences) => recolour(&sequences)?,
+            None if themed => recolour(&theme::reset())?,
+            None => {}
+        }
     }
     kept(dir, note)
 }
@@ -825,6 +861,21 @@ fn setting_command(
         ));
     }
     kept(dir, note)
+}
+
+/// What shows a terminal the theme called `name`, while a list is open over a
+/// config that is `now`.
+fn shown_colours(dir: Option<&Path>, now: &Config, name: &str) -> String {
+    if name == theme::AUTO {
+        return theme::desktop(&now.theme_files).map_or_else(theme::reset, |t| t.sequences());
+    }
+    match theme::find(dir, name) {
+        Ok(found) => found.sequences(),
+        // No theme. Where there was none to begin with, nothing would change,
+        // so show the terminal as it was found.
+        Err(_) if now.theme.is_empty() => theme::reset() + picker::ORIGINAL_COLOURS,
+        Err(_) => theme::reset(),
+    }
 }
 
 /// After something was chosen and saved: show it on this terminal if a fetch is

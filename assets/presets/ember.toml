@@ -1,5 +1,6 @@
 description = "A burning fire"
 
+theme = "gruvbox-dark"
 animation = "fire"
 style = "raw"
 art_color = "own"

@@ -1,0 +1,18 @@
+description = "A juniper bonsai on warm paper (light)"
+
+theme = "solarized-light"
+animation = "bonsai"
+style = "half"
+art_color = "own"
+info_style = "minimal"
+color = true
+gray = false
+color_source = "config"
+accent = "#4f9e86"
+value = "#164a3e"
+gradient = ["#4f9e86", "#2f7a66", "#164a3e"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "juniper"
+border_left = ""
+border_bottom = ""

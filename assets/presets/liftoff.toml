@@ -1,0 +1,18 @@
+description = "A rocket on its way up"
+
+theme = "catppuccin-mocha"
+animation = "rocket"
+style = "raw"
+art_color = "own"
+info_style = "boxed"
+color = true
+gray = false
+color_source = "config"
+accent = "#fab387"
+value = "#cdd6f4"
+gradient = ["#f9e2af", "#fab387", "#f38ba8"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

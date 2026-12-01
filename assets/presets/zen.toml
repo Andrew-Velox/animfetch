@@ -1,5 +1,6 @@
-description = "A quiet pine bonsai"
+description = "A quiet pine bonsai on forest greens"
 
+theme = "everforest"
 animation = "bonsai"
 style = "half"
 art_color = "own"

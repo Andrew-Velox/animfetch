@@ -17,6 +17,7 @@ use crate::config::{self, Config};
 /// `command` row, which runs in a shell, nor text printed to the terminal as
 /// it stands.
 const KEYS: &[&str] = &[
+    "theme",
     "animation",
     "style",
     "art",
@@ -51,8 +52,35 @@ macro_rules! builtin {
 
 /// The presets that come with the program, in the order they are listed.
 const BUILTIN: &[(&str, &str)] = builtin![
-    "classic", "zen", "sakura", "momiji", "autumn", "lavender", "midnight", "ocean", "ember",
-    "dragon", "mono", "wallpaper",
+    // the default look first: its keys are what an empty config comes to
+    "classic",
+    "wallpaper",
+    // trees
+    "zen",
+    "sakura",
+    "momiji",
+    "autumn",
+    "lavender",
+    "sky",
+    "golden",
+    "paper",
+    "latte",
+    // everything else
+    "retro",
+    "midnight",
+    "galaxy",
+    "aurora",
+    "ocean",
+    "lagoon",
+    "forest",
+    "balance",
+    "ember",
+    "dragon",
+    "neon",
+    "inferno",
+    "liftoff",
+    "mono",
+    "gothic",
 ];
 
 #[derive(Debug, Clone)]
@@ -114,6 +142,21 @@ impl Preset {
         self.settings
             .iter()
             .all(|(key, value)| said.get(key) == Some(value))
+    }
+
+    /// The colour theme it sets: empty for none, and `None` where it leaves
+    /// whatever theme is in use alone.
+    pub fn theme(&self) -> Option<&str> {
+        self.settings.get("theme").and_then(toml::Value::as_str)
+    }
+
+    fn has_border(&self) -> bool {
+        ["border_left", "border_bottom"].iter().any(|key| {
+            self.settings
+                .get(*key)
+                .and_then(toml::Value::as_str)
+                .is_some_and(|name| !name.is_empty())
+        })
     }
 
     /// The colour that stands for it in a list.
@@ -211,6 +254,9 @@ pub fn all(config_dir: Option<&Path>) -> (Vec<Preset>, Vec<String>) {
     let mut wrong = Vec::new();
     for (name, text) in BUILTIN {
         match Preset::parse(name, text) {
+            // A build without the border pictures cannot keep a preset that
+            // names one: every run after would fail to find it.
+            Ok(preset) if !cfg!(feature = "bundled-borders") && preset.has_border() => {}
             Ok(preset) => presets.push(preset),
             Err(why) => wrong.push(why),
         }
@@ -303,12 +349,47 @@ mod tests {
     fn every_built_in_preset_reads_and_names_art_that_exists() {
         let (presets, wrong) = all(None);
         assert!(wrong.is_empty(), "{wrong:#?}");
-        assert_eq!(presets.len(), BUILTIN.len());
+        // Without the border pictures, the one preset that wears them is left out.
+        let without = usize::from(!cfg!(feature = "bundled-borders"));
+        assert_eq!(presets.len(), BUILTIN.len() - without);
         for preset in &presets {
             assert!(!preset.description.is_empty(), "{}", preset.name);
             let cfg = preset.over("");
             Animation::load(None, &cfg.animation)
                 .unwrap_or_else(|e| panic!("{}: {e}", preset.name));
+        }
+    }
+
+    #[test]
+    fn every_built_in_preset_fits_together() {
+        for theme in all(None).0 {
+            let name = &theme.name;
+            let cfg = theme.over("");
+
+            // The colour theme it asks for is one there is.
+            let colours = theme.theme().expect("every built-in sets a theme");
+            assert!(
+                colours.is_empty()
+                    || colours == crate::theme::AUTO
+                    || crate::theme::find(None, colours).is_ok(),
+                "{name}: no theme {colours:?}"
+            );
+            // Art with colours of its own is shown in the style that wears them.
+            let coloured = crate::anim::list(None)
+                .iter()
+                .any(|e| e.name == cfg.animation && e.coloured);
+            if coloured {
+                assert_eq!(cfg.style, crate::config::Style::Raw, "{name}");
+            }
+            for (slot, border) in [
+                (crate::border::Slot::Left, &cfg.border_left),
+                (crate::border::Slot::Bottom, &cfg.border_bottom),
+            ] {
+                if cfg!(feature = "bundled-borders") && !border.is_empty() {
+                    crate::border::check(slot, border, None)
+                        .unwrap_or_else(|e| panic!("{name}: {e}"));
+                }
+            }
         }
     }
 
@@ -359,7 +440,7 @@ mod tests {
         std::fs::write(folder(&dir).join("broken.toml"), "animation = ").unwrap();
 
         let (presets, wrong) = all(Some(&dir));
-        assert_eq!(presets.len(), BUILTIN.len() + 1);
+        assert_eq!(presets.len(), all(None).0.len() + 1);
         assert_eq!(find(Some(&dir), "zen").unwrap().over("").animation, "tree");
         assert_eq!(wrong.len(), 1);
         assert!(find(Some(&dir), "broken").unwrap_err().contains("broken"));

@@ -1,5 +1,6 @@
-description = "A bonsai in blossom"
+description = "A bonsai in blossom, rose and pine"
 
+theme = "rose-pine"
 animation = "bonsai"
 style = "half"
 art_color = "own"

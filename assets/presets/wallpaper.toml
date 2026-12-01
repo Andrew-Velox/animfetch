@@ -1,5 +1,6 @@
-description = "A bonsai, coloured by your desktop palette"
+description = "A bonsai that follows your desktop's colours"
 
+theme = "auto"
 animation = "bonsai"
 style = "half"
 art_color = "own"

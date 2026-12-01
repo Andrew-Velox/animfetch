@@ -6,8 +6,8 @@
 
 # A colour theme for the whole terminal, with the fetch to match:
 # `animfetch --list-themes` names them, `animfetch theme` previews them. Empty is
-# none. While set it wins over `accent`, `value`, `gradient`, `color_source` and
-# the leaf colour below.
+# none. While set it wins over `accent`, `value`, `gradient` and `color_source`,
+# and picks the leaf colour where that is "auto".
 # "auto" follows your desktop's colours, read from the first of these kitty
 # colour files that exists.
 theme = ""

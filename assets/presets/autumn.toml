@@ -1,5 +1,6 @@
-description = "A maple turned orange"
+description = "A maple turned orange, warm and retro"
 
+theme = "gruvbox-dark"
 animation = "maple"
 style = "half"
 art_color = "own"

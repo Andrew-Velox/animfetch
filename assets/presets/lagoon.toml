@@ -1,0 +1,18 @@
+description = "Dolphins leaping in blue-green water"
+
+theme = "solarized-dark"
+animation = "dolphin-swim"
+style = "half"
+art_color = "own"
+info_style = "boxed"
+color = true
+gray = false
+color_source = "config"
+accent = "#2aa198"
+value = "#93a1a1"
+gradient = ["#93e0d8", "#2aa198", "#268bd2"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

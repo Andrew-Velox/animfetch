@@ -1,5 +1,6 @@
-description = "A red maple"
+description = "A red maple in ink and waves"
 
+theme = "kanagawa"
 animation = "maple"
 style = "half"
 art_color = "own"

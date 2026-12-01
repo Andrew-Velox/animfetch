@@ -1,0 +1,18 @@
+description = "A coral bonsai on a light, soft screen"
+
+theme = "catppuccin-latte"
+animation = "bonsai"
+style = "half"
+art_color = "own"
+info_style = "sections"
+color = true
+gray = false
+color_source = "config"
+accent = "#d9533d"
+value = "#4c4f69"
+gradient = ["#f26b52", "#d9533d", "#7c2418"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "coral"
+border_left = ""
+border_bottom = ""

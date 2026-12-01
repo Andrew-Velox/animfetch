@@ -1,5 +1,6 @@
 description = "A butterfly with no colour at all"
 
+theme = ""
 animation = "butterfly"
 style = "raw"
 art_color = "own"

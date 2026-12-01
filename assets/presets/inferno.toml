@@ -1,0 +1,18 @@
+description = "A wall of flame"
+
+theme = "gruvbox-dark"
+animation = "fire2"
+style = "raw"
+art_color = "own"
+info_style = "iconic"
+color = true
+gray = false
+color_source = "config"
+accent = "#fe8019"
+value = "#ebdbb2"
+gradient = ["#fabd2f", "#fe8019", "#fb4934"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

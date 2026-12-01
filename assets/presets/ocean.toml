@@ -1,5 +1,6 @@
-description = "A turning earth in sea colours"
+description = "A turning earth in deep sea blues"
 
+theme = "solarized-dark"
 animation = "earth"
 style = "raw"
 art_color = "own"

@@ -1,5 +1,6 @@
-description = "A flying dragon in its own colours"
+description = "A flying dragon at dusk"
 
+theme = "dracula"
 animation = "dragon"
 style = "raw"
 art_color = "own"
