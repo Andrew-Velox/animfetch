@@ -170,6 +170,25 @@ animfetch            # interactive: animfetch owns the prompt
 scroll, then detaches and paints them while your own shell runs underneath with
 its history, completion and aliases intact. Undo with `animfetch --unpin`.
 
+### Keeping your scrollback (kitty)
+
+Terminals keep only what scrolls off the top row, so output that leaves a scroll
+region under the art cannot be scrolled back to. In kitty, animfetch can give the
+art a split of its own instead: the shell keeps its whole scrollback, and scrolls
+under the art. Add to `kitty.conf`, then quit kitty and start it again:
+
+```conf
+allow_remote_control socket-only
+listen_on unix:${XDG_RUNTIME_DIR}/kitty-{kitty_pid}.sock
+window_border_width 0      # optional: no outline around the two splits
+```
+
+`--pin` then does this by itself, switching the tab to kitty's `splits` layout.
+On macOS, where `XDG_RUNTIME_DIR` is not set, name a directory only you can
+write to. Programs on your machine can control kitty through that socket.
+Without these settings, in other terminals and inside tmux, the pin shares the
+screen as described above.
+
 A terminal holds one pin. A bare `animfetch --pin`, which is what a shell's
 startup file runs, leaves a pin that is already there alone, so nested shells
 stay quiet. `--pin` with settings (`animfetch --pin --no-color`) replaces it,

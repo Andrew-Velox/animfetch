@@ -33,6 +33,7 @@ mod prompt;
 mod render;
 mod rows;
 mod setting;
+mod split;
 mod term;
 mod theme;
 
@@ -59,6 +60,13 @@ fn main() -> ExitCode {
 }
 
 fn run() -> io::Result<ExitCode> {
+    // The inside of a pin's kitty split, which is nobody's to type and so is
+    // not among the options.
+    let mut argv = std::env::args().skip(1);
+    if argv.next().is_some_and(|a| a == split::HOLD_FLAG) {
+        return split::hold(&argv.collect::<Vec<_>>()).map(|()| ExitCode::SUCCESS);
+    }
+
     let args = match Args::parse() {
         Ok(Parsed::Run(args)) => args,
         Ok(Parsed::Help) => {
@@ -280,7 +288,7 @@ fn dispatch(args: Args, dir: Option<PathBuf>, mut cfg: Config) -> io::Result<Exi
 
     if args.pin {
         let existing = args.existing_pin();
-        let started = pin::start(&fetch, existing)?;
+        let started = pin::start(&fetch, existing, worn.as_deref())?;
 
         // Only the process the shell ran; the one drawing has nothing to add.
         if started != pin::Started::Finished {

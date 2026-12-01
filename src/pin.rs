@@ -1,19 +1,23 @@
 //! Pinning the fetch above your own shell, keeping its history and aliases.
 //!
-//! Safe from a separate process because: the scroll region means our rows are
-//! never scrolled, each frame is one write bracketed by save/restore cursor,
-//! and painting pauses when something other than the shell holds the terminal.
-//! That last one is what keeps the cat off the top of `vim`.
+//! In a kitty that takes remote control the fetch gets a split of its own, see
+//! [`crate::split`], and the shell's screen is left alone. Everywhere else it
+//! shares the screen, which is safe from a separate process because: the scroll
+//! region means our rows are never scrolled, each frame is one write bracketed
+//! by save/restore cursor, and painting pauses when something other than the
+//! shell holds the terminal. That last one is what keeps the cat off the top of
+//! `vim`.
 
 use std::io::{self, Write};
-use std::path::PathBuf;
+use std::os::fd::AsRawFd;
+use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use crate::bonsai;
 use crate::layout::{Fetch, Layout, Split};
 use crate::render::Pane;
 use crate::theme as theme_colours;
-use crate::{palette, render, term};
+use crate::{palette, render, split, term};
 
 /// How often to re-check the terminal size while pinned.
 const RESIZE_POLL: Duration = Duration::from_millis(500);
@@ -50,7 +54,13 @@ pub const KEPT_NOTE: &str = "this terminal keeps the pin it has; new terminals s
 settings\n(to change this one now: animfetch --unpin, then animfetch --pin)";
 
 /// Set up the screen, then detach and animate until the terminal goes away.
-pub fn start(fetch: &Fetch<'_>, existing: Existing) -> io::Result<Started> {
+/// `colours` are the sequences that dress a terminal in the theme in use, which
+/// a split opened for the fetch has yet to be told.
+pub fn start(
+    fetch: &Fetch<'_>,
+    existing: Existing,
+    colours: Option<&str>,
+) -> io::Result<Started> {
     // Claiming is one atomic create, not a check followed by a write: two
     // shells starting on the same terminal at once could otherwise both see no
     // owner and both go on to animate the same rows.
@@ -65,7 +75,7 @@ pub fn start(fetch: &Fetch<'_>, existing: Existing) -> io::Result<Started> {
             return Ok(Started::Kept);
         };
         out.flush()?;
-        wait_for_exit(old);
+        wait_for_exit(old.pid);
 
         if !claim_terminal()? {
             return Ok(Started::Kept);
@@ -75,7 +85,7 @@ pub fn start(fetch: &Fetch<'_>, existing: Existing) -> io::Result<Started> {
     let (cols, rows) = term::size();
     let layout = Layout::pinned(fetch, cols, rows);
 
-    let Some(split) = Split::fit(&layout, fetch.cfg, rows) else {
+    let Some(shared) = Split::fit(&layout, fetch.cfg, rows) else {
         release_terminal();
         return Err(io::Error::other("terminal too short to pin a fetch"));
     };
@@ -84,16 +94,40 @@ pub fn start(fetch: &Fetch<'_>, existing: Existing) -> io::Result<Started> {
     // SAFETY: both calls only read process state.
     let shell_pgid = unsafe { libc::getpgid(libc::getppid()) };
 
+    // Named while the terminal is surely there: once it has gone it has no
+    // name, and these are still to be removed.
+    let pid_file = pid_path()?;
+    let split_file = split_path()?;
+    // Left by a pin whose end went unseen, it would be taken for this one's.
+    let _ = std::fs::remove_file(&split_file);
+
+    // A split of its own where kitty will make one: a row for the gap, as
+    // below a shared pane. If it will not, say why and share the screen.
+    let mut refused = None;
+    let own = split::shell_window().and_then(|shell| {
+        let want = shared.pane_h as u16 + 1;
+        split::open(shell, want, rows, &pid_file)
+            .map_err(|e| refused = Some(e))
+            .ok()
+    });
+
     // Before the fork, so the region exists before the shell's next prompt.
     let mut stdout = io::stdout();
-    write!(
-        stdout,
-        "{}{}{}{}",
-        term::CLEAR_SCREEN,
-        term::scroll_region(split.scroll_top, rows),
-        term::SET_ORIGIN_MODE,
-        term::HOME
-    )?;
+    if let Some(own) = &own {
+        std::fs::write(&split_file, own.windows.record())?;
+    } else {
+        write!(
+            stdout,
+            "{}{}{}{}",
+            term::CLEAR_SCREEN,
+            term::scroll_region(shared.scroll_top, rows),
+            term::SET_ORIGIN_MODE,
+            term::HOME
+        )?;
+        if let Some(e) = refused {
+            writeln!(stdout, "animfetch: no kitty split, pinned in place instead: {e}")?;
+        }
+    }
     stdout.flush()?;
 
     // SAFETY: getppid only reads process state.
@@ -102,6 +136,9 @@ pub fn start(fetch: &Fetch<'_>, existing: Existing) -> io::Result<Started> {
     // SAFETY: single-threaded here, so the child inherits no locks.
     match unsafe { libc::fork() } {
         -1 => {
+            if let Some(own) = &own {
+                forget_split(own, &split_file);
+            }
             release_terminal();
             return Err(io::Error::last_os_error());
         }
@@ -120,8 +157,31 @@ pub fn start(fetch: &Fetch<'_>, existing: Existing) -> io::Result<Started> {
     // SAFETY: valid on self here, since we are not a session leader.
     unsafe { libc::setpgid(0, 0) };
 
-    let result = animate(fetch, shell_pgid, shell_pid);
-    let _ = std::fs::remove_file(pid_path()?);
+    if let Some(own) = &own {
+        // Everything drawn from here on goes to the split. Standard input stays
+        // the shell's terminal, which is how the shell is watched.
+        // SAFETY: both descriptors are open, and ours.
+        if unsafe { libc::dup2(own.tty.as_raw_fd(), libc::STDOUT_FILENO) } < 0 {
+            let error = io::Error::last_os_error();
+            forget_split(own, &split_file);
+            release_terminal();
+            return Err(error);
+        }
+        // The new split has none of the theme's colours yet.
+        if let Some(colours) = colours.filter(|_| fetch.cfg.color) {
+            let _ = io::stdout().write_all(colours.as_bytes());
+        }
+    }
+
+    let windows = own.as_ref().map(|own| own.windows);
+    let result = animate(fetch, shell_pgid, shell_pid, windows);
+    let _ = std::fs::remove_file(&pid_file);
+
+    if let Some(own) = &own {
+        // The split closes itself once the lock goes, which is when we do.
+        forget_split(own, &split_file);
+        return result.map(|()| Started::Finished);
+    }
 
     // Pictures outlive the scroll region unless they are taken away.
     let mut gone = String::new();
@@ -139,6 +199,13 @@ pub fn start(fetch: &Fetch<'_>, existing: Existing) -> io::Result<Started> {
     result.map(|()| Started::Finished)
 }
 
+/// Undo what a split pin leaves behind, bar the split itself.
+fn forget_split(own: &split::Opened, record: &Path) {
+    own.windows.restore_shell();
+    let _ = std::fs::remove_file(&own.lock_path);
+    let _ = std::fs::remove_file(record);
+}
+
 /// Whether a fetch is pinned to this terminal.
 pub fn pinned_here() -> bool {
     matches!(live_owner(), Ok(Some(_)))
@@ -147,18 +214,27 @@ pub fn pinned_here() -> bool {
 /// Stop the instance pinned to this terminal, if any.
 pub fn stop() -> io::Result<bool> {
     let mut stdout = io::stdout();
-    if end_owner(&mut stdout)?.is_none() {
+    let Some(ended) = end_owner(&mut stdout)? else {
         return Ok(false);
-    }
+    };
 
-    write!(stdout, "{}{}", term::CLEAR_SCREEN, term::move_to(1, 1))?;
-    stdout.flush()?;
+    // A split took nothing of the shell's screen, so there is nothing to wipe.
+    if !ended.had_split {
+        write!(stdout, "{}{}", term::CLEAR_SCREEN, term::move_to(1, 1))?;
+        stdout.flush()?;
+    }
     Ok(true)
 }
 
+/// The pin that [`end_owner`] took down.
+struct Ended {
+    pid: libc::pid_t,
+    had_split: bool,
+}
+
 /// Signal the pinned process, free the terminal for the next claim and take its
-/// pictures and its scroll region away. Its pid, or `None` if nothing was there.
-fn end_owner(out: &mut impl Write) -> io::Result<Option<libc::pid_t>> {
+/// split, or its pictures and scroll region, away. `None` if nothing was there.
+fn end_owner(out: &mut impl Write) -> io::Result<Option<Ended>> {
     let Some(pid) = live_owner()? else {
         return Ok(None);
     };
@@ -166,6 +242,20 @@ fn end_owner(out: &mut impl Write) -> io::Result<Option<libc::pid_t>> {
     // SAFETY: `pid` came from our pid file and was just confirmed alive.
     unsafe { libc::kill(pid, libc::SIGTERM) };
     let _ = std::fs::remove_file(pid_path()?);
+
+    let record = split_path()?;
+    if let Some(windows) = std::fs::read_to_string(&record)
+        .ok()
+        .and_then(|text| split::Windows::from_record(&text))
+    {
+        // Closed here and now, so a pin that follows finds the room free.
+        windows.close();
+        let _ = std::fs::remove_file(record);
+        return Ok(Some(Ended {
+            pid,
+            had_split: true,
+        }));
+    }
 
     let mut gone = String::new();
     crate::border::clear_if_supported(&mut gone);
@@ -175,7 +265,10 @@ fn end_owner(out: &mut impl Write) -> io::Result<Option<libc::pid_t>> {
         term::RESET_ORIGIN_MODE,
         term::RESET_SCROLL_REGION
     )?;
-    Ok(Some(pid))
+    Ok(Some(Ended {
+        pid,
+        had_split: false,
+    }))
 }
 
 /// Until `pid` is gone, so it cannot paint one more frame over its successor.
@@ -190,10 +283,20 @@ fn wait_for_exit(pid: libc::pid_t) {
     }
 }
 
-fn animate(fetch: &Fetch<'_>, shell_pgid: libc::pid_t, shell_pid: libc::pid_t) -> io::Result<()> {
+/// Draw until the shell goes. `own` names the windows of a split of our own,
+/// which standard output is then; otherwise it is the shell's screen.
+fn animate(
+    fetch: &Fetch<'_>,
+    shell_pgid: libc::pid_t,
+    shell_pid: libc::pid_t,
+    own: Option<split::Windows>,
+) -> io::Result<()> {
     let cfg = fetch.cfg;
     let mut stdout = io::stdout();
-    let mut pane = Pane::new().with_origin_mode();
+    let mut pane = match own {
+        Some(_) => Pane::new(),
+        None => Pane::new().with_origin_mode(),
+    };
 
     // Only colours can change under a pinned fetch. `cfg` still owns geometry.
     let mut theme = cfg.clone();
@@ -205,8 +308,22 @@ fn animate(fetch: &Fetch<'_>, shell_pgid: libc::pid_t, shell_pid: libc::pid_t) -
     let mut live = crate::fetch::Live::new(cfg, fetch.items);
 
     let (mut cols, mut rows) = term::size();
-    let mut layout = Layout::pinned(fetch, cols, rows);
-    let mut split = Split::fit(&layout, cfg, rows);
+    let fit = |cols: u16, rows: u16| {
+        if own.is_some() {
+            // All of the split is the fetch's, bar the row left as a gap.
+            let pane_h = usize::from(rows.saturating_sub(1)).max(1);
+            let layout = Layout::within(fetch, cols, pane_h);
+            (layout, Some((pane_h, 1)))
+        } else {
+            let layout = Layout::pinned(fetch, cols, rows);
+            let split = Split::fit(&layout, cfg, rows);
+            (layout, split.map(|s| (s.pane_h, s.scroll_top)))
+        }
+    };
+    // The pane's height, and the first row below it that scrolls.
+    let (mut layout, mut split) = fit(cols, rows);
+    // The width and rows of both windows that the split's height was set for.
+    let mut fitted = own.and_then(|_| both_windows(cols, rows));
     layout.show_borders(&mut stdout, &mut pane)?;
 
     let interval = cfg.frame_interval();
@@ -227,6 +344,8 @@ fn animate(fetch: &Fetch<'_>, shell_pgid: libc::pid_t, shell_pid: libc::pid_t) -
             return Ok(()); // the controlling terminal went away
         }
         let holds_terminal = foreground == shell_pgid;
+        // Nothing the shell runs can draw over a split of our own.
+        let may_paint = own.is_some() || holds_terminal;
 
         // Every frame, not on the slow poll. Terminals drop the scroll region
         // when the window resizes, and until we set it again our absolute rows
@@ -236,22 +355,26 @@ fn animate(fetch: &Fetch<'_>, shell_pgid: libc::pid_t, shell_pid: libc::pid_t) -
         let (w, h) = term::size();
         if (w, h) != (cols, rows) {
             (cols, rows) = (w, h);
-            layout = Layout::pinned(fetch, cols, rows);
-            split = Split::fit(&layout, cfg, rows);
-            layout.show_borders(&mut stdout, &mut pane)?;
+            (layout, split) = fit(cols, rows);
+            // A failed write means the terminal is gone.
+            if layout.show_borders(&mut stdout, &mut pane).is_err() {
+                return Ok(());
+            }
 
-            if let Some(s) = &split {
-                reassert_region(&mut stdout, s.scroll_top, rows)?;
+            if let (None, Some((_, top))) = (own, split) {
+                reassert_region(&mut stdout, top, rows)?;
             }
             pane.invalidate();
         }
 
-        if holds_terminal {
-            if !had_terminal {
-                // A full-screen program may have reset the region on exit.
-                let top = split.as_ref().map_or(1, |s| s.scroll_top);
-                reassert_region(&mut stdout, top, rows)?;
-                pane.invalidate();
+        if may_paint {
+            if holds_terminal && !had_terminal {
+                if own.is_none() {
+                    // A full-screen program may have reset the region on exit.
+                    let top = split.map_or(1, |(_, top)| top);
+                    reassert_region(&mut stdout, top, rows)?;
+                    pane.invalidate();
+                }
                 // Something else had the terminal and has finished with it.
                 layout.react(bonsai::Event::Finished);
             }
@@ -259,10 +382,9 @@ fn animate(fetch: &Fetch<'_>, shell_pgid: libc::pid_t, shell_pid: libc::pid_t) -
             live.tick();
             layout.animate(phase, &theme);
 
-            if let Some(split) = &split {
+            if let Some((pane_h, _)) = split {
                 let lines = render::compose(&layout.scene_with(phase, live.items()), &theme);
                 // A failed write means the terminal is gone.
-                let pane_h = split.pane_h;
                 let painted = pane.paint_with(&mut stdout, &lines, pane_h, |all, out| {
                     layout.draw_art(all, pane_h, &theme, out);
                 });
@@ -282,8 +404,12 @@ fn animate(fetch: &Fetch<'_>, shell_pgid: libc::pid_t, shell_pid: libc::pid_t) -
             let palette = palette.changed();
             if desktop.changed() {
                 let sequences = theme_colours::follow(&mut theme, !cfg.leaves_chosen);
-                if holds_terminal && cfg.color {
+                if may_paint && cfg.color {
                     let _ = stdout.write_all(sequences.as_bytes());
+                }
+                // The shell's window is a second one to dress.
+                if own.is_some() && holds_terminal && cfg.color {
+                    let _ = io::stderr().write_all(sequences.as_bytes());
                 }
                 if let Some(planting) = &fetch.animation.bonsai {
                     layout.redress(planting.species(), &theme);
@@ -293,10 +419,31 @@ fn animate(fetch: &Fetch<'_>, shell_pgid: libc::pid_t, shell_pid: libc::pid_t) -
                 crate::palette::apply(&mut theme);
                 pane.invalidate();
             }
+
+            // The terminal was resized, which kitty shares out by proportion:
+            // give the split the height the fetch wants at this size. A change
+            // in neither is the divider being dragged, and is left as it is.
+            if let Some(windows) = own
+                && let Some(now) = both_windows(cols, rows)
+                && fitted.is_none_or(|(w, total)| w != now.0 || total.abs_diff(now.1) > 1)
+            {
+                fitted = Some(now);
+                let whole = Layout::pinned(fetch, now.0, now.1);
+                if let Some(s) = Split::fit(&whole, cfg, now.1) {
+                    windows.resize(libc::STDOUT_FILENO, s.pane_h as u16 + 1);
+                }
+            }
         }
 
         std::thread::sleep(interval);
     }
+}
+
+/// The width of a split of our own, and the rows it and the shell's window have
+/// between them. `rows` is the split's.
+fn both_windows(cols: u16, rows: u16) -> Option<(u16, u16)> {
+    let (_, shell_rows) = term::size_of(libc::STDIN_FILENO)?;
+    Some((cols, rows.saturating_add(shell_rows)))
 }
 
 /// Re-establish the scroll region. Bracketed with save/restore because setting
@@ -337,6 +484,11 @@ fn pid_path() -> io::Result<PathBuf> {
         .map(|c| if c.is_alphanumeric() { c } else { '-' })
         .collect();
     Ok(dir.join(format!("animfetch-{slug}.pid")))
+}
+
+/// Where the windows of a split pin are written down, beside the pid file.
+fn split_path() -> io::Result<PathBuf> {
+    Ok(pid_path()?.with_extension("split"))
 }
 
 /// The pid pinned to this terminal, if one is recorded and still running.

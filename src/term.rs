@@ -119,6 +119,11 @@ pub fn size() -> (u16, u16) {
     (100, 40)
 }
 
+/// `(columns, rows)` of the terminal on `fd`, if it is one.
+pub fn size_of(fd: RawFd) -> Option<(u16, u16)> {
+    winsize(fd)
+}
+
 /// `(columns, rows)` for a file descriptor, or `None` if it is not a terminal.
 fn winsize(fd: RawFd) -> Option<(u16, u16)> {
     raw_winsize(fd).map(|ws| (ws.ws_col, ws.ws_row))
