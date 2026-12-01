@@ -49,6 +49,22 @@ pub struct Scene<'a> {
     pub width: usize,
     /// Ornaments down the left and along the bottom, if there are any.
     pub border: Option<&'a Frame>,
+    /// How many rows will be shown, where not all of them need be.
+    pub room: usize,
+}
+
+impl Scene<'_> {
+    /// The same for a pane that shows only the first `rows` rows.
+    pub fn kept_within(self, rows: usize) -> Self {
+        Self { room: rows, ..self }
+    }
+}
+
+/// The row that art of `art` rows starts on, beside `info` rows, where `room`
+/// rows are shown: centred against the info, but never so low that the art runs
+/// out of sight while there is room to hold it higher.
+pub fn art_top(art: usize, info: usize, room: usize) -> usize {
+    ((art.max(info) - art) / 2).min(room.saturating_sub(art))
 }
 
 /// Build the fetch pane: art on the left, info on the right. The prompt isn't
@@ -62,6 +78,7 @@ pub fn compose(scene: &Scene<'_>, cfg: &Config) -> Vec<String> {
         phase,
         width: avail_w,
         border,
+        room,
     } = scene;
 
     let info = info::build(title, items, cfg);
@@ -76,7 +93,7 @@ pub fn compose(scene: &Scene<'_>, cfg: &Config) -> Vec<String> {
 
     // Centre the shorter pane against the taller one.
     let height = art.len().max(info.len());
-    let art_top = (height - art.len()) / 2;
+    let art_top = art_top(art.len(), info.len(), room);
     let info_top = (height - info.len()) / 2;
 
     let mut out = Vec::with_capacity(height + 2);
@@ -151,6 +168,48 @@ mod tests {
     use super::*;
     use crate::config::InfoStyle;
     use unicode_width::UnicodeWidthStr;
+
+    #[test]
+    fn art_beside_a_taller_info_stays_inside_a_short_pane() {
+        // Centred where all of it is seen.
+        assert_eq!(art_top(12, 22, usize::MAX), 5);
+        assert_eq!(art_top(12, 22, 18), 5);
+        // Raised where centring would push its foot out of sight: a picture
+        // that did so was left out altogether.
+        assert_eq!(art_top(18, 22, 18), 0);
+        assert_eq!(art_top(16, 22, 18), 2);
+        // Taller than the pane, it starts at the top.
+        assert_eq!(art_top(20, 22, 18), 0);
+        // Taller than the info, there is nothing to centre it against.
+        assert_eq!(art_top(22, 12, 30), 0);
+
+    }
+
+    #[test]
+    fn a_short_pane_shows_the_whole_of_art_that_fits_it() {
+        let cfg = Config {
+            color: false,
+            ..Config::default()
+        };
+        let items = sample_items();
+        let info = info_height("me", &items, &cfg);
+        // Art that fits the pane, which the info is too tall for.
+        let room = info - 2;
+        let art = vec!["#".to_string(); room];
+        let scene = Scene {
+            art: &art,
+            art_w: 1,
+            title: "me",
+            items: &items,
+            phase: 0,
+            width: 80,
+            border: None,
+            room: usize::MAX,
+        };
+        let lines = compose(&scene.kept_within(room), &cfg);
+        let shown = lines.iter().take(room).filter(|l| l.starts_with('#')).count();
+        assert_eq!(shown, room, "{lines:#?}");
+    }
 
     #[test]
     fn a_name_of_their_own_is_shown_by_the_styles_that_show_names() {
@@ -272,6 +331,7 @@ mod tests {
                         phase: 0,
                         width,
                         border: Some(&frame),
+                        room: usize::MAX,
                     };
                     for line in compose(&scene, &cfg) {
                         assert!(
@@ -330,6 +390,7 @@ mod tests {
                                 phase: 0,
                                 width,
                                 border: None,
+                                room: usize::MAX,
                             };
                             for line in compose(&scene, &cfg) {
                                 let seen = visible_width(&line);

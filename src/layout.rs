@@ -38,8 +38,8 @@ pub struct Layout<'a> {
     garden: Option<Garden>,
     /// How a grown tree was planted, to grow it again in other colours.
     planted: Option<(u32, Option<(usize, usize)>)>,
-    /// The pane row the art starts on, for art that is a picture.
-    art_top: usize,
+    /// The rows of the info beside the art, which a picture is centred against.
+    info_h: usize,
     /// Whether the art may have left pictures on the screen to take away.
     may_picture: bool,
 }
@@ -136,15 +136,11 @@ impl<'a> Layout<'a> {
             (frames, art_w, frame, garden)
         };
 
-        // Where `compose` will put the art: centred against the info.
-        let art_top = garden.as_ref().map_or(0, |g| {
-            let rows = g.rows();
-            (render::info_height(title, items, cfg).max(rows) - rows) / 2
-        });
+        let info_h = render::info_height(title, items, cfg);
 
         Self {
             planted,
-            art_top,
+            info_h,
             may_picture: animation.bonsai.as_ref().is_some_and(|p| p.pictures()),
             frames,
             art_w,
@@ -170,11 +166,12 @@ impl<'a> Layout<'a> {
     /// Add what has changed in a pictured art to `out`, or `all` of it, for a
     /// pane `pane_h` rows tall at the top of the screen.
     pub fn draw_art(&mut self, all: bool, pane_h: usize, cfg: &Config, out: &mut String) {
-        let top = self.art_top;
         if let Some(garden) = &mut self.garden
             // A picture is not cut off as rows are: it must fit or stay away.
-            && top + garden.rows() <= pane_h
+            && garden.rows() <= pane_h
         {
+            // Where `compose` leaves the room for it.
+            let top = render::art_top(garden.rows(), self.info_h, pane_h);
             garden.send(all, cfg, out, |out, col, row| {
                 out.push_str(&term::move_to((top + row + 1) as u16, col as u16 + 1));
             });
@@ -184,10 +181,10 @@ impl<'a> Layout<'a> {
     /// The same for the modes that print down the page, the cursor standing at
     /// the pane's top-left, where it is left.
     pub fn draw_art_here(&mut self, all: bool, cfg: &Config, out: &mut String) {
-        let top = self.art_top;
         let Some(garden) = &mut self.garden else {
             return;
         };
+        let top = render::art_top(garden.rows(), self.info_h, usize::MAX);
         let start = out.len();
         out.push_str("\x1b7");
         let marked = out.len();
@@ -281,6 +278,7 @@ impl<'a> Layout<'a> {
             phase,
             width: self.width,
             border: self.frame.as_ref(),
+            room: usize::MAX,
         }
     }
 

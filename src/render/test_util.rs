@@ -34,6 +34,7 @@ pub fn scene<'a>(
         phase: 0,
         width,
         border: None,
+        room: usize::MAX,
     }
 }
 
