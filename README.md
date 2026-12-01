@@ -309,13 +309,24 @@ while one is your animation the list shows them on `cat-run`. The layouts are
 ## Choosing an animation
 
 ```sh
-animfetch animation              # all of them: pick one, previewed live
+animfetch animation              # pick a sort, then one of it
+animfetch animation trees        # go straight to one sort's list
 animfetch animation maple        # keep one by name
 ```
 
-The list has every built-in animation, the bonsai and maple, and your own, each
-shown moving as you reach it, with the arrows or the mouse. `Enter` or a click
-keeps it; `Esc` cancels. `animfetch anim` is the same command.
+Animations come in three sorts, listed first:
+
+| sort | what it is |
+|---|---|
+| `coloured` | art with colours of its own |
+| `plain` | art of characters alone, which takes your theme's colours |
+| `trees` | the bonsai and maple, grown on the spot |
+
+Choose one to see its animations. Each is shown moving as you reach it, with the
+arrows or the mouse. `Enter` or a click opens a sort or keeps an animation;
+`Esc` or `Backspace` goes back from a list to the sorts, and leaves from there.
+Your own art is sorted by whether its frames carry colour. `animfetch anim` is
+the same command.
 
 Art with colours of its own needs the `raw` style to wear them, so the list
 shows it that way and keeping it sets `style = "raw"`, saying so. `-a` still

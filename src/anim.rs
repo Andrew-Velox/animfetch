@@ -397,6 +397,60 @@ pub struct Entry {
     pub path: Option<std::path::PathBuf>,
 }
 
+/// The three sorts of animation, as the list of them is divided.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+    /// Frames that carry colours of their own.
+    Coloured,
+    /// Frames of characters alone, coloured by the theme.
+    Plain,
+    /// Grown on the spot instead of read from frames.
+    Trees,
+}
+
+impl Kind {
+    /// In the order they are listed.
+    pub const ALL: [Kind; 3] = [Kind::Coloured, Kind::Plain, Kind::Trees];
+
+    /// What it is called, on screen and on the command line.
+    pub fn word(self) -> &'static str {
+        match self {
+            Kind::Coloured => "coloured",
+            Kind::Plain => "plain",
+            Kind::Trees => "trees",
+        }
+    }
+
+    pub fn about(self) -> &'static str {
+        match self {
+            Kind::Coloured => "Art with colours of its own",
+            Kind::Plain => "Art that takes your theme's colours",
+            Kind::Trees => "Trees grown on the spot, moving in the wind",
+        }
+    }
+
+    /// The one to show for the whole sort, when none of it is in use.
+    pub fn showpiece(self) -> &'static str {
+        match self {
+            Kind::Coloured => "dragon",
+            Kind::Plain => DEFAULT_NAME,
+            Kind::Trees => bonsai::MAPLE,
+        }
+    }
+}
+
+impl Entry {
+    /// Which sort it is, by what is in it: your own art sorts itself the same
+    /// way the built-in art does.
+    pub fn kind(&self) -> Kind {
+        match self {
+            Entry { frames: 0, .. } => Kind::Trees,
+            Entry { coloured: true, .. } => Kind::Coloured,
+            _ => Kind::Plain,
+        }
+    }
+}
+
 pub fn list(dir: Option<&Path>) -> Vec<Entry> {
     let mut entries: Vec<Entry> = BUNDLED
         .iter()
@@ -779,6 +833,53 @@ mod tests {
                 .any(|f| f.art.iter().any(|(_, colour)| colour.is_some()));
             assert_eq!(entry.coloured, read, "{}", entry.name);
         }
+    }
+
+    #[test]
+    fn every_animation_is_one_of_three_sorts() {
+        let listed = list(None);
+        let of = |kind| listed.iter().filter(move |e| e.kind() == kind);
+        let total: usize = Kind::ALL.iter().map(|&k| of(k).count()).sum();
+        assert_eq!(total, listed.len());
+        for kind in Kind::ALL {
+            assert!(
+                of(kind).any(|e| e.name == kind.showpiece()),
+                "{kind:?} has no {}",
+                kind.showpiece()
+            );
+        }
+        let trees: Vec<&str> = of(Kind::Trees).map(|e| e.name.as_str()).collect();
+        assert_eq!(trees, ["bonsai", "maple"]);
+    }
+
+    #[test]
+    fn the_art_folders_say_what_is_in_them() {
+        // `coloured/` holds art with colours of its own and `plain/` art
+        // without. The program goes by what is in a frame, so this is what
+        // keeps the folders from telling a different story.
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/anim");
+        let mut seen = 0;
+        let mut folders = vec![root.clone()];
+        while let Some(folder) = folders.pop() {
+            for path in fs::read_dir(&folder).unwrap().map(|e| e.unwrap().path()) {
+                if path.is_dir() {
+                    folders.push(path);
+                }
+            }
+            let frames = read_frame_dir(&folder).unwrap();
+            if frames.is_empty() {
+                continue;
+            }
+            let inside = folder.strip_prefix(&root).unwrap();
+            let coloured = match inside.iter().next().and_then(|s| s.to_str()) {
+                Some("coloured") => true,
+                Some("plain") => false,
+                _ => panic!("{inside:?} is in neither coloured/ nor plain/"),
+            };
+            assert_eq!(carries_colour(&frames), coloured, "{inside:?}");
+            seen += 1;
+        }
+        assert_eq!(seen, BUNDLED.len());
     }
 
     #[test]

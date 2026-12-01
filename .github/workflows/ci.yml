@@ -115,7 +115,7 @@ jobs:
 
           # Every bundled animation must load in every style. Names come from
           # --list, not from the directory tree: art can be filed in category
-          # folders, so `assets/anim/*/` would offer `animals` as if it were an
+          # folders, so `assets/anim/*/` would offer `plain` as if it were an
           # animation. There is no animation directory in the runner's HOME, so
           # these can only resolve through the bundled copies.
           names=$(run --list | awk '{print ($1 == "*") ? $2 : $1}')

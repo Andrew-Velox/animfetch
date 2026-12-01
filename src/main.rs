@@ -40,7 +40,7 @@ use std::io::{self, IsTerminal, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use anim::Animation;
+use anim::{Animation, Kind};
 use cli::{Args, Parsed};
 use config::{Choice, Config, Style};
 use layout::Fetch;
@@ -577,6 +577,96 @@ fn style_for(entry: &anim::Entry, style: Style) -> Style {
     if entry.coloured { Style::Raw } else { style }
 }
 
+/// Choose among the sorts of animation, then among the animations of one, on
+/// the screen. Leaving a sort's list goes back to the sorts. `open` starts in
+/// one of them.
+fn browse_animations(
+    args: &Args,
+    dir: Option<&Path>,
+    cfg: &Config,
+    found: &[anim::Entry],
+    mut open: Option<Kind>,
+) -> io::Result<Option<usize>> {
+    let text = preset::config_text(dir);
+    let preview = |entry: &anim::Entry| {
+        let base: Config = toml::from_str(&text).unwrap_or_default();
+        prepare(args, dir, base, |cfg| {
+            // Over the flags: the entry being looked at is the point.
+            cfg.animation = entry.name.clone();
+            cfg.style = style_for(entry, cfg.style);
+        })
+    };
+    let entry = |name: String, description: String| picker::Entry {
+        name,
+        description,
+        swatch: cfg.accent.0,
+    };
+    let in_use = found.iter().find(|e| e.name == cfg.animation);
+    // Where each sort's animations are in `found`, for the sorts that have any.
+    let sorts: Vec<(Kind, Vec<usize>)> = Kind::ALL
+        .iter()
+        .map(|&kind| {
+            let of_it = (0..found.len()).filter(|&i| found[i].kind() == kind);
+            (kind, of_it.collect::<Vec<_>>())
+        })
+        .filter(|(_, of_it)| !of_it.is_empty())
+        .collect();
+    let categories: Vec<picker::Entry> = sorts
+        .iter()
+        .map(|(kind, of_it)| {
+            let about = format!("{} ({})", kind.about(), of_it.len());
+            entry(kind.word().to_string(), about)
+        })
+        .collect();
+    let used = sorts
+        .iter()
+        .position(|(kind, _)| in_use.is_some_and(|e| e.kind() == *kind));
+    let mut at = used;
+
+    let screen = picker::Screen::hold()?;
+    loop {
+        let sort = match open
+            .take()
+            .and_then(|kind| sorts.iter().position(|(k, _)| *k == kind))
+        {
+            Some(sort) => sort,
+            None => {
+                let picked = screen.pick("Animations", &categories, at, "cancel", |i| {
+                    // The one in use stands for its sort, else a showpiece.
+                    let (kind, of_it) = &sorts[i];
+                    let named = |name: &str| of_it.iter().find(|&&e| found[e].name == name);
+                    let shown = named(&cfg.animation)
+                        .or_else(|| named(kind.showpiece()))
+                        .unwrap_or(&of_it[0]);
+                    preview(&found[*shown])
+                })?;
+                match picked {
+                    Some(sort) => sort,
+                    None => return Ok(None),
+                }
+            }
+        };
+        at = Some(sort);
+
+        let (kind, of_it) = &sorts[sort];
+        let entries: Vec<picker::Entry> = of_it
+            .iter()
+            .map(|&i| {
+                let about = about_animation(&found[i], cfg.style);
+                entry(found[i].name.clone(), about)
+            })
+            .collect();
+        let current = of_it.iter().position(|&i| found[i].name == cfg.animation);
+        let title = format!("Animations > {}", kind.word());
+        let picked = screen.pick(&title, &entries, current, "back", |i| {
+            preview(&found[of_it[i]])
+        })?;
+        if let Some(i) = picked {
+            return Ok(Some(of_it[i]));
+        }
+    }
+}
+
 /// `animfetch animation`: choose the art, on screen or by name, and keep it.
 fn animation_command(
     args: Args,
@@ -587,45 +677,34 @@ fn animation_command(
     let anim_dir = dir.as_ref().map(|d| d.join("anim"));
     let mut found = anim::list(anim_dir.as_deref());
 
-    let entry = match named {
-        Some(name) => match found.iter().position(|e| e.name == name) {
-            Some(i) => found.swap_remove(i),
-            // The loader says where it looked.
-            None => {
+    let mut open = None;
+    let mut chosen = None;
+    if let Some(name) = named {
+        chosen = found.iter().position(|e| e.name == name);
+        // An animation of that name comes first, then a sort of that name.
+        if chosen.is_none() {
+            open = Kind::ALL.into_iter().find(|k| k.word() == name);
+            if open.is_none() {
+                // The loader says where it looked.
                 Animation::load(anim_dir.as_deref(), &name)?;
                 return Err(io::Error::other(format!("no animation named {name:?}")));
             }
-        },
+        }
+    }
+
+    let chosen = match chosen {
+        Some(i) => i,
         // Nothing to draw a list on, so print it.
         None if !is_interactive() => {
-            list_animations(anim_dir.as_deref(), &cfg.animation);
+            print_by_kind(&found, &cfg.animation, open);
             return Ok(ExitCode::SUCCESS);
         }
-        None => {
-            let text = preset::config_text(dir.as_deref());
-            let entries: Vec<picker::Entry> = found
-                .iter()
-                .map(|e| picker::Entry {
-                    name: e.name.clone(),
-                    description: about_animation(e, cfg.style),
-                    swatch: cfg.accent.0,
-                })
-                .collect();
-            let current = found.iter().position(|e| e.name == cfg.animation);
-            let picked = picker::pick("Animations", &entries, current, None, None, |i| {
-                let base: Config = toml::from_str(&text).unwrap_or_default();
-                prepare(&args, dir.as_deref(), base, |cfg| {
-                    // Over the flags: the entry being looked at is the point.
-                    cfg.animation = found[i].name.clone();
-                    cfg.style = style_for(&found[i], cfg.style);
-                })
-            })?;
-            match picked {
-                Some(picker::Picked::Entry(i)) => found.swap_remove(i),
-                _ => return Ok(ExitCode::SUCCESS),
-            }
-        }
+        None => match browse_animations(&args, dir.as_deref(), &cfg, &found, open)? {
+            Some(i) => i,
+            None => return Ok(ExitCode::SUCCESS),
+        },
     };
+    let entry = found.swap_remove(chosen);
 
     // Art that cannot be read is an error now, not at every start afterwards.
     Animation::load(anim_dir.as_deref(), &entry.name)?;
@@ -646,6 +725,21 @@ fn animation_command(
         ));
     }
     kept(dir, note)
+}
+
+/// The animations under their sorts, or those of one sort.
+fn print_by_kind(found: &[anim::Entry], current: &str, only: Option<Kind>) {
+    for kind in Kind::ALL.into_iter().filter(|&k| only.is_none_or(|o| o == k)) {
+        let of_it: Vec<&anim::Entry> = found.iter().filter(|e| e.kind() == kind).collect();
+        if of_it.is_empty() {
+            continue;
+        }
+        println!("{}: {}", kind.word(), kind.about().to_lowercase());
+        for entry in of_it {
+            let mark = if entry.name == current { "*" } else { " " };
+            println!("  {mark} {}", entry.name);
+        }
+    }
 }
 
 /// The animation a style is shown on when the one in use has none.

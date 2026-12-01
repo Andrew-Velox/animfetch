@@ -442,8 +442,9 @@ Art style and info layout, each from a list previewed live:
   layout                  How the info is laid out; `layout <NAME>` keeps one
 
 Animations:
-  animation               Choose one from a list previewed live;
-                          `animation <NAME>` keeps one (also: anim)
+  animation               Choose one, previewed live: first coloured, plain or
+                          trees, then one of those (also: anim)
+  animation <NAME>        Keep NAME; a sort's name opens its list
   -a, --animation <NAME>  Use NAME for this run only
   -l, --list              List available animations (* = current)
       --set <NAME>        Make NAME the default, saved to config.toml

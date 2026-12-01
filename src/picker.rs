@@ -260,7 +260,7 @@ fn on_key(grid: Grid, selected: usize, key: KeyEvent) -> Wanted {
     let ctrl = key.modifiers.contains(KeyModifiers::CONTROL);
     match key.code {
         KeyCode::Enter => Wanted::Take(selected),
-        KeyCode::Esc | KeyCode::Char('q') => Wanted::Leave,
+        KeyCode::Esc | KeyCode::Backspace | KeyCode::Char('q') => Wanted::Leave,
         KeyCode::Char('c' | 'd') if ctrl => Wanted::Leave,
         code => Wanted::Show(grid.step(selected, code)),
     }
@@ -308,6 +308,7 @@ fn list(
     selected: usize,
     current: Option<usize>,
     cols: u16,
+    leave: &str,
 ) -> String {
     let cols = cols as usize;
     let colour = std::env::var_os("NO_COLOR").is_none();
@@ -358,13 +359,14 @@ fn list(
     }
 
     at(&mut out, grid.heading() + 1 + grid.shown, 0);
-    let hint = "arrows or mouse: preview    Enter or click: apply    Esc: cancel";
-    out.push_str(&format!("\x1b[2K{}", cut(hint, cols)));
+    let hint = format!("arrows or mouse: preview    Enter or click: choose    Esc: {leave}");
+    out.push_str(&format!("\x1b[2K{}", cut(&hint, cols)));
     out
 }
 
-/// The screen the picker draws on, given back however it ends.
-struct Screen {
+/// The screen the picker draws on, given back however it ends. Held, it stays
+/// up from one list to the next.
+pub struct Screen {
     /// What undoes the recolouring, for a list that does any.
     restore: Option<String>,
 }
@@ -417,8 +419,9 @@ fn ask(grid: Grid, typing: &Typing, cols: u16) -> String {
     format!("{at}\x1b[2K{BOLD}{}{RESET}", typing.line(cols as usize))
 }
 
-/// Show the list until an entry is taken or the list is left. `prepare` readies
-/// an entry's preview, the first time it is looked at.
+/// Show one list, on a screen of its own, until an entry is taken or the list
+/// is left. `prepare` readies an entry's preview, the first time it is looked
+/// at.
 pub fn pick(
     title: &str,
     entries: &[Entry],
@@ -430,9 +433,48 @@ pub fn pick(
     if entries.is_empty() {
         return Ok(None);
     }
+    let _screen = Screen::enter(recolour.as_ref().map(|r| r.restore.clone()))?;
+    show(title, entries, current, recolour, naming, "cancel", prepare)
+}
+
+impl Screen {
+    /// A screen to show several lists on, one after another.
+    pub fn hold() -> io::Result<Self> {
+        Self::enter(None)
+    }
+
+    /// Show one of them. `leave` says what Escape does from it.
+    pub fn pick(
+        &self,
+        title: &str,
+        entries: &[Entry],
+        current: Option<usize>,
+        leave: &str,
+        prepare: impl Fn(usize) -> Result<Prepared, String>,
+    ) -> io::Result<Option<usize>> {
+        let picked = show(title, entries, current, None, None, leave, prepare)?;
+        Ok(match picked {
+            Some(Picked::Entry(i)) => Some(i),
+            _ => None,
+        })
+    }
+}
+
+/// A list on the screen already up.
+fn show(
+    title: &str,
+    entries: &[Entry],
+    current: Option<usize>,
+    recolour: Option<Recolour<'_>>,
+    naming: Option<Naming<'_>>,
+    leave: &str,
+    prepare: impl Fn(usize) -> Result<Prepared, String>,
+) -> io::Result<Option<Picked>> {
+    if entries.is_empty() {
+        return Ok(None);
+    }
     let ready: Vec<OnceCell<Result<Prepared, String>>> =
         entries.iter().map(|_| OnceCell::new()).collect();
-    let _screen = Screen::enter(recolour.as_ref().map(|r| r.restore.clone()))?;
     let mut out = io::stdout();
     let (mut cols, mut rows) = term::size();
     let mut selected = current.unwrap_or(0).min(entries.len() - 1);
@@ -453,7 +495,7 @@ pub fn pick(
         }
         border::clear_if_supported(&mut wipe);
         write!(out, "{wipe}{}", term::CLEAR_SCREEN)?;
-        write!(out, "{}", list(grid, title, entries, selected, current, cols))?;
+        write!(out, "{}", list(grid, title, entries, selected, current, cols, leave))?;
         if grid.extra > 0 {
             for (i, line) in sample().iter().enumerate() {
                 // Cut by the terminal itself, with wrapping off.
@@ -658,7 +700,7 @@ mod tests {
     fn enter_takes_and_the_ways_out_leave() {
         let grid = Grid::new(12, 80, 40, 0);
         assert_eq!(on_key(grid, 3, key(KeyCode::Enter)), Wanted::Take(3));
-        for code in [KeyCode::Esc, KeyCode::Char('q')] {
+        for code in [KeyCode::Esc, KeyCode::Backspace, KeyCode::Char('q')] {
             assert_eq!(on_key(grid, 3, key(code)), Wanted::Leave);
         }
         let interrupt = KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL);
@@ -679,13 +721,14 @@ mod tests {
     fn the_list_names_every_entry_and_marks_the_one_in_use() {
         let entries = entries();
         let grid = Grid::with_cell(entries.len(), 120, 40, 1, 0, 24);
-        let text = strip_sgr(&list(grid, "Themes", &entries, 1, Some(2), 120));
+        let text = strip_sgr(&list(grid, "Themes", &entries, 1, Some(2), 120, "back"));
         for entry in &entries {
             assert!(text.contains(&entry.name), "{} missing", entry.name);
         }
         assert!(text.contains("▸ two"));
         assert!(text.contains("three ✓"));
         assert!(text.contains("Themes") && text.contains("about two"));
+        assert!(text.contains("Esc: back"), "{text}");
     }
 
     #[test]
