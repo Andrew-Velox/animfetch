@@ -6,9 +6,10 @@
 //! - the leaves and grass over it, in tiles, each resent when it changes;
 //! - the falling leaves, a few tiny pictures that are only moved about.
 
+use super::Species;
 use super::garden::{Garden, Packed, colour_of};
 use super::grid::{Tone, mix};
-use super::grow::leaf_ramp;
+use super::grow::Ramp;
 use crate::border::kitty;
 use crate::color::Rgb;
 use crate::config::Config;
@@ -118,7 +119,13 @@ impl Pictures {
     }
 
     /// A leaf of one shape and colour, as a picture of its own.
-    fn sprite(&self, shape: usize, colour: Tone, cfg: &Config) -> (usize, usize, Vec<u8>) {
+    fn sprite(
+        &self,
+        species: Species,
+        shape: usize,
+        colour: Tone,
+        cfg: &Config,
+    ) -> (usize, usize, Vec<u8>) {
         // Nozomi's four: a tiny flower, a square, a leaf on its side, a speck.
         const PARTS: [&[&str]; SHAPES] = [
             &[" # ", "###", " # "],
@@ -126,8 +133,18 @@ impl Pictures {
             &["##"],
             &["#"],
         ];
-        let art = PARTS[shape];
-        let u = self.zoom;
+        // A maple's: broad, tilted, on its side, and a speck far off.
+        const MAPLE: [&[&str]; SHAPES] = [
+            &["  #  ", "# # #", "#####", " ### ", "  #  "],
+            &["#  # ", " ####", " ### ", "#### ", " #  #"],
+            &["  ## ", "#####", " ### ", "  #  "],
+            &[" # ", "###", " # "],
+        ];
+        let (art, u) = match species {
+            Species::Bonsai => (PARTS[shape], self.zoom),
+            // Drawn finer, so that the points of the leaf can be told apart.
+            Species::Maple => (MAPLE[shape], (self.zoom / 2).max(1)),
+        };
         let (w, h) = (art[0].len() * u, art.len() * u);
         let [r, g, b] = colour.map(|v| v.round() as u8);
         let Rgb(r, g, b) = cfg.tone(Rgb(r, g, b));
@@ -140,8 +157,7 @@ impl Pictures {
         (w, h, rgba)
     }
 
-    fn sprites(&self, cfg: &Config, out: &mut String) {
-        let ramp = leaf_ramp();
+    fn sprites(&self, species: Species, ramp: Ramp, cfg: &Config, out: &mut String) {
         for shape in 0..SHAPES {
             for tone in 0..TONES {
                 // The last is a leaf gone dull on the ground.
@@ -150,7 +166,7 @@ impl Pictures {
                 } else {
                     mix(ramp[5], [10.0, 16.0, 23.0], 0.3)
                 };
-                let (w, h, rgba) = self.sprite(shape, colour, cfg);
+                let (w, h, rgba) = self.sprite(species, shape, colour, cfg);
                 let id = SPRITE_ID + (shape * TONES + tone) as u32;
                 kitty::transmit(out, id, w, h, &rgba);
             }
@@ -178,7 +194,7 @@ impl Pictures {
             goto(out, 0, 0);
             kitty::show(out, BASE_ID, size.0, size.1, &rgba, BASE_Z);
             // Sending a picture again takes its copies off the screen.
-            self.sprites(cfg, out);
+            self.sprites(garden.species(), garden.ramp(), cfg, out);
             self.leaves.fill(None);
         }
 

@@ -7,9 +7,11 @@
 //! so a seed grows the same tree in both, and a change made there can be
 //! carried over line for line.
 
+pub mod maple;
+
 use std::f64::consts::PI;
 
-use super::Form;
+use super::{Form, Leaves};
 use super::grid::{Grid, Kind, Tone, hex, mix};
 use super::noise::{Rng, noise2};
 
@@ -29,9 +31,12 @@ pub const GRASS: [Tone; 5] = [hex(0x244a2e), hex(0x33653a), hex(0x4a8a45), hex(0
 const EARTH: Tone = hex(0x1f1712);
 const FLOWERS: [Tone; 4] = [hex(0xffffff), hex(0xffe27a), hex(0xffb7d5), hex(0xc9b8ff)];
 
-/// Eight leaf tones, 0 lightest to 7 deepest: the pine of Nozomi.
-pub fn leaf_ramp() -> [Tone; 8] {
-    let (light, mid, deep) = (hex(0xe6f6d8), hex(0x5c9e4a), hex(0x1c4424));
+/// Eight leaf tones, 0 lightest to 7 deepest.
+pub type Ramp = [Tone; 8];
+
+/// The tones of these leaves, as Nozomi mixes them.
+pub fn leaf_ramp(leaves: Leaves) -> Ramp {
+    let [light, mid, deep] = leaves.anchors().map(hex);
     std::array::from_fn(|i| {
         let t = i as f64 / 7.0;
         if t < 0.5 {
@@ -536,11 +541,22 @@ struct Grower<'r> {
     roots: Roots,
     wobble: Wobble,
     rope: Rope,
+    /// The leaf colours.
+    ramp: Ramp,
+    /// Clumps with torn edges and loose leaves about them, as a maple's are.
+    ragged: bool,
 }
 
 /// Grow a tree of this form on a `w` by `h` pixel picture. `wild` invents the
 /// trunk's whole path afresh, with its own bends, coils and twist.
-pub fn grow(w: usize, h: usize, form: Form, wild: bool, rng: &mut Rng) -> Tree {
+pub fn grow(
+    w: usize,
+    h: usize,
+    form: Form,
+    wild: bool,
+    ramp: Ramp,
+    rng: &mut Rng,
+) -> Tree {
     let set = setting(form);
     let (wf, hf) = (w as f64, h as f64);
     let seed = rng.next() * 500.0;
@@ -566,6 +582,8 @@ pub fn grow(w: usize, h: usize, form: Form, wild: bool, rng: &mut Rng) -> Tree {
 
     let mut g = Grower {
         rng,
+        ramp,
+        ragged: false,
         base: Grid::new(w, h),
         foliage: Grid::new(w, h),
         grass: Grid::new(w, h),
@@ -1831,7 +1849,7 @@ impl Grower<'_> {
 
     /// A row of lobes: a scalloped top and a flatter underside.
     fn pad(&mut self, pad: Pad, sources: &mut Vec<(i32, i32)>) {
-        let ramp = leaf_ramp();
+        let ramp = self.ramp;
         let hi = (ramp.len() - 1) as f64;
         let edge_seed = self.seed + 31.0;
         let Pad { x: cx, y: cy, .. } = pad;
@@ -1861,10 +1879,11 @@ impl Grower<'_> {
         let mut mask = vec![false; bw * (y1 - y0 + 1) as usize];
         let spot = |x: i32, y: i32| (y - y0) as usize * bw + (x - x0) as usize;
 
+        let torn = if self.ragged { 1.05 } else { 0.55 };
         for y in y0..=y1 {
             for x in x0..=x1 {
                 let (xf, yf) = (f64::from(x), f64::from(y));
-                let edge = 1.0 + (noise2(xf * 0.5 + edge_seed, yf * 0.5) - 0.5) * 0.55;
+                let edge = 1.0 + (noise2(xf * 0.5 + edge_seed, yf * 0.5) - 0.5) * torn;
                 mask[spot(x, y)] = lobes.iter().any(|l| {
                     let dx = (xf + 0.5 - l.x) / l.rx;
                     let under = yf + 0.5 > l.y;
@@ -1929,6 +1948,17 @@ impl Grower<'_> {
                 self.foliage.set(x, y, pick(&ramp, round(tone)), Kind::Leaf);
                 if !inside(x, y + 1) && self.rng.next() < 0.05 {
                     sources.push((x, y + 1));
+                }
+                let rim = !inside(x - 1, y) || !inside(x + 1, y) || open || !inside(x, y + 1);
+                if self.ragged && rim && self.rng.next() < 0.07 {
+                    // a leaf standing proud of the clump, away from its middle
+                    let out_x = if xf < cx { -2 } else { 2 };
+                    let out_y = if yf < cy { -1 } else { 1 };
+                    let color = pick(&ramp, round(tone));
+                    let (lx, ly) = (x + out_x, y + out_y);
+                    for (dx, dy) in [(0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)] {
+                        self.foliage.set(lx + dx, ly + dy, color, Kind::Leaf);
+                    }
                 }
             }
         }

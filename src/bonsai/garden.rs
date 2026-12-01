@@ -2,10 +2,10 @@
 //! and how all of it becomes lines of half blocks.
 
 use super::grid::{Grid, Kind};
-use super::grow::{grow, leaf_ramp};
+use super::grow::{Ramp, grow, leaf_ramp, maple};
 use super::noise::{Rng, noise2};
 use super::pictures::{MOST_LEAVES, Pictures};
-use super::{FORMS, FormChoice};
+use super::{FORMS, Species, Variety};
 use crate::color::{RESET, Rgb};
 use crate::config::Config;
 
@@ -166,18 +166,21 @@ pub struct Garden {
     owed: f64,
     /// Set when it is shown as pictures and not as text.
     pub pictures: Option<Pictures>,
+    /// The colours of its leaves.
+    ramp: Ramp,
+    species: Species,
 }
 
 impl Garden {
     /// Grow the tree `seed` names into `cols` by `rows` cells of text.
-    pub fn new(form: FormChoice, seed: u32, cols: usize, rows: usize) -> Self {
+    pub fn new(variety: impl Into<Variety>, seed: u32, cols: usize, rows: usize) -> Self {
         let (cols, rows) = (cols.max(1), rows.max(1));
-        Self::grown(form, seed, cols, rows * 2, rows)
+        Self::grown(variety.into(), seed, cols, rows * 2, rows)
     }
 
     /// The same as a picture, for cells of `cell` pixels.
     pub fn pictured(
-        form: FormChoice,
+        variety: impl Into<Variety>,
         seed: u32,
         cols: usize,
         rows: usize,
@@ -185,18 +188,24 @@ impl Garden {
     ) -> Self {
         let pictures = Pictures::new(cols.max(1), rows.max(1), cell);
         let (w, h) = pictures.grid();
-        let mut garden = Self::grown(form, seed, w, h, rows.max(1));
+        let mut garden = Self::grown(variety.into(), seed, w, h, rows.max(1));
         garden.pictures = Some(pictures);
         garden
     }
 
-    fn grown(form: FormChoice, seed: u32, w: usize, h: usize, rows: usize) -> Self {
+    fn grown(variety: Variety, seed: u32, w: usize, h: usize, rows: usize) -> Self {
         let mut rng = Rng::new(seed);
-        let (style, wild) = match form.0 {
-            Some(style) => (style, false),
-            None => (FORMS[rng.below(FORMS.len())], true),
+        let ramp = leaf_ramp(variety.wears());
+        let tree = match variety.species {
+            Species::Bonsai => {
+                let (style, wild) = match variety.form.0 {
+                    Some(style) => (style, false),
+                    None => (FORMS[rng.below(FORMS.len())], true),
+                };
+                grow(w, h, style, wild, ramp, &mut rng)
+            }
+            Species::Maple => maple::grow(w, h, ramp, &mut rng),
         };
-        let tree = grow(w, h, style, wild, &mut rng);
 
         let leafy: Vec<(i32, i32)> = (0..tree.foliage.h)
             .flat_map(|y| (0..tree.foliage.w).map(move |x| (x, y)))
@@ -270,7 +279,17 @@ impl Garden {
             leaves: Vec::new(),
             owed: 0.0,
             pictures: None,
+            ramp,
+            species: variety.species,
         }
+    }
+
+    pub fn ramp(&self) -> Ramp {
+        self.ramp
+    }
+
+    pub fn species(&self) -> Species {
+        self.species
     }
 
     /// The rows of cells it takes.
@@ -538,7 +557,7 @@ impl Garden {
                 *under = over;
             }
         }
-        let ramp = leaf_ramp();
+        let ramp = self.ramp;
         for leaf in &self.leaves {
             let (x, y) = (leaf.x.round() as usize, leaf.y.round() as usize);
             if x < self.w && y < self.h {
@@ -649,7 +668,7 @@ fn coloured(cells: impl Iterator<Item = (Option<Packed>, Option<Packed>)>, cfg: 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::bonsai::FORMS;
+    use crate::bonsai::{FORMS, FormChoice, Leaves, LeavesChoice};
     use crate::color::strip_sgr;
     use crate::config::Choice;
 
@@ -702,6 +721,82 @@ mod tests {
         let draw = |seed| garden(seed).lines(&cfg(true));
         assert_eq!(draw(11), draw(11));
         assert_ne!(draw(11), draw(12));
+    }
+
+    /// A tree of this kind in these leaves, as text.
+    fn tree(species: Species, leaves: Leaves, seed: u32) -> Garden {
+        let variety = Variety {
+            species,
+            leaves: LeavesChoice(Some(leaves)),
+            ..Variety::default()
+        };
+        Garden::new(variety, seed, 56, 20)
+    }
+
+    #[test]
+    fn a_leaf_colour_changes_the_leaves_and_nothing_else() {
+        let (pine, maple) = (
+            tree(Species::Bonsai, Leaves::Pine, 11),
+            tree(Species::Bonsai, Leaves::Maple, 11),
+        );
+
+        // Wood and ground are untouched, and the leaves are where they were.
+        assert_eq!(pine.base, maple.base);
+        let shape = |g: &Garden| g.foliage.iter().map(|&p| p != 0).collect::<Vec<_>>();
+        assert_eq!(shape(&pine), shape(&maple));
+
+        for &p in maple.foliage.iter().filter(|&&p| p != 0) {
+            let Rgb(r, green, b) = colour_of(p);
+            assert!(r > green && r > b, "not red: {r} {green} {b}");
+        }
+        for &p in pine.foliage.iter().filter(|&&p| p != 0) {
+            let Rgb(r, green, _) = colour_of(p);
+            assert!(green >= r, "pine lost its green");
+        }
+    }
+
+    #[test]
+    fn a_maple_is_a_tree_of_its_own() {
+        let bonsai = tree(Species::Bonsai, Leaves::Maple, 11);
+        let maple = tree(Species::Maple, Leaves::Maple, 11);
+        assert_ne!(bonsai.base, maple.base, "the same trunk");
+
+        for seed in 1..40 {
+            let g = tree(Species::Maple, Leaves::Maple, seed);
+            let leaves = g.leafy.len();
+            assert!(leaves > 250, "seed {seed}: only {leaves} pixels of leaves");
+
+            // A trunk standing in the middle, from the ground well up.
+            let wood: Vec<(usize, usize)> = (0..g.h)
+                .flat_map(|y| (0..g.w).map(move |x| (x, y)))
+                .filter(|&(x, y)| kind_of(g.base[y * g.w + x]) == WOOD)
+                .collect();
+            let middle = wood.iter().filter(|(x, _)| x.abs_diff(g.w / 2) <= 6);
+            let (top, foot) = middle.fold((g.h, 0), |(a, b), &(_, y)| (a.min(y), b.max(y)));
+            assert!(foot + 3 >= g.ground_row as usize, "seed {seed}: floating");
+            assert!(foot - top >= g.h / 4, "seed {seed}: no trunk, {top}..{foot}");
+        }
+    }
+
+    #[test]
+    fn a_maple_grows_at_every_size_and_stays_itself_for_a_seed() {
+        let variety = Variety {
+            species: Species::Maple,
+            ..Variety::default()
+        };
+        for (cols, rows) in [(1, 1), (2, 1), (5, 3), (12, 4), (24, 8), (60, 20)] {
+            for seed in 1..8 {
+                let mut g = Garden::new(variety, seed, cols, rows);
+                g.react(Event::Failure);
+                run(&mut g, 3);
+                assert_eq!(g.lines(&cfg(true)).len(), rows);
+                let mut big = Garden::pictured(variety, seed, cols, rows, (10, 20));
+                run(&mut big, 2);
+            }
+        }
+        let draw = |seed| Garden::new(variety, seed, 56, 20).lines(&cfg(true));
+        assert_eq!(draw(3), draw(3));
+        assert_ne!(draw(3), draw(4));
     }
 
     #[test]

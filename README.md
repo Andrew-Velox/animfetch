@@ -60,9 +60,21 @@ animfetch --pin -a bonsai                  # a new tree every time
 animfetch --pin -a bonsai --form kengai    # in a style of your choosing
 animfetch --pin -a bonsai --seed 42        # the same tree every time
 animfetch --set bonsai                     # make it the default
+animfetch --pin -a maple                   # a spreading maple instead
+animfetch --pin -a bonsai --leaves sakura  # any leaf colour on either
 ```
 
-A tree grown when animfetch starts, on a mossy rock. Its leaves ripple and fall
+There are two trees. The **bonsai** is a trunk on a mossy rock, in one of
+eleven styles. The **maple** stands in the ground among its fallen leaves: a
+short trunk that divides low into climbing, forking limbs under a broad crown.
+
+`--leaves` (or `bonsai_leaves`) colours either one: `auto` (the default, pine
+on a bonsai and maple on a maple), `pine`, `juniper`, `matcha`, `mint`,
+`maple`, `autumn`, `gold`, `sakura`, `blush`, `rose`, `peach`, `coral`,
+`lavender`, `violet`, `sky` or `white`. The other `bonsai_` settings apply to
+both too, except `bonsai_form`, which a maple has no use for.
+
+A tree is grown when animfetch starts. Its leaves ripple and fall
 and the grass leans in the wind. It also answers what you do:
 
 | | default mode (`animfetch`) | `--pin` |
@@ -85,7 +97,8 @@ the shape and loses the detail; it needs truecolor. `bonsai_render = "cells"`
 forces the text form and `"image"` the pixels. Either way it takes up to 60 by
 20 cells and ignores `--style`; `--width` and `--height` make it smaller.
 
-Ported from [Nozomi](https://github.com/Andrew-Velox/nozomi).
+The bonsai and the leaf colours are ported from
+[Nozomi](https://github.com/Andrew-Velox/nozomi).
 
 ## Install
 
