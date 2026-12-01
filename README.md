@@ -170,24 +170,8 @@ animfetch            # interactive: animfetch owns the prompt
 scroll, then detaches and paints them while your own shell runs underneath with
 its history, completion and aliases intact. Undo with `animfetch --unpin`.
 
-### Keeping your scrollback (kitty)
-
-Terminals keep only what scrolls off the top row, so output that leaves a scroll
-region under the art cannot be scrolled back to. In kitty, animfetch can give the
-art a split of its own instead: the shell keeps its whole scrollback, and scrolls
-under the art. Add to `kitty.conf`, then quit kitty and start it again:
-
-```conf
-allow_remote_control socket-only
-listen_on unix:${XDG_RUNTIME_DIR}/kitty-{kitty_pid}.sock
-window_border_width 0      # optional: no outline around the two splits
-```
-
-`--pin` then does this by itself, switching the tab to kitty's `splits` layout.
-On macOS, where `XDG_RUNTIME_DIR` is not set, name a directory only you can
-write to. Programs on your machine can control kitty through that socket.
-Without these settings, in other terminals and inside tmux, the pin shares the
-screen as described above.
+Output that scrolls away under the art cannot be scrolled back to. In kitty it
+can be kept: see [Keeping your scrollback](#keeping-your-scrollback-kitty).
 
 A terminal holds one pin. A bare `animfetch --pin`, which is what a shell's
 startup file runs, leaves a pin that is already there alone, so nested shells
@@ -231,6 +215,84 @@ status is-interactive; and type -q animfetch; and animfetch --pin
 
 The guards keep it out of scripts and `scp`, which break on unexpected output.
 Never use bare `animfetch` here, since it waits for input.
+
+### Keeping your scrollback (kitty)
+
+Terminals save to scrollback only what leaves the top row of the screen, and a
+pinned fetch is in the way: output scrolled off below it is gone. In kitty,
+animfetch can instead draw the art in a split of its own above your shell. The
+art stays at the top, and the shell below it scrolls back as far as ever.
+
+Tested with kitty 0.48.2 on Linux. It takes four lines of settings, once.
+
+**1.** Add these to `~/.config/kitty/kitty.conf`:
+
+```conf
+# animfetch: pin into a split, and keep the scrollback
+allow_remote_control socket-only
+listen_on unix:${XDG_RUNTIME_DIR}/kitty-{kitty_pid}.sock
+confirm_os_window_close -2
+window_border_width 0
+```
+
+| Line | Needed | What it is for |
+|---|---|---|
+| `allow_remote_control socket-only` | yes | lets animfetch ask kitty for the split |
+| `listen_on …` | yes | the socket it asks through |
+| `confirm_os_window_close -2` | recommended | without it, closing a pinned window asks whether you are sure, as the art counts as a running program |
+| `window_border_width 0` | optional | no outline around the splits, so art and shell read as one window. It applies to all your kitty splits |
+
+With `-2`, kitty asks only if something besides the art is running. It still asks
+when one window holds two or more pinned tabs or splits. Leave the line out if
+you have set `confirm_os_window_close 0`.
+
+> [!IMPORTANT]
+> The first line lets any program running as you control kitty through that
+> socket, including reading its windows and typing into them. Programs that only
+> reach your terminal, such as those on a machine you `ssh` into, cannot. Add it
+> only if you are content with that.
+
+**2.** Quit kitty, closing every window, and start it again. Reloading the
+settings is not enough.
+
+**3.** Try it, then scroll up. You should reach `1`, with the art still on top.
+
+```sh
+animfetch --pin
+seq 200
+```
+
+Nothing else changes: `animfetch --pin` in your [shell
+startup](#in-your-shell-startup) now opens the split by itself, and `animfetch
+--unpin` closes it.
+
+#### How the split behaves
+
+- The tab is switched to kitty's `splits` layout. Windows already in a tab that
+  used another layout are rearranged.
+- The art closes along with its shell.
+- Full-screen programs, such as `vim`, get the room below the art, which goes on
+  animating.
+- Resizing the window refits the art. Typing into the art's split sends the
+  keyboard back to the shell.
+
+#### If it does not work
+
+Where kitty cannot be used this way, `--pin` shares the screen as it always has.
+
+| What you see | What to do |
+|---|---|
+| Old output still disappears, with no message | Run `echo $KITTY_LISTEN_ON`. It should print a path starting `unix:`. If it is empty, check the two required lines and restart kitty. The split is also not used inside tmux, or if `TERM` is not `xterm-kitty` |
+| `no kitty split … The layout splits is unknown or disabled` | Add `splits` to your `enabled_layouts` |
+| `no kitty split …` with another reason | Use `allow_remote_control socket-only` or `yes`. Password-protected remote control is not supported |
+| Nothing changes in a window that was already pinned | Run `animfetch --unpin`, then `animfetch --pin` |
+
+**macOS** has not been tested. It does not set `XDG_RUNTIME_DIR`, so name another
+directory that only you can write to, for example
+`listen_on unix:${TMPDIR}/kitty-{kitty_pid}.sock`.
+
+**To turn it off**, remove the lines and restart kitty. To pin in place just
+once, run `animfetch --unpin`, then `env -u KITTY_LISTEN_ON animfetch --pin`.
 
 ## Themes
 
