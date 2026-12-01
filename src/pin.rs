@@ -101,20 +101,24 @@ pub fn start(
     // Left by a pin whose end went unseen, it would be taken for this one's.
     let _ = std::fs::remove_file(&split_file);
 
-    // A split of its own where kitty will make one: a row for the gap, as
-    // below a shared pane. If it will not, say why and share the screen.
+    // A split of its own where kitty will make one. Only whether it will is
+    // asked here: the shell is waiting, and opening one takes many times as long
+    // as everything else, so the drawing process does that. If kitty will not,
+    // say why and share the screen.
     let mut refused = None;
-    let own = split::shell_window().and_then(|shell| {
-        let want = shared.pane_h as u16 + 1;
-        split::open(shell, want, rows, &pid_file)
+    let own = split::shell_window().filter(|&shell| {
+        split::use_splits_layout(shell)
             .map_err(|e| refused = Some(e))
-            .ok()
+            .is_ok()
     });
 
     // Before the fork, so the region exists before the shell's next prompt.
     let mut stdout = io::stdout();
-    if let Some(own) = &own {
-        std::fs::write(&split_file, own.windows.record())?;
+    if let Some(shell) = own {
+        // Written down before there is a split, so that an --unpin which comes
+        // first still knows it has no scroll region to undo.
+        let windows = split::Windows { art: 0, shell };
+        std::fs::write(&split_file, windows.record())?;
     } else {
         write!(
             stdout,
@@ -136,9 +140,7 @@ pub fn start(
     // SAFETY: single-threaded here, so the child inherits no locks.
     match unsafe { libc::fork() } {
         -1 => {
-            if let Some(own) = &own {
-                forget_split(own, &split_file);
-            }
+            let _ = std::fs::remove_file(&split_file);
             release_terminal();
             return Err(io::Error::last_os_error());
         }
@@ -157,21 +159,27 @@ pub fn start(
     // SAFETY: valid on self here, since we are not a session leader.
     unsafe { libc::setpgid(0, 0) };
 
-    if let Some(own) = &own {
-        // Everything drawn from here on goes to the split. Standard input stays
-        // the shell's terminal, which is how the shell is watched.
-        // SAFETY: both descriptors are open, and ours.
-        if unsafe { libc::dup2(own.tty.as_raw_fd(), libc::STDOUT_FILENO) } < 0 {
-            let error = io::Error::last_os_error();
-            forget_split(own, &split_file);
-            release_terminal();
-            return Err(error);
+    let own = match own {
+        Some(shell) => {
+            let want = shared.pane_h as u16 + 1;
+            match split::open(shell, want, rows, &pid_file).and_then(|own| {
+                std::fs::write(&split_file, own.windows.record())?;
+                adopt(&own, colours.filter(|_| fetch.cfg.color))?;
+                Ok(own)
+            }) {
+                Ok(own) => Some(own),
+                Err(e) => {
+                    // The shell has its prompt by now, so the screen is not
+                    // taken from under it: say what happened and give up.
+                    eprint!("\r\nanimfetch: could not open a kitty split: {e}\r\n");
+                    let _ = std::fs::remove_file(&split_file);
+                    let _ = std::fs::remove_file(&pid_file);
+                    return Ok(Started::Finished);
+                }
+            }
         }
-        // The new split has none of the theme's colours yet.
-        if let Some(colours) = colours.filter(|_| fetch.cfg.color) {
-            let _ = io::stdout().write_all(colours.as_bytes());
-        }
-    }
+        None => None,
+    };
 
     let windows = own.as_ref().map(|own| own.windows);
     let result = animate(fetch, shell_pgid, shell_pid, windows);
@@ -197,6 +205,21 @@ pub fn start(
     );
     let _ = io::stdout().flush();
     result.map(|()| Started::Finished)
+}
+
+/// Make a new split what is drawn on.
+fn adopt(own: &split::Opened, colours: Option<&str>) -> io::Result<()> {
+    // Everything drawn from here on goes to the split. Standard input stays the
+    // shell's terminal, which is how the shell is watched.
+    // SAFETY: both descriptors are open, and ours.
+    if unsafe { libc::dup2(own.tty.as_raw_fd(), libc::STDOUT_FILENO) } < 0 {
+        return Err(io::Error::last_os_error());
+    }
+    // The new split has none of the theme's colours yet.
+    if let Some(colours) = colours {
+        io::stdout().write_all(colours.as_bytes())?;
+    }
+    Ok(())
 }
 
 /// Undo what a split pin leaves behind, bar the split itself.

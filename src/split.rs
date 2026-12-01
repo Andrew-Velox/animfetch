@@ -115,11 +115,10 @@ fn window_from(var: impl Fn(&str) -> Option<String>) -> Option<u32> {
     var("KITTY_WINDOW_ID")?.parse().ok()
 }
 
-/// Open a split above `shell`, `want` of the `total` rows the shell has now.
-/// `stem` names the files the two processes meet over.
+/// Open a split above `shell`, `want` of the `total` rows the shell has now,
+/// in a tab that [`use_splits_layout`] has readied. `stem` names the files the
+/// two processes meet over.
 pub fn open(shell: u32, want: u16, total: u16, stem: &Path) -> io::Result<Opened> {
-    use_splits_layout(shell)?;
-
     let unique = std::process::id();
     let lock_path = stem.with_extension(format!("{unique}.lock"));
     let report = stem.with_extension(format!("{unique}.tty"));
@@ -139,6 +138,8 @@ pub fn open(shell: u32, want: u16, total: u16, stem: &Path) -> io::Result<Opened
     let exe = std::env::current_exe()?;
     let out = Command::new("kitten")
         .args(["@", "launch", "--type=window", "--location=hsplit"])
+        // The keyboard stays with the shell, which may already be typed at.
+        .arg("--keep-focus")
         .args(["--next-to", &id(shell), "--title", "animfetch"])
         .arg(format!("--bias={bias}"))
         .arg("--")
@@ -171,15 +172,15 @@ pub fn open(shell: u32, want: u16, total: u16, stem: &Path) -> io::Result<Opened
     })
 }
 
-/// Move the new split above the shell, give the keyboard back, close the gap
-/// between the two, and open the split's tty.
+/// Move the new split above the shell, close the gap between the two, and open
+/// the split's tty.
 fn arrange(windows: Windows, report: &Path) -> io::Result<File> {
     let art = id(windows.art);
     let shell = id(windows.shell);
 
-    // Acts on the split that has the focus, which the new one was given.
-    remote(&["action", "--match", &art, "layout_action", "rotate", "180"])?;
-    remote(&["focus-window", "--match", &shell])?;
+    // Swaps the focused split with its neighbour: the shell, which kept the
+    // focus, and the new split beside it.
+    remote(&["action", "--match", &shell, "layout_action", "rotate", "180"])?;
     remote(&["set-spacing", "--match", &art, "margin-bottom=0"])?;
     remote(&["set-spacing", "--match", &shell, "margin-top=0"])?;
 
@@ -197,7 +198,8 @@ fn arrange(windows: Windows, report: &Path) -> io::Result<File> {
 
 /// Switch the shell's tab to the layout that has splits, if it is in another.
 /// Only then: switching to the layout in use would undo the splits made in it.
-fn use_splits_layout(shell: u32) -> io::Result<()> {
+/// Fails where kitty will not be told what to do.
+pub fn use_splits_layout(shell: u32) -> io::Result<()> {
     let listing = remote(&["ls", "--match-tab", &format!("window_id:{shell}")])?;
     if layout_of(&listing).is_some_and(|name| name.starts_with("splits")) {
         return Ok(());
@@ -241,7 +243,10 @@ pub fn hold(args: &[String]) -> io::Result<()> {
     });
 
     flock(&lock)?;
-    let _ = std::fs::remove_file(lock_path);
+    // The report is still there if the drawer went before reading it.
+    for left in [lock_path, report] {
+        let _ = std::fs::remove_file(left);
+    }
     crossterm::terminal::disable_raw_mode()
 }
 
