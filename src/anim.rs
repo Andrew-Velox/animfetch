@@ -352,13 +352,13 @@ impl Animation {
                 .ok_or_else(|| io::Error::other("bundled animation is empty"));
         }
 
-        if name == bonsai::NAME {
+        if let Some(&(_, species)) = bonsai::GROWN.iter().find(|(n, _)| *n == name) {
             let (width, height) = bonsai::SIZE;
             return Ok(Self {
                 frames: Vec::new(),
                 width,
                 height,
-                bonsai: Some(Planting::default()),
+                bonsai: Some(Planting::of(species)),
             });
         }
 
@@ -389,7 +389,7 @@ impl Animation {
 
 pub struct Entry {
     pub name: String,
-    /// `0` for the bonsai, which has none.
+    /// `0` for a grown animation, which has none.
     pub frames: usize,
     /// Where it came from, or `None` when it is compiled into the binary.
     pub path: Option<std::path::PathBuf>,
@@ -404,11 +404,11 @@ pub fn list(dir: Option<&Path>) -> Vec<Entry> {
             path: None,
         })
         .collect();
-    entries.push(Entry {
-        name: bonsai::NAME.to_string(),
+    entries.extend(bonsai::GROWN.map(|(name, _)| Entry {
+        name: name.to_string(),
         frames: 0,
         path: None,
-    });
+    }));
 
     if let Some(dir) = dir
         && let Ok(read) = fs::read_dir(dir)
@@ -728,6 +728,15 @@ mod tests {
     }
 
     #[test]
+    fn each_grown_name_loads_as_its_own_tree() {
+        for (name, species) in bonsai::GROWN {
+            let anim = Animation::load(None, name).unwrap();
+            assert_eq!(anim.bonsai.map(|p| p.species()), Some(species), "{name}");
+            assert!(list(None).iter().any(|e| e.name == name && e.frames == 0));
+        }
+    }
+
+    #[test]
     fn a_folder_of_your_own_called_bonsai_wins_over_the_grown_one() {
         let dir = std::env::temp_dir().join(format!("animfetch-bonsai-{}", std::process::id()));
         std::fs::create_dir_all(dir.join(bonsai::NAME)).unwrap();
@@ -747,8 +756,8 @@ mod tests {
     #[test]
     fn every_bundled_animation_loads_and_is_listed() {
         let listed = list(None);
-        // Every folder of frames, and the one that is grown instead.
-        assert_eq!(listed.len(), BUNDLED.len() + 1);
+        // Every folder of frames, and those that are grown instead.
+        assert_eq!(listed.len(), BUNDLED.len() + bonsai::GROWN.len());
 
         for (name, frames) in BUNDLED {
             let anim = Animation::load(None, name).unwrap_or_else(|e| panic!("{name}: {e}"));

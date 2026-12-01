@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
 
-use crate::bonsai::FormChoice;
+use crate::bonsai::{FormChoice, LeavesChoice};
 use crate::color::{Color, Gradient, Rgb};
 use crate::rows::{CustomRow, Override};
 
@@ -402,6 +402,8 @@ pub struct Config {
     pub animation: String,
     /// The style of bonsai, when `animation` is `bonsai`.
     pub bonsai_form: FormChoice,
+    /// The leaf colour of a grown tree: `auto` is its own.
+    pub bonsai_leaves: LeavesChoice,
     /// Which tree to grow: the same number grows the same one. `0` grows a new
     /// one every time.
     pub bonsai_seed: u32,
@@ -495,6 +497,7 @@ impl Default for Config {
         Self {
             animation: crate::anim::DEFAULT_NAME.into(),
             bonsai_form: FormChoice::default(),
+            bonsai_leaves: LeavesChoice::default(),
             bonsai_seed: 0,
             bonsai_render: BorderRender::Auto,
             fps: 12.0,

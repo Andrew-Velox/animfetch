@@ -11,13 +11,20 @@
 # silently falling back.
 animation = "cat-run"
 
-# The bonsai (animation = "bonsai") is not made of frames: it is grown when it
-# starts, moves in the wind, drops leaves, and answers your commands.
+# The bonsai and the maple (animation = "bonsai" or "maple") are not made of
+# frames: a tree is grown when it starts, moves in the wind, drops leaves, and
+# answers your commands. The `bonsai_` keys below apply to both, except the
+# form, which only the bonsai has.
 #
 # Its style: "random" invents a trunk of one of them. Otherwise "moyogi",
 # "chokkan", "shakan", "fukinagashi", "sokan", "hokidachi", "ishitsuki",
 # "nejikan", "hankengai", "kengai" or "bunjin". `--form` for one run.
 bonsai_form = "random"
+
+# Leaf colour: "auto" (pine on a bonsai, maple on a maple), "pine", "juniper",
+# "matcha", "mint", "maple", "autumn", "gold", "sakura", "blush", "rose",
+# "peach", "coral", "lavender", "violet", "sky" or "white". `--leaves`.
+bonsai_leaves = "auto"
 
 # The same number grows the same tree; 0 grows a new one every time. `--seed`.
 bonsai_seed = 0

@@ -4,7 +4,7 @@
 use std::io::{self, Write};
 
 use crate::anim::Animation;
-use crate::bonsai::{self, Event, Garden};
+use crate::bonsai::{self, Event, Garden, Variety};
 use crate::border::{self, Borders, Frame, Plan};
 use crate::config::Config;
 use crate::fetch::Item;
@@ -102,12 +102,17 @@ impl<'a> Layout<'a> {
 
             let garden = animation.bonsai.as_ref().filter(|_| cfg.art).map(|planting| {
                 let seed = planting.seed(cfg.bonsai_seed);
+                let variety = Variety {
+                    species: planting.species(),
+                    form: cfg.bonsai_form,
+                    leaves: cfg.bonsai_leaves,
+                };
                 let cell = planting.pictures().then(term::cell_pixels).flatten();
                 match cell {
                     Some(cell) => {
-                        Garden::pictured(cfg.bonsai_form, seed, art_w, art_h, cell)
+                        Garden::pictured(variety, seed, art_w, art_h, cell)
                     }
-                    None => Garden::new(cfg.bonsai_form, seed, art_w, art_h),
+                    None => Garden::new(variety, seed, art_w, art_h),
                 }
             });
 

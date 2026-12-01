@@ -5,7 +5,7 @@
 
 use std::str::FromStr;
 
-use crate::bonsai::FormChoice;
+use crate::bonsai::{FormChoice, LeavesChoice};
 use crate::config::{ArtColor, BorderRender, Choice, ColorSource, Config, InfoStyle, Style};
 
 /// What was asked for. Every setting is optional: unset means the config's.
@@ -13,6 +13,7 @@ use crate::config::{ArtColor, BorderRender, Choice, ColorSource, Config, InfoSty
 pub struct Args {
     pub animation: Option<String>,
     pub bonsai_form: Option<FormChoice>,
+    pub bonsai_leaves: Option<LeavesChoice>,
     pub bonsai_seed: Option<u32>,
     pub fps: Option<f32>,
     pub style: Option<Style>,
@@ -124,6 +125,9 @@ impl Args {
                     args.animation = Some(value(argv, "--animation", "a name")?);
                 }
                 "--form" => args.bonsai_form = Some(choice(argv, "--form", "bonsai form")?),
+                "--leaves" => {
+                    args.bonsai_leaves = Some(choice(argv, "--leaves", "leaf colour")?);
+                }
                 "--seed" => args.bonsai_seed = Some(number(argv, "--seed", "a number")?),
                 "-f" | "--fps" => args.fps = Some(number(argv, "--fps", "a number")?),
                 "-W" | "--width" => {
@@ -179,6 +183,9 @@ impl Args {
         }
         if let Some(v) = self.bonsai_form {
             cfg.bonsai_form = v;
+        }
+        if let Some(v) = self.bonsai_leaves {
+            cfg.bonsai_leaves = v;
         }
         if let Some(v) = self.bonsai_seed {
             cfg.bonsai_seed = v;
@@ -255,6 +262,9 @@ impl Args {
         }
         if let Some(v) = self.bonsai_form {
             out.push(("bonsai_form", format!("{:?}", v.word())));
+        }
+        if let Some(v) = self.bonsai_leaves {
+            out.push(("bonsai_leaves", format!("{:?}", v.word())));
         }
         if let Some(v) = self.bonsai_seed {
             out.push(("bonsai_seed", v.to_string()));
@@ -342,8 +352,12 @@ Animations:
   -l, --list              List available animations (* = current)
       --set <NAME>        Make NAME the default, saved to config.toml
 
-Bonsai (-a bonsai), a tree grown on the spot that moves in the wind:
-      --form <FORM>       random (default), moyogi, chokkan, shakan,
+Grown trees (-a bonsai, -a maple), grown on the spot and moving in the wind:
+      --leaves <COLOUR>   auto (default: pine on a bonsai, maple on a maple),
+                          pine, juniper, matcha, mint, maple, autumn, gold,
+                          sakura, blush, rose, peach, coral, lavender, violet,
+                          sky or white
+      --form <FORM>       A bonsai's style: random (default), moyogi, chokkan, shakan,
                           fukinagashi, sokan, hokidachi, ishitsuki, nejikan,
                           hankengai, kengai or bunjin
       --seed <N>          Grow the same tree every time (0, the default, grows
@@ -472,6 +486,16 @@ mod tests {
 
     #[test]
     fn the_bonsai_flags_are_applied_and_saved() {
+        let leaves = run(&["--leaves", "sakura"]);
+        let mut cfg = Config::default();
+        leaves.apply(&mut cfg);
+        assert_eq!(cfg.bonsai_leaves.word(), "sakura");
+        assert_eq!(leaves.saved(), vec![("bonsai_leaves", "\"sakura\"".to_string())]);
+        let back: Config = toml::from_str("bonsai_leaves = \"sakura\"").unwrap();
+        assert_eq!(back.bonsai_leaves, cfg.bonsai_leaves);
+        assert!(toml::from_str::<Config>("bonsai_leaves = \"plaid\"").is_err());
+        assert!(err(&["--leaves", "plaid"]).starts_with("unknown leaf colour: plaid"));
+
         let args = run(&["--form", "kengai", "--seed", "42"]);
         let mut cfg = Config::default();
         args.apply(&mut cfg);
