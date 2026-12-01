@@ -288,6 +288,24 @@ as the config. A preset can set only how the fetch looks (`animation`, `style`,
 `accent`, `value`, `gradient`, `gradient_scroll`, `fps`, `gap`, the `bonsai_`
 and `border_` keys) and a `description`. It cannot add rows or run commands.
 
+## Styles and layouts
+
+```sh
+animfetch style                  # how the art is drawn: pick, previewed live
+animfetch layout                 # how the info is laid out: the same
+animfetch style quad             # keep one by name
+animfetch layout card
+```
+
+Both lists work as the theme list does: arrows or the mouse to preview, `Enter`
+or a click to keep, `Esc` to cancel. Keeping one writes `style` or `info_style`
+to the config, and a fetch pinned in that terminal changes to it.
+
+The styles are `half`, `quad`, `ramp` and `raw`. A bonsai or maple has none, so
+while one is your animation the list shows them on `cat-run`. The layouts are
+`classic`, `boxed`, `tree`, `sections`, `chips`, `iconic`, `card` and
+`minimal`. `--style` and `--info` still change either for a single run.
+
 ## Interactive mode keys
 
 | Key | Action |

@@ -11,7 +11,8 @@
 //! - [`layout`]: fitting both to the terminal
 //! - [`modes`], [`pin`], [`prompt`], [`term`]: running it
 //! - [`theme`], [`preset`]: terminal colours, and whole looks, under one name
-//! - [`picker`]: choosing either on screen, with a live preview
+//! - [`setting`]: the art style and info layout, chosen the same way
+//! - [`picker`]: choosing any of them on screen, with a live preview
 
 mod anim;
 #[cfg(test)]
@@ -31,6 +32,7 @@ mod preset;
 mod prompt;
 mod render;
 mod rows;
+mod setting;
 mod term;
 mod theme;
 
@@ -42,6 +44,7 @@ use anim::Animation;
 use cli::{Args, Parsed};
 use config::Config;
 use layout::Fetch;
+use setting::Setting;
 use theme::Theme;
 
 fn main() -> ExitCode {
@@ -77,6 +80,8 @@ fn run() -> io::Result<ExitCode> {
         theme_command(args, dir, cfg)
     } else if args.preset_command.is_some() {
         preset_command(args, dir)
+    } else if let Some((setting, named)) = args.setting_command.clone() {
+        setting_command(args, dir, cfg, setting, named)
     } else {
         // Under the flags, which `dispatch` lays over it.
         if let Some(name) = &args.preset {
@@ -387,7 +392,7 @@ fn theme_command(args: Args, dir: Option<PathBuf>, cfg: Config) -> io::Result<Ex
             let picked = picker::pick("Themes", &entries, current, Some(recolour), None, |i| {
                 let mut cfg: Config = toml::from_str(&text).unwrap_or_default();
                 cfg.theme = cli::theme_setting(&entries[i].name).to_string();
-                prepare(&args, dir.as_deref(), cfg)
+                prepare(&args, dir.as_deref(), cfg, |_| {})
             })?;
             for why in wrong {
                 eprintln!("animfetch: {why}");
@@ -502,7 +507,7 @@ fn preset_command(args: Args, dir: Option<PathBuf>) -> io::Result<ExitCode> {
                             Some(i) => presets[i].over(&text),
                             None => toml::from_str(&text).unwrap_or_default(),
                         };
-                        prepare(&args, dir.as_deref(), cfg)
+                        prepare(&args, dir.as_deref(), cfg, |_| {})
                     })?;
                 for why in wrong {
                     eprintln!("animfetch: {why}");
@@ -545,6 +550,91 @@ fn preset_command(args: Args, dir: Option<PathBuf>) -> io::Result<ExitCode> {
     kept(dir, note)
 }
 
+/// The animation a style is shown on when the one in use has none.
+const STYLED: &str = anim::DEFAULT_NAME;
+
+/// `animfetch style` and `animfetch layout`: choose one setting, on screen or
+/// by name, and keep it.
+fn setting_command(
+    args: Args,
+    dir: Option<PathBuf>,
+    cfg: Config,
+    setting: Setting,
+    named: Option<String>,
+) -> io::Result<ExitCode> {
+    let choices = setting.choices();
+    let anim_dir = dir.as_ref().map(|d| d.join("anim"));
+    // A grown tree is drawn its own way, whatever the style says.
+    let grown = setting == Setting::Style
+        && Animation::load(anim_dir.as_deref(), &cfg.animation)
+            .is_ok_and(|a| a.bonsai.is_some());
+
+    let chosen = match named {
+        Some(word) => {
+            setting
+                .set(&mut Config::default(), &word)
+                .map_err(io::Error::other)?;
+            word
+        }
+        // Nothing to draw a list on, so print it.
+        None if !is_interactive() => {
+            let width = choices.iter().map(|(word, _)| word.len()).max().unwrap_or(0);
+            for (word, about) in &choices {
+                let mark = if *word == setting.current(&cfg) { "*" } else { " " };
+                println!("{mark} {word:width$}  {about}");
+            }
+            return Ok(ExitCode::SUCCESS);
+        }
+        None => {
+            let text = preset::config_text(dir.as_deref());
+            let entries: Vec<picker::Entry> = choices
+                .iter()
+                .map(|&(word, about)| picker::Entry {
+                    name: word.to_string(),
+                    description: if grown {
+                        format!("{about}  (shown on {STYLED}: {} has no styles)", cfg.animation)
+                    } else {
+                        about.to_string()
+                    },
+                    swatch: cfg.accent.0,
+                })
+                .collect();
+            let current = choices
+                .iter()
+                .position(|(word, _)| *word == setting.current(&cfg));
+            let picked = picker::pick(setting.title(), &entries, current, None, None, |i| {
+                let mut cfg: Config = toml::from_str(&text).unwrap_or_default();
+                if grown {
+                    cfg.animation = STYLED.to_string();
+                }
+                prepare(&args, dir.as_deref(), cfg, |cfg| {
+                    // Over the flags: the entry being looked at is the point.
+                    let _ = setting.set(cfg, choices[i].0);
+                })
+            })?;
+            match picked {
+                Some(picker::Picked::Entry(i)) => choices[i].0.to_string(),
+                _ => return Ok(ExitCode::SUCCESS),
+            }
+        }
+    };
+
+    let target = require_dir(dir.as_deref())?;
+    let path = config::set_key(target, setting.key(), &format!("{chosen:?}"))?;
+    let mut note = format!(
+        "{} {chosen} saved to {}",
+        setting.command(),
+        path.display()
+    );
+    if grown {
+        note.push_str(&format!(
+            "\n{} is grown and has no styles: this applies to the other animations",
+            cfg.animation
+        ));
+    }
+    kept(dir, note)
+}
+
 /// After something was chosen and saved: show it on this terminal if a fetch is
 /// pinned here, which would otherwise go on showing the old look, and say so.
 fn kept(dir: Option<PathBuf>, note: String) -> io::Result<ExitCode> {
@@ -565,9 +655,15 @@ fn kept(dir: Option<PathBuf>, note: String) -> io::Result<ExitCode> {
 }
 
 /// Everything a picker needs to draw `cfg`, as a run with these arguments would
-/// draw it.
-fn prepare(args: &Args, dir: Option<&Path>, mut cfg: Config) -> Result<picker::Prepared, String> {
+/// draw it, with `last` having the final say over the settings.
+fn prepare(
+    args: &Args,
+    dir: Option<&Path>,
+    mut cfg: Config,
+    last: impl FnOnce(&mut Config),
+) -> Result<picker::Prepared, String> {
     args.apply(&mut cfg);
+    last(&mut cfg);
     wear_theme(args, dir, &mut cfg).map_err(|e| e.to_string())?;
     palette::apply(&mut cfg);
     if std::env::var_os("NO_COLOR").is_some() {

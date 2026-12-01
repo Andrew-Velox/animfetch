@@ -6,6 +6,7 @@
 use std::str::FromStr;
 
 use crate::bonsai::{FormChoice, LeavesChoice};
+use crate::setting::Setting;
 use crate::config::{ArtColor, BorderRender, Choice, ColorSource, Config, InfoStyle, Style};
 
 /// What was asked for. Every setting is optional: unset means the config's.
@@ -23,6 +24,9 @@ pub struct Args {
     /// `animfetch presets`, with the name after it if one was given.
     pub preset_command: Option<Option<String>>,
     pub list_presets: bool,
+    /// `animfetch style` or `animfetch layout`, with the word after it if one
+    /// was given.
+    pub setting_command: Option<(Setting, Option<String>)>,
     /// Keep the look in use as a preset of this name.
     pub save_preset: Option<String>,
     /// Something to say once a pin has set the screen up.
@@ -149,6 +153,10 @@ impl Args {
                     args.border_render = Some(choice(argv, "--border-render", "border mode")?);
                 }
                 "theme" => args.theme_command = Some(last_word(argv, &arg)?),
+                "style" => args.setting_command = Some((Setting::Style, last_word(argv, &arg)?)),
+                "layout" => {
+                    args.setting_command = Some((Setting::Layout, last_word(argv, &arg)?));
+                }
                 "presets" | "preset" => args.preset_command = Some(last_word(argv, &arg)?),
                 "--theme" => args.theme = Some(value(argv, "--theme", "a theme name")?),
                 "--preset" => args.preset = Some(value(argv, "--preset", "a preset name")?),
@@ -393,6 +401,8 @@ animfetch: animated system fetch with a live prompt
 Usage: animfetch [OPTIONS]
        animfetch [OPTIONS] theme [NAME]
        animfetch [OPTIONS] presets [NAME]
+       animfetch [OPTIONS] style [NAME]
+       animfetch [OPTIONS] layout [NAME]
 
 Modes:
       --pin               Pin the fetch above your own shell and keep animating
@@ -420,6 +430,10 @@ Presets, a whole look under one name (art, layout, colours):
       --save-preset <NAME>
                           Keep the look you have as a preset of your own (the
                           list can do it too: `+ save mine`)
+
+Art style and info layout, each from a list previewed live:
+  style                   How the art is drawn; `style <NAME>` keeps one
+  layout                  How the info is laid out; `layout <NAME>` keeps one
 
 Animations:
   -a, --animation <NAME>  Use NAME for this run only
@@ -622,6 +636,24 @@ mod tests {
             run(&["--pin", "--theme", "nord"]).existing_pin(),
             crate::pin::Existing::Replace
         );
+    }
+
+    #[test]
+    fn the_style_and_layout_commands() {
+        assert_eq!(
+            run(&["style"]).setting_command,
+            Some((Setting::Style, None))
+        );
+        assert_eq!(
+            run(&["layout", "card"]).setting_command,
+            Some((Setting::Layout, Some("card".to_string())))
+        );
+        // The flag of the same name still stands apart.
+        let flag = run(&["--style", "quad"]);
+        assert_eq!(flag.style, Some(Style::Quad));
+        assert_eq!(flag.setting_command, None);
+        assert_eq!(err(&["style", "--pin"]), "options go before `style`: --pin");
+        assert_eq!(err(&["layout", "a", "b"]), "layout takes one name");
     }
 
     #[test]
