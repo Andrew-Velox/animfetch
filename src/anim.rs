@@ -2,6 +2,7 @@ use std::fs;
 use std::io;
 use std::path::Path;
 
+use crate::bonsai::{self, Planting};
 use crate::color::{Rgb, Sgr};
 
 pub const DEFAULT_NAME: &str = "cat-run";
@@ -301,9 +302,12 @@ fn span(i: usize, out_len: usize, src_len: usize) -> (usize, usize) {
 }
 
 pub struct Animation {
+    /// Empty for an animation that is grown rather than read.
     pub frames: Vec<Frame>,
     pub width: usize,
     pub height: usize,
+    /// Set for the bonsai: which tree it is.
+    pub bonsai: Option<Planting>,
 }
 
 impl Animation {
@@ -329,6 +333,7 @@ impl Animation {
             frames,
             width,
             height,
+            bonsai: None,
         })
     }
 
@@ -347,6 +352,16 @@ impl Animation {
                 .ok_or_else(|| io::Error::other("bundled animation is empty"));
         }
 
+        if name == bonsai::NAME {
+            let (width, height) = bonsai::SIZE;
+            return Ok(Self {
+                frames: Vec::new(),
+                width,
+                height,
+                bonsai: Some(Planting::default()),
+            });
+        }
+
         let where_ = dir.map_or_else(
             || "no animation directory is configured".to_string(),
             |d| format!("looked in {}", d.join(name).display()),
@@ -358,6 +373,9 @@ impl Animation {
     }
 
     pub fn fit(&self, max_w: usize, max_h: usize) -> (usize, usize) {
+        if self.bonsai.is_some() {
+            return bonsai::fit(max_w, max_h);
+        }
         let by_width = max_w as f32 / self.width as f32;
         let by_height = max_h as f32 / self.height as f32;
         // Capped at 1:1: upscaling a mask gives chunkier blocks, not detail.
@@ -371,6 +389,7 @@ impl Animation {
 
 pub struct Entry {
     pub name: String,
+    /// `0` for the bonsai, which has none.
     pub frames: usize,
     /// Where it came from, or `None` when it is compiled into the binary.
     pub path: Option<std::path::PathBuf>,
@@ -385,6 +404,11 @@ pub fn list(dir: Option<&Path>) -> Vec<Entry> {
             path: None,
         })
         .collect();
+    entries.push(Entry {
+        name: bonsai::NAME.to_string(),
+        frames: 0,
+        path: None,
+    });
 
     if let Some(dir) = dir
         && let Ok(read) = fs::read_dir(dir)
@@ -697,9 +721,34 @@ mod tests {
     }
 
     #[test]
+    fn the_bonsai_loads_by_name_with_no_frames() {
+        let anim = Animation::load(None, bonsai::NAME).unwrap();
+        assert!(anim.bonsai.is_some() && anim.frames.is_empty());
+        assert!(list(None).iter().any(|e| e.name == bonsai::NAME && e.frames == 0));
+    }
+
+    #[test]
+    fn a_folder_of_your_own_called_bonsai_wins_over_the_grown_one() {
+        let dir = std::env::temp_dir().join(format!("animfetch-bonsai-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join(bonsai::NAME)).unwrap();
+        std::fs::write(dir.join(bonsai::NAME).join("00.txt"), "##\n").unwrap();
+
+        let anim = Animation::load(Some(&dir), bonsai::NAME).unwrap();
+        assert!(anim.bonsai.is_none());
+        assert_eq!(anim.frames.len(), 1);
+        let listed = list(Some(&dir));
+        let mine: Vec<_> = listed.iter().filter(|e| e.name == bonsai::NAME).collect();
+        assert_eq!(mine.len(), 1);
+        assert_eq!(mine[0].frames, 1);
+
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
     fn every_bundled_animation_loads_and_is_listed() {
         let listed = list(None);
-        assert_eq!(listed.len(), BUNDLED.len());
+        // Every folder of frames, and the one that is grown instead.
+        assert_eq!(listed.len(), BUNDLED.len() + 1);
 
         for (name, frames) in BUNDLED {
             let anim = Animation::load(None, name).unwrap_or_else(|e| panic!("{name}: {e}"));

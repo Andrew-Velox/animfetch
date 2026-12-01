@@ -5,12 +5,15 @@
 
 use std::str::FromStr;
 
+use crate::bonsai::FormChoice;
 use crate::config::{ArtColor, BorderRender, Choice, ColorSource, Config, InfoStyle, Style};
 
 /// What was asked for. Every setting is optional: unset means the config's.
 #[derive(Default)]
 pub struct Args {
     pub animation: Option<String>,
+    pub bonsai_form: Option<FormChoice>,
+    pub bonsai_seed: Option<u32>,
     pub fps: Option<f32>,
     pub style: Option<Style>,
     pub art_color: Option<ArtColor>,
@@ -120,6 +123,8 @@ impl Args {
                 "-a" | "--animation" => {
                     args.animation = Some(value(argv, "--animation", "a name")?);
                 }
+                "--form" => args.bonsai_form = Some(choice(argv, "--form", "bonsai form")?),
+                "--seed" => args.bonsai_seed = Some(number(argv, "--seed", "a number")?),
                 "-f" | "--fps" => args.fps = Some(number(argv, "--fps", "a number")?),
                 "-W" | "--width" => {
                     args.width = Some(number(argv, "--width", "a number of columns")?);
@@ -171,6 +176,12 @@ impl Args {
     pub fn apply(&self, cfg: &mut Config) {
         if let Some(name) = &self.animation {
             cfg.animation = name.clone();
+        }
+        if let Some(v) = self.bonsai_form {
+            cfg.bonsai_form = v;
+        }
+        if let Some(v) = self.bonsai_seed {
+            cfg.bonsai_seed = v;
         }
         if let Some(v) = self.fps {
             cfg.fps = v;
@@ -241,6 +252,12 @@ impl Args {
         let mut out = Vec::new();
         if let Some(v) = &self.animation {
             out.push(("animation", format!("{v:?}")));
+        }
+        if let Some(v) = self.bonsai_form {
+            out.push(("bonsai_form", format!("{:?}", v.word())));
+        }
+        if let Some(v) = self.bonsai_seed {
+            out.push(("bonsai_seed", v.to_string()));
         }
         if let Some(v) = self.style {
             out.push(("style", format!("{:?}", v.word())));
@@ -324,6 +341,15 @@ Animations:
   -a, --animation <NAME>  Use NAME for this run only
   -l, --list              List available animations (* = current)
       --set <NAME>        Make NAME the default, saved to config.toml
+
+Bonsai (-a bonsai), a tree grown on the spot that moves in the wind:
+      --form <FORM>       random (default), moyogi, chokkan, shakan,
+                          fukinagashi, sokan, hokidachi, ishitsuki, nejikan,
+                          hankengai, kengai or bunjin
+      --seed <N>          Grow the same tree every time (0, the default, grows
+                          a new one). It answers your commands: a breeze when
+                          one finishes, falling leaves when one fails in the
+                          default mode. Type regrow there for another tree.
 
 Options:
   -f, --fps <N>           Frames per second
@@ -442,6 +468,28 @@ mod tests {
         assert_eq!(a.style, Some(Style::Quad));
         assert_eq!(a.art_color, Some(ArtColor::Theme));
         assert_eq!(a.info_style, Some(InfoStyle::Sections));
+    }
+
+    #[test]
+    fn the_bonsai_flags_are_applied_and_saved() {
+        let args = run(&["--form", "kengai", "--seed", "42"]);
+        let mut cfg = Config::default();
+        args.apply(&mut cfg);
+        assert_eq!(cfg.bonsai_seed, 42);
+        assert_eq!(cfg.bonsai_form.word(), "kengai");
+        assert_eq!(
+            args.saved(),
+            vec![
+                ("bonsai_form", "\"kengai\"".to_string()),
+                ("bonsai_seed", "42".to_string()),
+            ]
+        );
+        // What is saved must read back.
+        let back: Config = toml::from_str("bonsai_form = \"kengai\"\nbonsai_seed = 42").unwrap();
+        assert_eq!((back.bonsai_form, back.bonsai_seed), (cfg.bonsai_form, 42));
+        assert!(toml::from_str::<Config>("bonsai_form = \"oak\"").is_err());
+        assert!(err(&["--form", "oak"]).starts_with("unknown bonsai form: oak"));
+        assert_eq!(err(&["--seed", "-1"]), "not a number: -1");
     }
 
     #[test]

@@ -1,0 +1,5848 @@
+{
+ "machine": {
+  "date": "2026-12-01T18:34:22",
+  "commit": "1e63a0f91516bfb79690180d0654a6dade0ce02f",
+  "uncommitted_files": [
+   "M src/main.rs",
+   "?? bench/",
+   "?? src/bench.rs"
+  ],
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "cpu": "AMD Ryzen 7 7700 8-Core Processor",
+  "cpus": 16,
+  "kernel": "7.2.6-arch2-1",
+  "governor": "powersave",
+  "load_average": [
+   1.029296875,
+   0.9990234375,
+   0.61572265625
+  ],
+  "perf_event_paranoid": "2"
+ },
+ "metrics": {
+  "build/release/clean_s": {
+   "value": 13.15235400599704,
+   "unit": "s",
+   "kind": "build",
+   "spread": 0.012897154374261635,
+   "samples": 3
+  },
+  "build/release/incremental_s": {
+   "value": 10.191554918998008,
+   "unit": "s",
+   "kind": "build",
+   "spread": 0.00286509784134813,
+   "samples": 3
+  },
+  "build/debug/clean_s": {
+   "value": 3.943500353001582,
+   "unit": "s",
+   "kind": "build",
+   "spread": 0.011164679740703502,
+   "samples": 3
+  },
+  "build/debug/incremental_s": {
+   "value": 0.3335009309994348,
+   "unit": "s",
+   "kind": "build",
+   "spread": 0.017185089957460813,
+   "samples": 3
+  },
+  "build/check/clean_s": {
+   "value": 2.9472967149995384,
+   "unit": "s",
+   "kind": "build",
+   "spread": 0.010160696188724543,
+   "samples": 3
+  },
+  "build/check/incremental_s": {
+   "value": 0.19129235800210154,
+   "unit": "s",
+   "kind": "build",
+   "spread": 0.01732148390110644,
+   "samples": 3
+  },
+  "size/default/binary_bytes": {
+   "value": 7895984.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/default/section.rodata_bytes": {
+   "value": 6568200.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/default/section.eh_frame_bytes": {
+   "value": 79276.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/default/section.text_bytes": {
+   "value": 1099447.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/default/section.data.rel.ro_bytes": {
+   "value": 39824.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/default/section.data_bytes": {
+   "value": 2640.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/default/section.bss_bytes": {
+   "value": 304.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/no_default_features/binary_bytes": {
+   "value": 6812752.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/no_default_features/section.rodata_bytes": {
+   "value": 5487112.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/no_default_features/section.eh_frame_bytes": {
+   "value": 79276.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/no_default_features/section.text_bytes": {
+   "value": 1098551.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/no_default_features/section.data.rel.ro_bytes": {
+   "value": 39344.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/no_default_features/section.data_bytes": {
+   "value": 2640.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/no_default_features/section.bss_bytes": {
+   "value": 304.0,
+   "unit": "B",
+   "kind": "size",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/dependencies/crates": {
+   "value": 48.0,
+   "unit": "crates",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "size/source/rust_lines": {
+   "value": 16960.0,
+   "unit": "lines",
+   "kind": "info",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "build/test/run_s": {
+   "value": 1.0520817220021854,
+   "unit": "s",
+   "kind": "build",
+   "spread": 0.0036536867061397523,
+   "samples": 3
+  },
+  "build/test/tests_passed": {
+   "value": 452.0,
+   "unit": "tests",
+   "kind": "info",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/version/wall_ms": {
+   "value": 0.47751199999999994,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.06843283519576467,
+   "samples": 60
+  },
+  "startup/version/cpu_ms": {
+   "value": 0.479,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.07098121085594997,
+   "samples": 60
+  },
+  "startup/version/max_rss_kb": {
+   "value": 2842.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.036593947923997186,
+   "samples": 60
+  },
+  "startup/version/page_faults": {
+   "value": 98.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.01020408163265306,
+   "samples": 60
+  },
+  "startup/version/output_bytes": {
+   "value": 16.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/version/instructions": {
+   "value": 368932.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0012807220833079222,
+   "samples": 60
+  },
+  "startup/version/cycles": {
+   "value": 307105.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.009705947955995577,
+   "samples": 60
+  },
+  "startup/help/wall_ms": {
+   "value": 0.46911649999999994,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.05908020715536547,
+   "samples": 60
+  },
+  "startup/help/cpu_ms": {
+   "value": 0.47,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.04148936170212758,
+   "samples": 60
+  },
+  "startup/help/max_rss_kb": {
+   "value": 2848.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.042134831460674156,
+   "samples": 60
+  },
+  "startup/help/page_faults": {
+   "value": 99.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.020202020202020204,
+   "samples": 60
+  },
+  "startup/help/output_bytes": {
+   "value": 4262.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/help/instructions": {
+   "value": 369053.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0012525284274502205,
+   "samples": 60
+  },
+  "startup/help/cycles": {
+   "value": 307994.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.00661051838672182,
+   "samples": 60
+  },
+  "startup/list/wall_ms": {
+   "value": 0.5502294999999999,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.04727436460604167,
+   "samples": 60
+  },
+  "startup/list/cpu_ms": {
+   "value": 0.552,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.04076086956521732,
+   "samples": 60
+  },
+  "startup/list/max_rss_kb": {
+   "value": 5238.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.034746086292478044,
+   "samples": 60
+  },
+  "startup/list/page_faults": {
+   "value": 124.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.02620967741935484,
+   "samples": 60
+  },
+  "startup/list/output_bytes": {
+   "value": 1224.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/list/instructions": {
+   "value": 486152.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.000903523071464201,
+   "samples": 60
+  },
+  "startup/list/cycles": {
+   "value": 385902.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.01291584391892242,
+   "samples": 60
+  },
+  "startup/list_borders/wall_ms": {
+   "value": 0.5361279999999999,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.03451041542318235,
+   "samples": 60
+  },
+  "startup/list_borders/cpu_ms": {
+   "value": 0.536,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.028917910447761114,
+   "samples": 60
+  },
+  "startup/list_borders/max_rss_kb": {
+   "value": 4396.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.02570518653321201,
+   "samples": 60
+  },
+  "startup/list_borders/page_faults": {
+   "value": 118.5,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.035864978902953586,
+   "samples": 60
+  },
+  "startup/list_borders/output_bytes": {
+   "value": 641.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/list_borders/instructions": {
+   "value": 435054.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0007343907487452722,
+   "samples": 60
+  },
+  "startup/list_borders/cycles": {
+   "value": 374754.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.012376118733889432,
+   "samples": 60
+  },
+  "startup/once_piped/wall_ms": {
+   "value": 1.280837,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.028705643262960275,
+   "samples": 60
+  },
+  "startup/once_piped/cpu_ms": {
+   "value": 1.274,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.02786499215070633,
+   "samples": 60
+  },
+  "startup/once_piped/max_rss_kb": {
+   "value": 3764.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.013018065887353878,
+   "samples": 60
+  },
+  "startup/once_piped/page_faults": {
+   "value": 161.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.012422360248447204,
+   "samples": 60
+  },
+  "startup/once_piped/output_bytes": {
+   "value": 1960.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_piped/instructions": {
+   "value": 3565875.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00011638097241210081,
+   "samples": 60
+  },
+  "startup/once_piped/cycles": {
+   "value": 1376741.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.012612938817105034,
+   "samples": 60
+  },
+  "startup/once/wall_ms": {
+   "value": 1.3075185,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.04915265061259154,
+   "samples": 60
+  },
+  "startup/once/cpu_ms": {
+   "value": 1.2974999999999999,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.04181117533718683,
+   "samples": 60
+  },
+  "startup/once/max_rss_kb": {
+   "value": 3766.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.030005310674455655,
+   "samples": 60
+  },
+  "startup/once/page_faults": {
+   "value": 161.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.018633540372670808,
+   "samples": 60
+  },
+  "startup/once/output_bytes": {
+   "value": 3342.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once/instructions": {
+   "value": 3631025.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00015298710419234238,
+   "samples": 60
+  },
+  "startup/once/cycles": {
+   "value": 1400131.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.010653285066438402,
+   "samples": 60
+  },
+  "startup/once_large_terminal/wall_ms": {
+   "value": 1.3508204999999998,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.033793905259803136,
+   "samples": 60
+  },
+  "startup/once_large_terminal/cpu_ms": {
+   "value": 1.344,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.02808779761904758,
+   "samples": 60
+  },
+  "startup/once_large_terminal/max_rss_kb": {
+   "value": 3762.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.009303561935140883,
+   "samples": 60
+  },
+  "startup/once_large_terminal/page_faults": {
+   "value": 161.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.018633540372670808,
+   "samples": 60
+  },
+  "startup/once_large_terminal/output_bytes": {
+   "value": 7302.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_large_terminal/instructions": {
+   "value": 4100568.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00012230011521573167,
+   "samples": 60
+  },
+  "startup/once_large_terminal/cycles": {
+   "value": 1499278.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.009226941234380816,
+   "samples": 60
+  },
+  "startup/once_no_art/wall_ms": {
+   "value": 1.274916,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.05388825616746512,
+   "samples": 60
+  },
+  "startup/once_no_art/cpu_ms": {
+   "value": 1.2679999999999998,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.05559936908517352,
+   "samples": 60
+  },
+  "startup/once_no_art/max_rss_kb": {
+   "value": 3764.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.010361317747077577,
+   "samples": 60
+  },
+  "startup/once_no_art/page_faults": {
+   "value": 161.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.012422360248447204,
+   "samples": 60
+  },
+  "startup/once_no_art/output_bytes": {
+   "value": 1080.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_no_art/instructions": {
+   "value": 3227622.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00013980879114580468,
+   "samples": 60
+  },
+  "startup/once_no_art/cycles": {
+   "value": 1284731.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.013811640798096722,
+   "samples": 60
+  },
+  "startup/once_gray/wall_ms": {
+   "value": 1.3057945,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.042307193053730825,
+   "samples": 60
+  },
+  "startup/once_gray/cpu_ms": {
+   "value": 1.302,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.03629032258064517,
+   "samples": 60
+  },
+  "startup/once_gray/max_rss_kb": {
+   "value": 3764.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.024707757704569608,
+   "samples": 60
+  },
+  "startup/once_gray/page_faults": {
+   "value": 161.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.007763975155279503,
+   "samples": 60
+  },
+  "startup/once_gray/output_bytes": {
+   "value": 3226.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_gray/instructions": {
+   "value": 3795912.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00010873539744862368,
+   "samples": 60
+  },
+  "startup/once_gray/cycles": {
+   "value": 1434011.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.010378058466776056,
+   "samples": 60
+  },
+  "startup/once_anim_small/wall_ms": {
+   "value": 1.157789,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.04212274429969526,
+   "samples": 60
+  },
+  "startup/once_anim_small/cpu_ms": {
+   "value": 1.1564999999999999,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.0393428447903157,
+   "samples": 60
+  },
+  "startup/once_anim_small/max_rss_kb": {
+   "value": 4240.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.03773584905660377,
+   "samples": 60
+  },
+  "startup/once_anim_small/page_faults": {
+   "value": 138.5,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.01444043321299639,
+   "samples": 60
+  },
+  "startup/once_anim_small/output_bytes": {
+   "value": 2699.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_anim_small/instructions": {
+   "value": 1909353.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00022311222702140463,
+   "samples": 60
+  },
+  "startup/once_anim_small/cycles": {
+   "value": 942420.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.01520129029519747,
+   "samples": 60
+  },
+  "startup/once_anim_largest/wall_ms": {
+   "value": 9.6870665,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.05156470743748883,
+   "samples": 60
+  },
+  "startup/once_anim_largest/cpu_ms": {
+   "value": 9.644,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.0508606387391123,
+   "samples": 60
+  },
+  "startup/once_anim_largest/max_rss_kb": {
+   "value": 7792.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.020405544147843943,
+   "samples": 60
+  },
+  "startup/once_anim_largest/page_faults": {
+   "value": 899.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.004449388209121246,
+   "samples": 60
+  },
+  "startup/once_anim_largest/output_bytes": {
+   "value": 4052.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_anim_largest/instructions": {
+   "value": 147380694.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 3.2246421637829987e-06,
+   "samples": 60
+  },
+  "startup/once_anim_largest/cycles": {
+   "value": 37367657.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.006569725437030673,
+   "samples": 60
+  },
+  "startup/once_all_modules/wall_ms": {
+   "value": 2.407672,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.09788812595735642,
+   "samples": 60
+  },
+  "startup/once_all_modules/cpu_ms": {
+   "value": 2.2895,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.09106791875955446,
+   "samples": 60
+  },
+  "startup/once_all_modules/max_rss_kb": {
+   "value": 5346.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.02319491208380097,
+   "samples": 60
+  },
+  "startup/once_all_modules/page_faults": {
+   "value": 569.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.0035149384885764497,
+   "samples": 60
+  },
+  "startup/once_all_modules/output_bytes": {
+   "value": 3944.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_all_modules/instructions": {
+   "value": 5981632.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 7.447799576453418e-05,
+   "samples": 60
+  },
+  "startup/once_all_modules/cycles": {
+   "value": 2064575.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.021369410169163144,
+   "samples": 60
+  },
+  "startup/once_5_commands/wall_ms": {
+   "value": 3.0819875,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.044288547568736104,
+   "samples": 60
+  },
+  "startup/once_5_commands/cpu_ms": {
+   "value": 5.5925,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.06504246759052294,
+   "samples": 60
+  },
+  "startup/once_5_commands/max_rss_kb": {
+   "value": 5754.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.0076468543621828295,
+   "samples": 60
+  },
+  "startup/once_5_commands/page_faults": {
+   "value": 1008.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.003968253968253968,
+   "samples": 60
+  },
+  "startup/once_5_commands/output_bytes": {
+   "value": 2695.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_5_commands/instructions": {
+   "value": 12638549.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0001113062855828511,
+   "samples": 60
+  },
+  "startup/once_5_commands/cycles": {
+   "value": 6911918.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.009099825178783575,
+   "samples": 60
+  },
+  "startup/once_borders_cells/wall_ms": {
+   "value": 9.190062000000001,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.09607655530506763,
+   "samples": 60
+  },
+  "startup/once_borders_cells/cpu_ms": {
+   "value": 9.156,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.09242573176059428,
+   "samples": 60
+  },
+  "startup/once_borders_cells/max_rss_kb": {
+   "value": 15752.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.005523108176739461,
+   "samples": 60
+  },
+  "startup/once_borders_cells/page_faults": {
+   "value": 2868.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.0017433751743375174,
+   "samples": 60
+  },
+  "startup/once_borders_cells/output_bytes": {
+   "value": 7481.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_borders_cells/instructions": {
+   "value": 80549888.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 6.244577273651827e-06,
+   "samples": 60
+  },
+  "startup/once_borders_cells/cycles": {
+   "value": 22012418.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.02195152931514545,
+   "samples": 60
+  },
+  "startup/once_borders_image/wall_ms": {
+   "value": 11.063820499999999,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.06363507072443927,
+   "samples": 60
+  },
+  "startup/once_borders_image/cpu_ms": {
+   "value": 10.941500000000001,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.06452497372389521,
+   "samples": 60
+  },
+  "startup/once_borders_image/max_rss_kb": {
+   "value": 15790.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.006523115896136795,
+   "samples": 60
+  },
+  "startup/once_borders_image/page_faults": {
+   "value": 2869.5,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.0018295870360690017,
+   "samples": 60
+  },
+  "startup/once_borders_image/output_bytes": {
+   "value": 89443.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_borders_image/instructions": {
+   "value": 108305427.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 5.632220047328653e-06,
+   "samples": 60
+  },
+  "startup/once_borders_image/cycles": {
+   "value": 30301109.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.00999441142566762,
+   "samples": 60
+  },
+  "startup/once_fancy/wall_ms": {
+   "value": 20.930383499999998,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.050381434721442214,
+   "samples": 60
+  },
+  "startup/once_fancy/cpu_ms": {
+   "value": 18.703,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.06186173341175232,
+   "samples": 60
+  },
+  "startup/once_fancy/max_rss_kb": {
+   "value": 16840.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.006353919239904988,
+   "samples": 60
+  },
+  "startup/once_fancy/page_faults": {
+   "value": 3688.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.0013557483731019523,
+   "samples": 60
+  },
+  "startup/once_fancy/output_bytes": {
+   "value": 79262.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_fancy/instructions": {
+   "value": 189163603.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 3.586842222531461e-06,
+   "samples": 60
+  },
+  "startup/once_fancy/cycles": {
+   "value": 55327467.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.013718638158511758,
+   "samples": 60
+  },
+  "startup/once_style_half/wall_ms": {
+   "value": 1.1876405,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.15986361192633627,
+   "samples": 60
+  },
+  "startup/once_style_half/cpu_ms": {
+   "value": 1.1804999999999999,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.16603134265141886,
+   "samples": 60
+  },
+  "startup/once_style_half/max_rss_kb": {
+   "value": 3768.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.020169851380042462,
+   "samples": 60
+  },
+  "startup/once_style_half/page_faults": {
+   "value": 160.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.0125,
+   "samples": 60
+  },
+  "startup/once_style_half/output_bytes": {
+   "value": 3342.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_style_half/instructions": {
+   "value": 3634092.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00010057532940828135,
+   "samples": 60
+  },
+  "startup/once_style_half/cycles": {
+   "value": 1397213.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.008462918681689907,
+   "samples": 60
+  },
+  "startup/once_style_quad/wall_ms": {
+   "value": 1.277461,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.1209393085190077,
+   "samples": 60
+  },
+  "startup/once_style_quad/cpu_ms": {
+   "value": 1.2719999999999998,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.12558962264150933,
+   "samples": 60
+  },
+  "startup/once_style_quad/max_rss_kb": {
+   "value": 3764.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.02497343251859724,
+   "samples": 60
+  },
+  "startup/once_style_quad/page_faults": {
+   "value": 160.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.0140625,
+   "samples": 60
+  },
+  "startup/once_style_quad/output_bytes": {
+   "value": 3383.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_style_quad/instructions": {
+   "value": 3828889.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00010335896391877644,
+   "samples": 60
+  },
+  "startup/once_style_quad/cycles": {
+   "value": 1432710.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.009044918704790674,
+   "samples": 60
+  },
+  "startup/once_style_ramp/wall_ms": {
+   "value": 1.2392035,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.13748649838384108,
+   "samples": 60
+  },
+  "startup/once_style_ramp/cpu_ms": {
+   "value": 1.232,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.13331980519480538,
+   "samples": 60
+  },
+  "startup/once_style_ramp/max_rss_kb": {
+   "value": 3768.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.01910828025477707,
+   "samples": 60
+  },
+  "startup/once_style_ramp/page_faults": {
+   "value": 159.5,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.012539184952978056,
+   "samples": 60
+  },
+  "startup/once_style_ramp/output_bytes": {
+   "value": 3383.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_style_ramp/instructions": {
+   "value": 3588061.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00012353468907022483,
+   "samples": 60
+  },
+  "startup/once_style_ramp/cycles": {
+   "value": 1394781.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.009968048758891625,
+   "samples": 60
+  },
+  "startup/once_style_raw/wall_ms": {
+   "value": 1.2279265000000001,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.15038379740155444,
+   "samples": 60
+  },
+  "startup/once_style_raw/cpu_ms": {
+   "value": 1.2205,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.15424006554690686,
+   "samples": 60
+  },
+  "startup/once_style_raw/max_rss_kb": {
+   "value": 3768.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.022558386411889595,
+   "samples": 60
+  },
+  "startup/once_style_raw/page_faults": {
+   "value": 160.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.0125,
+   "samples": 60
+  },
+  "startup/once_style_raw/output_bytes": {
+   "value": 2377.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_style_raw/instructions": {
+   "value": 3573521.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00013460112105104168,
+   "samples": 60
+  },
+  "startup/once_style_raw/cycles": {
+   "value": 1382079.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.00704916289155685,
+   "samples": 60
+  },
+  "startup/once_info_classic/wall_ms": {
+   "value": 1.2836175,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.09527156649079642,
+   "samples": 60
+  },
+  "startup/once_info_classic/cpu_ms": {
+   "value": 1.282,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.09067862714508577,
+   "samples": 60
+  },
+  "startup/once_info_classic/max_rss_kb": {
+   "value": 3768.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.024946921443736732,
+   "samples": 60
+  },
+  "startup/once_info_classic/page_faults": {
+   "value": 160.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.0125,
+   "samples": 60
+  },
+  "startup/once_info_classic/output_bytes": {
+   "value": 3342.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_info_classic/instructions": {
+   "value": 3630098.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 9.985956302006172e-05,
+   "samples": 60
+  },
+  "startup/once_info_classic/cycles": {
+   "value": 1392793.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.012715273297872226,
+   "samples": 60
+  },
+  "startup/once_info_boxed/wall_ms": {
+   "value": 8.04083,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.01878002644005655,
+   "samples": 60
+  },
+  "startup/once_info_boxed/cpu_ms": {
+   "value": 5.2935,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.07211674695381116,
+   "samples": 60
+  },
+  "startup/once_info_boxed/max_rss_kb": {
+   "value": 7188.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.025180856983861993,
+   "samples": 60
+  },
+  "startup/once_info_boxed/page_faults": {
+   "value": 1190.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.0027310924369747898,
+   "samples": 60
+  },
+  "startup/once_info_boxed/output_bytes": {
+   "value": 4035.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_info_boxed/instructions": {
+   "value": 16527719.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 3.031271284319391e-05,
+   "samples": 60
+  },
+  "startup/once_info_boxed/cycles": {
+   "value": 7372067.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.010965716198339205,
+   "samples": 60
+  },
+  "startup/once_info_tree/wall_ms": {
+   "value": 3.930008,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.03333409244968447,
+   "samples": 60
+  },
+  "startup/once_info_tree/cpu_ms": {
+   "value": 2.4785000000000004,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.09824490619326189,
+   "samples": 60
+  },
+  "startup/once_info_tree/max_rss_kb": {
+   "value": 5424.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.022492625368731565,
+   "samples": 60
+  },
+  "startup/once_info_tree/page_faults": {
+   "value": 709.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.004231311706629055,
+   "samples": 60
+  },
+  "startup/once_info_tree/output_bytes": {
+   "value": 4559.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_info_tree/instructions": {
+   "value": 7123402.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 7.13493306043004e-05,
+   "samples": 60
+  },
+  "startup/once_info_tree/cycles": {
+   "value": 2792215.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.017406160090437144,
+   "samples": 60
+  },
+  "startup/once_info_sections/wall_ms": {
+   "value": 8.3516205,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.021634094844228072,
+   "samples": 60
+  },
+  "startup/once_info_sections/cpu_ms": {
+   "value": 5.4645,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.041312105407631014,
+   "samples": 60
+  },
+  "startup/once_info_sections/max_rss_kb": {
+   "value": 7208.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.017896781354051053,
+   "samples": 60
+  },
+  "startup/once_info_sections/page_faults": {
+   "value": 1190.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.0033613445378151263,
+   "samples": 60
+  },
+  "startup/once_info_sections/output_bytes": {
+   "value": 4116.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_info_sections/instructions": {
+   "value": 16875875.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 3.0250283318642737e-05,
+   "samples": 60
+  },
+  "startup/once_info_sections/cycles": {
+   "value": 7562639.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.009418240114330461,
+   "samples": 60
+  },
+  "startup/once_info_chips/wall_ms": {
+   "value": 2.073553,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.08565756457635776,
+   "samples": 60
+  },
+  "startup/once_info_chips/cpu_ms": {
+   "value": 2.0655,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.09017187121762286,
+   "samples": 60
+  },
+  "startup/once_info_chips/max_rss_kb": {
+   "value": 5412.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.025314116777531412,
+   "samples": 60
+  },
+  "startup/once_info_chips/page_faults": {
+   "value": 566.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.0035335689045936395,
+   "samples": 60
+  },
+  "startup/once_info_chips/output_bytes": {
+   "value": 4963.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_info_chips/instructions": {
+   "value": 5994073.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 7.332243034077163e-05,
+   "samples": 60
+  },
+  "startup/once_info_chips/cycles": {
+   "value": 2037299.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.023771050844512552,
+   "samples": 60
+  },
+  "startup/once_info_iconic/wall_ms": {
+   "value": 2.2752359999999996,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.06913293829738963,
+   "samples": 60
+  },
+  "startup/once_info_iconic/cpu_ms": {
+   "value": 2.181,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.0781751490142137,
+   "samples": 60
+  },
+  "startup/once_info_iconic/max_rss_kb": {
+   "value": 5424.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.02064896755162242,
+   "samples": 60
+  },
+  "startup/once_info_iconic/page_faults": {
+   "value": 566.5,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.00529567519858782,
+   "samples": 60
+  },
+  "startup/once_info_iconic/output_bytes": {
+   "value": 3447.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_info_iconic/instructions": {
+   "value": 5966317.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 9.444686777061395e-05,
+   "samples": 60
+  },
+  "startup/once_info_iconic/cycles": {
+   "value": 2031876.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.02148469653544396,
+   "samples": 60
+  },
+  "startup/once_info_card/wall_ms": {
+   "value": 1.2210535,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.142125222195424,
+   "samples": 60
+  },
+  "startup/once_info_card/cpu_ms": {
+   "value": 1.2195,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.14370643706437056,
+   "samples": 60
+  },
+  "startup/once_info_card/max_rss_kb": {
+   "value": 3768.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.020700636942675158,
+   "samples": 60
+  },
+  "startup/once_info_card/page_faults": {
+   "value": 161.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.020186335403726708,
+   "samples": 60
+  },
+  "startup/once_info_card/output_bytes": {
+   "value": 4076.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_info_card/instructions": {
+   "value": 3698428.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 8.016918537157066e-05,
+   "samples": 60
+  },
+  "startup/once_info_card/cycles": {
+   "value": 1426628.5,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.011557493769401074,
+   "samples": 60
+  },
+  "startup/once_info_minimal/wall_ms": {
+   "value": 7.967124999999999,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.009490374507742797,
+   "samples": 60
+  },
+  "startup/once_info_minimal/cpu_ms": {
+   "value": 5.178,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.03370027037466205,
+   "samples": 60
+  },
+  "startup/once_info_minimal/max_rss_kb": {
+   "value": 7204.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.024569683509161576,
+   "samples": 60
+  },
+  "startup/once_info_minimal/page_faults": {
+   "value": 1189.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.00336417157275021,
+   "samples": 60
+  },
+  "startup/once_info_minimal/output_bytes": {
+   "value": 2584.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/once_info_minimal/instructions": {
+   "value": 16450503.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 2.8585752058766836e-05,
+   "samples": 60
+  },
+  "startup/once_info_minimal/cycles": {
+   "value": 7318913.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.009938600171910774,
+   "samples": 60
+  },
+  "startup/play_2s/wall_ms": {
+   "value": 2001.891878,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.00017451117307539993,
+   "samples": 3
+  },
+  "startup/play_2s/cpu_ms": {
+   "value": 2.669,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.13244660921693516,
+   "samples": 3
+  },
+  "startup/play_2s/max_rss_kb": {
+   "value": 3768.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.005307855626326964,
+   "samples": 3
+  },
+  "startup/play_2s/page_faults": {
+   "value": 166.0,
+   "unit": "faults",
+   "kind": "memory",
+   "spread": 0.0030120481927710845,
+   "samples": 3
+  },
+  "startup/play_2s/output_bytes": {
+   "value": 81742.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 1
+  },
+  "startup/play_2s/instructions": {
+   "value": 6977908.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 5.159139386761763e-05,
+   "samples": 3
+  },
+  "startup/play_2s/cycles": {
+   "value": 3047396.0,
+   "unit": "cycles",
+   "kind": "time",
+   "spread": 0.054959217640241045,
+   "samples": 3
+  },
+  "runtime/pin_default/cpu_ms_per_s": {
+   "value": 0.23253430232245484,
+   "unit": "ms/s",
+   "kind": "time",
+   "spread": 0.8915095447413786,
+   "samples": 5
+  },
+  "runtime/pin_default/cpu_us_per_frame": {
+   "value": 19.37865,
+   "unit": "us",
+   "kind": "time",
+   "spread": 0.8915094704739492,
+   "samples": 5
+  },
+  "runtime/pin_default/frames_per_s": {
+   "value": 11.999509889618464,
+   "unit": "fps",
+   "kind": "info",
+   "spread": 2.2855106655820806e-06,
+   "samples": 5
+  },
+  "runtime/pin_default/bytes_per_s": {
+   "value": 40927.92833151065,
+   "unit": "B/s",
+   "kind": "cpu_counter",
+   "spread": 2.2855106656268544e-06,
+   "samples": 5
+  },
+  "runtime/pin_default/bytes_per_frame": {
+   "value": 3410.8,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_default/write_calls_per_s": {
+   "value": 11.999509889618464,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 2.2855106655820806e-06,
+   "samples": 5
+  },
+  "runtime/pin_default/read_calls_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_default/wakeups_per_s": {
+   "value": 11.999509889618464,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 2.2855106655820806e-06,
+   "samples": 5
+  },
+  "runtime/pin_default/page_faults_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_default/rss_kb": {
+   "value": 2260.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.05486725663716814,
+   "samples": 5
+  },
+  "runtime/pin_default/peak_rss_kb": {
+   "value": 2260.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.05486725663716814,
+   "samples": 5
+  },
+  "runtime/pin_default/pss_kb": {
+   "value": 1751.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.07081667618503712,
+   "samples": 5
+  },
+  "runtime/pin_default/private_dirty_kb": {
+   "value": 436.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_default/instructions_per_s": {
+   "value": 1165771.2250163718,
+   "unit": "instr/s",
+   "kind": "cpu_counter",
+   "spread": 1.6258991896842003e-06,
+   "samples": 5
+  },
+  "runtime/pin_default/instructions_per_frame": {
+   "value": 97151.6,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 3.0879573778338025e-06,
+   "samples": 5
+  },
+  "runtime/pin_60fps/cpu_ms_per_s": {
+   "value": 2.0361670824256803,
+   "unit": "ms/s",
+   "kind": "time",
+   "spread": 0.1636019926590211,
+   "samples": 5
+  },
+  "runtime/pin_60fps/cpu_us_per_frame": {
+   "value": 34.17018456375839,
+   "unit": "us",
+   "kind": "time",
+   "spread": 0.16641195874528383,
+   "samples": 5
+  },
+  "runtime/pin_60fps/frames_per_s": {
+   "value": 59.589178331091716,
+   "unit": "fps",
+   "kind": "info",
+   "spread": 0.0033409394082079416,
+   "samples": 5
+  },
+  "runtime/pin_60fps/bytes_per_s": {
+   "value": 203230.29244398803,
+   "unit": "B/s",
+   "kind": "cpu_counter",
+   "spread": 0.003444718710458369,
+   "samples": 5
+  },
+  "runtime/pin_60fps/bytes_per_frame": {
+   "value": 3410.5234899328857,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.00010343404722394601,
+   "samples": 5
+  },
+  "runtime/pin_60fps/write_calls_per_s": {
+   "value": 59.589178331091716,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 0.0033409394082079416,
+   "samples": 5
+  },
+  "runtime/pin_60fps/read_calls_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_60fps/wakeups_per_s": {
+   "value": 59.589178331091716,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 0.0033409394082079416,
+   "samples": 5
+  },
+  "runtime/pin_60fps/page_faults_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_60fps/rss_kb": {
+   "value": 2216.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.02888086642599278,
+   "samples": 5
+  },
+  "runtime/pin_60fps/peak_rss_kb": {
+   "value": 2216.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.02888086642599278,
+   "samples": 5
+  },
+  "runtime/pin_60fps/pss_kb": {
+   "value": 1707.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.03749267721148213,
+   "samples": 5
+  },
+  "runtime/pin_60fps/private_dirty_kb": {
+   "value": 436.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.009174311926605505,
+   "samples": 5
+  },
+  "runtime/pin_60fps/instructions_per_s": {
+   "value": 5807977.266721733,
+   "unit": "instr/s",
+   "kind": "cpu_counter",
+   "spread": 1.5153465043230382e-05,
+   "samples": 5
+  },
+  "runtime/pin_60fps/instructions_per_frame": {
+   "value": 97154.11744966442,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0033538219647918713,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/cpu_ms_per_s": {
+   "value": 3.083782814227527,
+   "unit": "ms/s",
+   "kind": "time",
+   "spread": 0.03880593959940033,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/cpu_us_per_frame": {
+   "value": 51.75590604026846,
+   "unit": "us",
+   "kind": "time",
+   "spread": 0.03879919031385065,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/frames_per_s": {
+   "value": 59.58419375530536,
+   "unit": "fps",
+   "kind": "info",
+   "spread": 2.1171930090515918e-05,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/bytes_per_s": {
+   "value": 434950.81807356427,
+   "unit": "B/s",
+   "kind": "cpu_counter",
+   "spread": 2.1171930090534898e-05,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/bytes_per_frame": {
+   "value": 7299.768456375839,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/write_calls_per_s": {
+   "value": 59.58419375530536,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 2.1171930090515918e-05,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/read_calls_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/wakeups_per_s": {
+   "value": 59.58419375530536,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 2.1171930090515918e-05,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/page_faults_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/rss_kb": {
+   "value": 2436.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.0180623973727422,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/peak_rss_kb": {
+   "value": 2436.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.0180623973727422,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/pss_kb": {
+   "value": 1927.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.022833419823559936,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/private_dirty_kb": {
+   "value": 640.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/instructions_per_s": {
+   "value": 11767833.970458265,
+   "unit": "instr/s",
+   "kind": "cpu_counter",
+   "spread": 0.00044335700824652756,
+   "samples": 5
+  },
+  "runtime/pin_large_60fps/instructions_per_frame": {
+   "value": 197498.3489932886,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00029676571249234176,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/cpu_ms_per_s": {
+   "value": 2.272385625389157,
+   "unit": "ms/s",
+   "kind": "time",
+   "spread": 0.11151534654980395,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/cpu_us_per_frame": {
+   "value": 38.13426845637584,
+   "unit": "us",
+   "kind": "time",
+   "spread": 0.1115188016344931,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/frames_per_s": {
+   "value": 59.589870401350296,
+   "unit": "fps",
+   "kind": "info",
+   "spread": 1.8961627043054944e-05,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/bytes_per_s": {
+   "value": 246673.66828844597,
+   "unit": "B/s",
+   "kind": "cpu_counter",
+   "spread": 1.8961627043047534e-05,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/bytes_per_frame": {
+   "value": 4139.523489932886,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/write_calls_per_s": {
+   "value": 59.589870401350296,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 1.8961627043054944e-05,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/read_calls_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/wakeups_per_s": {
+   "value": 59.589870401350296,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 1.8961627043054944e-05,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/page_faults_per_s": {
+   "value": 0.3999266500931461,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 1.760153427977847e-05,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/rss_kb": {
+   "value": 5564.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.0007189072609633358,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/peak_rss_kb": {
+   "value": 5564.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.0007189072609633358,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/pss_kb": {
+   "value": 5055.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.000791295746785361,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/private_dirty_kb": {
+   "value": 3716.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.001076426264800861,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/instructions_per_s": {
+   "value": 5130028.753593701,
+   "unit": "instr/s",
+   "kind": "cpu_counter",
+   "spread": 2.2196897022596538e-05,
+   "samples": 5
+  },
+  "runtime/pin_raw_coloured_60fps/instructions_per_frame": {
+   "value": 86088.93959731543,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 2.572647672293607e-06,
+   "samples": 5
+  },
+  "runtime/pin_fancy/cpu_ms_per_s": {
+   "value": 0.603096261808087,
+   "unit": "ms/s",
+   "kind": "time",
+   "spread": 0.018969501117730003,
+   "samples": 5
+  },
+  "runtime/pin_fancy/cpu_us_per_frame": {
+   "value": 50.26201666666667,
+   "unit": "us",
+   "kind": "time",
+   "spread": 0.018969924605094522,
+   "samples": 5
+  },
+  "runtime/pin_fancy/frames_per_s": {
+   "value": 11.999118559149178,
+   "unit": "fps",
+   "kind": "info",
+   "spread": 1.2215102837455173e-06,
+   "samples": 5
+  },
+  "runtime/pin_fancy/bytes_per_s": {
+   "value": 90103.38111374437,
+   "unit": "B/s",
+   "kind": "cpu_counter",
+   "spread": 1.221510283734234e-06,
+   "samples": 5
+  },
+  "runtime/pin_fancy/bytes_per_frame": {
+   "value": 7509.166666666667,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_fancy/write_calls_per_s": {
+   "value": 11.999118559149178,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 1.2215102837455173e-06,
+   "samples": 5
+  },
+  "runtime/pin_fancy/read_calls_per_s": {
+   "value": 4.799647423659671,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 1.2215102835974767e-06,
+   "samples": 5
+  },
+  "runtime/pin_fancy/wakeups_per_s": {
+   "value": 13.599010454404121,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 0.029405628174327313,
+   "samples": 5
+  },
+  "runtime/pin_fancy/page_faults_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_fancy/rss_kb": {
+   "value": 14400.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.001388888888888889,
+   "samples": 5
+  },
+  "runtime/pin_fancy/peak_rss_kb": {
+   "value": 14400.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.001388888888888889,
+   "samples": 5
+  },
+  "runtime/pin_fancy/pss_kb": {
+   "value": 13702.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.0014596409283316304,
+   "samples": 5
+  },
+  "runtime/pin_fancy/private_dirty_kb": {
+   "value": 12172.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_fancy/instructions_per_s": {
+   "value": 741720.8429837348,
+   "unit": "instr/s",
+   "kind": "cpu_counter",
+   "spread": 0.0002727323710001189,
+   "samples": 5
+  },
+  "runtime/pin_fancy/instructions_per_frame": {
+   "value": 61814.98333333333,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00027150914597565774,
+   "samples": 5
+  },
+  "runtime/pin_live/cpu_ms_per_s": {
+   "value": 0.6659524012240147,
+   "unit": "ms/s",
+   "kind": "time",
+   "spread": 0.02283002759426755,
+   "samples": 5
+  },
+  "runtime/pin_live/cpu_us_per_frame": {
+   "value": 55.49828333333333,
+   "unit": "us",
+   "kind": "time",
+   "spread": 0.022830435896365648,
+   "samples": 5
+  },
+  "runtime/pin_live/frames_per_s": {
+   "value": 11.99951101752978,
+   "unit": "fps",
+   "kind": "info",
+   "spread": 1.3381434554955286e-06,
+   "samples": 5
+  },
+  "runtime/pin_live/bytes_per_s": {
+   "value": 40927.93217859058,
+   "unit": "B/s",
+   "kind": "cpu_counter",
+   "spread": 1.3381434554910321e-06,
+   "samples": 5
+  },
+  "runtime/pin_live/bytes_per_frame": {
+   "value": 3410.8,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_live/write_calls_per_s": {
+   "value": 11.99951101752978,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 1.3381434554955286e-06,
+   "samples": 5
+  },
+  "runtime/pin_live/read_calls_per_s": {
+   "value": 37.998451555510975,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 1.3381434555656506e-06,
+   "samples": 5
+  },
+  "runtime/pin_live/wakeups_per_s": {
+   "value": 11.99951101752978,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 1.3381434554955286e-06,
+   "samples": 5
+  },
+  "runtime/pin_live/page_faults_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_live/rss_kb": {
+   "value": 2412.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.02321724709784411,
+   "samples": 5
+  },
+  "runtime/pin_live/peak_rss_kb": {
+   "value": 2412.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.02321724709784411,
+   "samples": 5
+  },
+  "runtime/pin_live/pss_kb": {
+   "value": 1903.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.029427220178665267,
+   "samples": 5
+  },
+  "runtime/pin_live/private_dirty_kb": {
+   "value": 436.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_live/instructions_per_s": {
+   "value": 1294449.1095249737,
+   "unit": "instr/s",
+   "kind": "cpu_counter",
+   "spread": 0.0007172296376156502,
+   "samples": 5
+  },
+  "runtime/pin_live/instructions_per_frame": {
+   "value": 107875.31666666667,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0007156410046845479,
+   "samples": 5
+  },
+  "runtime/pin_hidden/cpu_ms_per_s": {
+   "value": 0.15008687983693533,
+   "unit": "ms/s",
+   "kind": "time",
+   "spread": 0.017185427784233428,
+   "samples": 5
+  },
+  "runtime/pin_hidden/frames_per_s": {
+   "value": 0.0,
+   "unit": "fps",
+   "kind": "info",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_hidden/bytes_per_s": {
+   "value": 0.0,
+   "unit": "B/s",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_hidden/write_calls_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_hidden/read_calls_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_hidden/wakeups_per_s": {
+   "value": 11.999824826560918,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 1.8255731511448823e-06,
+   "samples": 5
+  },
+  "runtime/pin_hidden/page_faults_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/pin_hidden/rss_kb": {
+   "value": 2240.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.025,
+   "samples": 5
+  },
+  "runtime/pin_hidden/peak_rss_kb": {
+   "value": 2240.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.025,
+   "samples": 5
+  },
+  "runtime/pin_hidden/pss_kb": {
+   "value": 1731.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.032351242056614674,
+   "samples": 5
+  },
+  "runtime/pin_hidden/private_dirty_kb": {
+   "value": 420.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.01904761904761905,
+   "samples": 5
+  },
+  "runtime/pin_hidden/instructions_per_s": {
+   "value": 3293.9550928500016,
+   "unit": "instr/s",
+   "kind": "cpu_counter",
+   "spread": 0.000909952483369296,
+   "samples": 5
+  },
+  "runtime/interactive_idle/cpu_ms_per_s": {
+   "value": 0.3353932368509312,
+   "unit": "ms/s",
+   "kind": "time",
+   "spread": 0.04683514950332864,
+   "samples": 5
+  },
+  "runtime/interactive_idle/cpu_us_per_frame": {
+   "value": 27.9513,
+   "unit": "us",
+   "kind": "time",
+   "spread": 0.046061965034852895,
+   "samples": 5
+  },
+  "runtime/interactive_idle/frames_per_s": {
+   "value": 12.199496575570228,
+   "unit": "fps",
+   "kind": "info",
+   "spread": 0.01639345547471775,
+   "samples": 5
+  },
+  "runtime/interactive_idle/bytes_per_s": {
+   "value": 41460.68908319041,
+   "unit": "B/s",
+   "kind": "cpu_counter",
+   "spread": 0.015744396825475866,
+   "samples": 5
+  },
+  "runtime/interactive_idle/bytes_per_frame": {
+   "value": 3398.55737704918,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0006598749710582347,
+   "samples": 5
+  },
+  "runtime/interactive_idle/write_calls_per_s": {
+   "value": 11.999528634513585,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 2.0039176173128947e-06,
+   "samples": 5
+  },
+  "runtime/interactive_idle/read_calls_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/interactive_idle/wakeups_per_s": {
+   "value": 11.999528634513585,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 2.0039176173128947e-06,
+   "samples": 5
+  },
+  "runtime/interactive_idle/page_faults_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/interactive_idle/rss_kb": {
+   "value": 4044.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.013847675568743818,
+   "samples": 5
+  },
+  "runtime/interactive_idle/peak_rss_kb": {
+   "value": 4044.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.013847675568743818,
+   "samples": 5
+  },
+  "runtime/interactive_idle/pss_kb": {
+   "value": 2153.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.02786809103576405,
+   "samples": 5
+  },
+  "runtime/interactive_idle/private_dirty_kb": {
+   "value": 404.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/interactive_idle/instructions_per_s": {
+   "value": 1178410.171725459,
+   "unit": "instr/s",
+   "kind": "cpu_counter",
+   "spread": 0.015953221364763653,
+   "samples": 5
+  },
+  "runtime/interactive_idle/instructions_per_frame": {
+   "value": 96638.2,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0004473702956934581,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/cpu_ms_per_s": {
+   "value": 1.5885014873998642,
+   "unit": "ms/s",
+   "kind": "time",
+   "spread": 0.035702839377551206,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/cpu_us_per_frame": {
+   "value": 26.390730897009966,
+   "unit": "us",
+   "kind": "time",
+   "spread": 0.03568742674929921,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/frames_per_s": {
+   "value": 60.19162571967961,
+   "unit": "fps",
+   "kind": "info",
+   "spread": 1.8539397203644925e-06,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/bytes_per_s": {
+   "value": 204720.71782066152,
+   "unit": "B/s",
+   "kind": "cpu_counter",
+   "spread": 1.853939720304065e-06,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/bytes_per_frame": {
+   "value": 3401.1495016611298,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/write_calls_per_s": {
+   "value": 59.99165354120891,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 1.4955696810822306e-05,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/read_calls_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/wakeups_per_s": {
+   "value": 59.99165354120891,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 1.4955696810822306e-05,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/page_faults_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/rss_kb": {
+   "value": 3956.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.011122345803842264,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/peak_rss_kb": {
+   "value": 3956.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.011122345803842264,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/pss_kb": {
+   "value": 2054.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.021421616358325218,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/private_dirty_kb": {
+   "value": 400.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.01,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/instructions_per_s": {
+   "value": 5891463.138407073,
+   "unit": "instr/s",
+   "kind": "cpu_counter",
+   "spread": 1.4819917582107323e-05,
+   "samples": 5
+  },
+  "runtime/interactive_60fps/instructions_per_frame": {
+   "value": 97878.40863787376,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 5.770261909555251e-07,
+   "samples": 5
+  },
+  "runtime/interactive_live/cpu_ms_per_s": {
+   "value": 0.8707126495921417,
+   "unit": "ms/s",
+   "kind": "time",
+   "spread": 0.16623439157171005,
+   "samples": 5
+  },
+  "runtime/interactive_live/cpu_us_per_frame": {
+   "value": 71.37488524590165,
+   "unit": "us",
+   "kind": "time",
+   "spread": 0.16622966061442385,
+   "samples": 5
+  },
+  "runtime/interactive_live/frames_per_s": {
+   "value": 12.19914605245741,
+   "unit": "fps",
+   "kind": "info",
+   "spread": 0.016400970667415082,
+   "samples": 5
+  },
+  "runtime/interactive_live/bytes_per_s": {
+   "value": 41439.632761386696,
+   "unit": "B/s",
+   "kind": "cpu_counter",
+   "spread": 0.015727824726654554,
+   "samples": 5
+  },
+  "runtime/interactive_live/bytes_per_frame": {
+   "value": 3398.55737704918,
+   "unit": "B",
+   "kind": "count",
+   "spread": 7.138998224909672e-05,
+   "samples": 5
+  },
+  "runtime/interactive_live/write_calls_per_s": {
+   "value": 11.999546179566238,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 0.01666865525822281,
+   "samples": 5
+  },
+  "runtime/interactive_live/read_calls_per_s": {
+   "value": 34.198706611763775,
+   "unit": "/s",
+   "kind": "cpu_counter",
+   "spread": 0.023393749690573045,
+   "samples": 5
+  },
+  "runtime/interactive_live/wakeups_per_s": {
+   "value": 11.999546179566238,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 0.01665725973929128,
+   "samples": 5
+  },
+  "runtime/interactive_live/page_faults_per_s": {
+   "value": 0.0,
+   "unit": "/s",
+   "kind": "time",
+   "spread": 0.0,
+   "samples": 5
+  },
+  "runtime/interactive_live/rss_kb": {
+   "value": 3988.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.003009027081243731,
+   "samples": 5
+  },
+  "runtime/interactive_live/peak_rss_kb": {
+   "value": 3988.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.003009027081243731,
+   "samples": 5
+  },
+  "runtime/interactive_live/pss_kb": {
+   "value": 2085.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.006235011990407674,
+   "samples": 5
+  },
+  "runtime/interactive_live/private_dirty_kb": {
+   "value": 404.0,
+   "unit": "KiB",
+   "kind": "memory",
+   "spread": 0.009900990099009901,
+   "samples": 5
+  },
+  "runtime/interactive_live/instructions_per_s": {
+   "value": 1292082.3337048616,
+   "unit": "instr/s",
+   "kind": "cpu_counter",
+   "spread": 0.0018917894176649175,
+   "samples": 5
+  },
+  "runtime/interactive_live/instructions_per_frame": {
+   "value": 106995.60655737705,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.010089669173893851,
+   "samples": 5
+  },
+  "latency/keystroke/p50_ms": {
+   "value": 0.06409699926734902,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.09082327114557824,
+   "samples": 5
+  },
+  "latency/keystroke/p95_ms": {
+   "value": 0.23700254860159473,
+   "unit": "ms",
+   "kind": "tail",
+   "spread": 0.4417648769034419,
+   "samples": 5
+  },
+  "latency/keystroke/p99_ms": {
+   "value": 0.3012748391847708,
+   "unit": "ms",
+   "kind": "tail",
+   "spread": 0.20992908254061515,
+   "samples": 5
+  },
+  "latency/keystroke_60fps/p50_ms": {
+   "value": 0.1592424996488262,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.41163633485099976,
+   "samples": 5
+  },
+  "latency/keystroke_60fps/p95_ms": {
+   "value": 0.31073745012690734,
+   "unit": "ms",
+   "kind": "tail",
+   "spread": 0.11420300005666846,
+   "samples": 5
+  },
+  "latency/keystroke_60fps/p99_ms": {
+   "value": 0.3678603385196766,
+   "unit": "ms",
+   "kind": "tail",
+   "spread": 0.0803818808928286,
+   "samples": 5
+  },
+  "latency/command_true/p50_ms": {
+   "value": 1.3036465024924837,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.021511200497939937,
+   "samples": 5
+  },
+  "latency/command_true/p95_ms": {
+   "value": 1.5694124507717784,
+   "unit": "ms",
+   "kind": "tail",
+   "spread": 0.016364691144901928,
+   "samples": 5
+  },
+  "latency/command_true/p99_ms": {
+   "value": 1.66047482896829,
+   "unit": "ms",
+   "kind": "tail",
+   "spread": 0.024971278071378264,
+   "samples": 5
+  },
+  "latency/resize_redraw/p50_ms": {
+   "value": 0.3011169992532814,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.018914579383413836,
+   "samples": 5
+  },
+  "latency/resize_redraw/p95_ms": {
+   "value": 0.40652534771652427,
+   "unit": "ms",
+   "kind": "tail",
+   "spread": 0.15844177836630205,
+   "samples": 5
+  },
+  "latency/resize_redraw/p99_ms": {
+   "value": 0.5123219371307642,
+   "unit": "ms",
+   "kind": "tail",
+   "spread": 0.21318637928024337,
+   "samples": 5
+  },
+  "latency/first_paint_interactive/p50_ms": {
+   "value": 2.2475645018857904,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.0031694311021275476,
+   "samples": 5
+  },
+  "latency/first_paint_interactive/p95_ms": {
+   "value": 2.3718342497886624,
+   "unit": "ms",
+   "kind": "tail",
+   "spread": 0.03671748918693443,
+   "samples": 5
+  },
+  "latency/first_paint_interactive/p99_ms": {
+   "value": 2.4501238206357834,
+   "unit": "ms",
+   "kind": "tail",
+   "spread": 0.03332205443322044,
+   "samples": 5
+  },
+  "latency/first_paint_pin/p50_ms": {
+   "value": 4.133661999730975,
+   "unit": "ms",
+   "kind": "time",
+   "spread": 0.014773824999721661,
+   "samples": 5
+  },
+  "latency/first_paint_pin/p95_ms": {
+   "value": 4.833336550291278,
+   "unit": "ms",
+   "kind": "tail",
+   "spread": 0.04643233502849321,
+   "samples": 5
+  },
+  "latency/first_paint_pin/p99_ms": {
+   "value": 5.135318859283873,
+   "unit": "ms",
+   "kind": "tail",
+   "spread": 0.014899448837575168,
+   "samples": 5
+  },
+  "micro/anim/list/ns": {
+   "value": 488.67,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.09632267174166614,
+   "samples": 3
+  },
+  "micro/anim/list/allocs": {
+   "value": 35.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/list/alloc_bytes": {
+   "value": 2168.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/list/instructions": {
+   "value": 10958.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/load/saturn/ns": {
+   "value": 40244.38,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.10249828671730074,
+   "samples": 3
+  },
+  "micro/anim/load/saturn/allocs": {
+   "value": 281.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/load/saturn/alloc_bytes": {
+   "value": 108400.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/load/saturn/instructions": {
+   "value": 934187.8,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/load/cat-run/ns": {
+   "value": 113895.73,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.10171153914198536,
+   "samples": 3
+  },
+  "micro/anim/load/cat-run/allocs": {
+   "value": 264.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/load/cat-run/alloc_bytes": {
+   "value": 300254.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/load/cat-run/instructions": {
+   "value": 2473101.2,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/load/gojo-dance/ns": {
+   "value": 7023858.5,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.014056732492546653,
+   "samples": 3
+  },
+  "micro/anim/load/gojo-dance/allocs": {
+   "value": 171784.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/load/gojo-dance/alloc_bytes": {
+   "value": 12429916.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/load/gojo-dance/instructions": {
+   "value": 149461139.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 3.679886314796517e-08,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/half/56x20/ns": {
+   "value": 13340.35,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0056827594478406716,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/half/56x20/allocs": {
+   "value": 18.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/half/56x20/alloc_bytes": {
+   "value": 8024.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/half/56x20/instructions": {
+   "value": 337052.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/quad/56x20/ns": {
+   "value": 20009.81,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.004675456688494308,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/quad/56x20/allocs": {
+   "value": 18.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/quad/56x20/alloc_bytes": {
+   "value": 8024.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/quad/56x20/instructions": {
+   "value": 556122.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/ramp/56x20/ns": {
+   "value": 13557.78,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.004084898818953743,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/ramp/56x20/allocs": {
+   "value": 18.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/ramp/56x20/alloc_bytes": {
+   "value": 8024.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/ramp/56x20/instructions": {
+   "value": 295322.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/raw/56x20/ns": {
+   "value": 11523.15,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.004327809670099115,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/raw/56x20/allocs": {
+   "value": 18.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/raw/56x20/alloc_bytes": {
+   "value": 8024.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/raw/56x20/instructions": {
+   "value": 295078.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/half/160x50/ns": {
+   "value": 29765.29,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.003266052506123748,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/half/160x50/allocs": {
+   "value": 32.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/half/160x50/alloc_bytes": {
+   "value": 25544.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/half/160x50/instructions": {
+   "value": 702998.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/quad/160x50/ns": {
+   "value": 48096.72,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0030733904515734068,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/quad/160x50/allocs": {
+   "value": 32.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/quad/160x50/alloc_bytes": {
+   "value": 25544.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/quad/160x50/instructions": {
+   "value": 1273050.4,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 3.927574258940218e-08,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/ramp/160x50/ns": {
+   "value": 32071.06,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.003375628993865561,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/ramp/160x50/allocs": {
+   "value": 32.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/ramp/160x50/alloc_bytes": {
+   "value": 25544.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/ramp/160x50/instructions": {
+   "value": 635566.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/raw/160x50/ns": {
+   "value": 18638.96,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0031827718532727667,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/raw/160x50/allocs": {
+   "value": 32.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/raw/160x50/alloc_bytes": {
+   "value": 25544.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/cat/raw/160x50/instructions": {
+   "value": 451663.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/half/56x20/ns": {
+   "value": 9881.51,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.005123204854318823,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/half/56x20/allocs": {
+   "value": 21.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/half/56x20/alloc_bytes": {
+   "value": 4160.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/half/56x20/instructions": {
+   "value": 259955.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/quad/56x20/ns": {
+   "value": 13541.91,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0030700094011629963,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/quad/56x20/allocs": {
+   "value": 21.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/quad/56x20/alloc_bytes": {
+   "value": 4160.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/quad/56x20/instructions": {
+   "value": 385294.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/ramp/56x20/ns": {
+   "value": 9723.18,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.003766771776311865,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/ramp/56x20/allocs": {
+   "value": 21.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/ramp/56x20/alloc_bytes": {
+   "value": 4160.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/ramp/56x20/instructions": {
+   "value": 227746.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/raw/56x20/ns": {
+   "value": 10303.63,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.004070895402882258,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/raw/56x20/allocs": {
+   "value": 25.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/raw/56x20/alloc_bytes": {
+   "value": 5632.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/raw/56x20/instructions": {
+   "value": 288317.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 1.7342022838874734e-07,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/half/160x50/ns": {
+   "value": 35635.86,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0017456136760110388,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/half/160x50/allocs": {
+   "value": 51.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/half/160x50/alloc_bytes": {
+   "value": 23600.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/half/160x50/instructions": {
+   "value": 892110.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/quad/160x50/ns": {
+   "value": 54042.82,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0017865462979170152,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/quad/160x50/allocs": {
+   "value": 51.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/quad/160x50/alloc_bytes": {
+   "value": 23600.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/quad/160x50/instructions": {
+   "value": 1479284.4,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/ramp/160x50/ns": {
+   "value": 36249.17,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.005226188627215456,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/ramp/160x50/allocs": {
+   "value": 51.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/ramp/160x50/alloc_bytes": {
+   "value": 23600.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/ramp/160x50/instructions": {
+   "value": 777291.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/raw/160x50/ns": {
+   "value": 32693.57,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.007276660211778691,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/raw/160x50/allocs": {
+   "value": 54.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/raw/160x50/alloc_bytes": {
+   "value": 26288.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/anim/scale/gojo/raw/160x50/instructions": {
+   "value": 822183.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/classic/ns": {
+   "value": 4158.96,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.013111450939658148,
+   "samples": 3
+  },
+  "micro/render/compose/classic/allocs": {
+   "value": 39.6,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/classic/alloc_bytes": {
+   "value": 10198.9,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/classic/instructions": {
+   "value": 100221.2,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/classic/ns": {
+   "value": 589.69,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0013990401736504463,
+   "samples": 3
+  },
+  "micro/render/info_width/classic/allocs": {
+   "value": 2.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/classic/alloc_bytes": {
+   "value": 1024.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/classic/instructions": {
+   "value": 13841.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/boxed/ns": {
+   "value": 8445.64,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.002157918168427561,
+   "samples": 3
+  },
+  "micro/render/compose/boxed/allocs": {
+   "value": 202.2,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/boxed/alloc_bytes": {
+   "value": 23914.8,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/boxed/instructions": {
+   "value": 182643.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/boxed/ns": {
+   "value": 2662.01,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.007830549096359442,
+   "samples": 3
+  },
+  "micro/render/info_width/boxed/allocs": {
+   "value": 99.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/boxed/alloc_bytes": {
+   "value": 7473.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/boxed/instructions": {
+   "value": 55701.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/tree/ns": {
+   "value": 5270.9,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.004962150676355034,
+   "samples": 3
+  },
+  "micro/render/compose/tree/allocs": {
+   "value": 82.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/tree/alloc_bytes": {
+   "value": 17928.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/tree/instructions": {
+   "value": 121611.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/tree/ns": {
+   "value": 640.14,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.004124097853594505,
+   "samples": 3
+  },
+  "micro/render/info_width/tree/allocs": {
+   "value": 19.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/tree/alloc_bytes": {
+   "value": 2576.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/tree/instructions": {
+   "value": 13622.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/sections/ns": {
+   "value": 8261.61,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0075990030998799064,
+   "samples": 3
+  },
+  "micro/render/compose/sections/allocs": {
+   "value": 169.2,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/sections/alloc_bytes": {
+   "value": 17771.8,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/sections/instructions": {
+   "value": 167811.7,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/sections/ns": {
+   "value": 2698.57,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0031282353857970827,
+   "samples": 3
+  },
+  "micro/render/info_width/sections/allocs": {
+   "value": 81.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/sections/alloc_bytes": {
+   "value": 6675.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/sections/instructions": {
+   "value": 54192.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/chips/ns": {
+   "value": 7687.94,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.003149738421475733,
+   "samples": 3
+  },
+  "micro/render/compose/chips/allocs": {
+   "value": 134.6,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/chips/alloc_bytes": {
+   "value": 17242.9,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/chips/instructions": {
+   "value": 163954.2,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/chips/ns": {
+   "value": 2648.66,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.003692857196909585,
+   "samples": 3
+  },
+  "micro/render/info_width/chips/allocs": {
+   "value": 82.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/chips/alloc_bytes": {
+   "value": 6139.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/chips/instructions": {
+   "value": 53168.8,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/iconic/ns": {
+   "value": 5526.87,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.011116599449597982,
+   "samples": 3
+  },
+  "micro/render/compose/iconic/allocs": {
+   "value": 96.2,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/iconic/alloc_bytes": {
+   "value": 14425.3,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/iconic/instructions": {
+   "value": 116346.7,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/iconic/ns": {
+   "value": 1803.7,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.011795198758108383,
+   "samples": 3
+  },
+  "micro/render/info_width/iconic/allocs": {
+   "value": 56.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/iconic/alloc_bytes": {
+   "value": 6736.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/iconic/instructions": {
+   "value": 34815.9,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 1.436125448304781e-06,
+   "samples": 3
+  },
+  "micro/render/compose/card/ns": {
+   "value": 8042.71,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.007737441732948281,
+   "samples": 3
+  },
+  "micro/render/compose/card/allocs": {
+   "value": 133.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/card/alloc_bytes": {
+   "value": 23822.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/card/instructions": {
+   "value": 180683.1,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 2.7672759664552077e-07,
+   "samples": 3
+  },
+  "micro/render/info_width/card/ns": {
+   "value": 2182.23,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.019936028741241806,
+   "samples": 3
+  },
+  "micro/render/info_width/card/allocs": {
+   "value": 74.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/card/alloc_bytes": {
+   "value": 8204.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/card/instructions": {
+   "value": 44755.2,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/minimal/ns": {
+   "value": 6456.71,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.02019681850354124,
+   "samples": 3
+  },
+  "micro/render/compose/minimal/allocs": {
+   "value": 177.2,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/minimal/alloc_bytes": {
+   "value": 11613.8,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/compose/minimal/instructions": {
+   "value": 140456.2,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 7.119657229564585e-07,
+   "samples": 3
+  },
+  "micro/render/info_width/minimal/ns": {
+   "value": 2441.05,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.012304131418856579,
+   "samples": 3
+  },
+  "micro/render/info_width/minimal/allocs": {
+   "value": 101.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/minimal/alloc_bytes": {
+   "value": 2941.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/render/info_width/minimal/instructions": {
+   "value": 51643.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/default/ns": {
+   "value": 68673.27,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0048246564880616944,
+   "samples": 3
+  },
+  "micro/layout/pinned/default/allocs": {
+   "value": 97.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/default/alloc_bytes": {
+   "value": 42336.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/default/instructions": {
+   "value": 1716280.9,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 7.516252147302928e-05,
+   "samples": 3
+  },
+  "micro/layout/still/default/ns": {
+   "value": 14031.89,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0027681301127976204,
+   "samples": 3
+  },
+  "micro/layout/still/default/allocs": {
+   "value": 25.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/still/default/alloc_bytes": {
+   "value": 10144.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/still/default/instructions": {
+   "value": 353404.4,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00020005410232570232,
+   "samples": 3
+  },
+  "micro/pane/paint_full/default/ns": {
+   "value": 1317.03,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.09386650266129094,
+   "samples": 3
+  },
+  "micro/pane/paint_full/default/allocs": {
+   "value": 28.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_full/default/alloc_bytes": {
+   "value": 21271.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_full/default/instructions": {
+   "value": 25340.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/default/ns": {
+   "value": 280.51,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.02964243698976863,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/default/allocs": {
+   "value": 26.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/default/alloc_bytes": {
+   "value": 6871.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/default/instructions": {
+   "value": 5182.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/default/ns": {
+   "value": 674.66,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.00567693356653728,
+   "samples": 3
+  },
+  "micro/pane/paint_next/default/allocs": {
+   "value": 27.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/default/alloc_bytes": {
+   "value": 11642.6,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/default/instructions": {
+   "value": 12124.8,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/default/ns": {
+   "value": 5145.39,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.018438835540163134,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/default/allocs": {
+   "value": 66.6,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/default/alloc_bytes": {
+   "value": 21842.1,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/default/instructions": {
+   "value": 113318.1,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/large/ns": {
+   "value": 151955.78,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.004878853571743012,
+   "samples": 3
+  },
+  "micro/layout/pinned/large/allocs": {
+   "value": 167.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/large/alloc_bytes": {
+   "value": 129936.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/large/instructions": {
+   "value": 3546573.4,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 3.87980127522789e-05,
+   "samples": 3
+  },
+  "micro/layout/still/large/ns": {
+   "value": 30570.53,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0024626627238824804,
+   "samples": 3
+  },
+  "micro/layout/still/large/allocs": {
+   "value": 39.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/still/large/alloc_bytes": {
+   "value": 27664.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/still/large/instructions": {
+   "value": 721346.8,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0001921405903513998,
+   "samples": 3
+  },
+  "micro/pane/paint_full/large/ns": {
+   "value": 1759.96,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.007321189117934493,
+   "samples": 3
+  },
+  "micro/pane/paint_full/large/allocs": {
+   "value": 31.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_full/large/alloc_bytes": {
+   "value": 28854.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_full/large/instructions": {
+   "value": 30919.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0023286426277438366,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/large/ns": {
+   "value": 487.66,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0649632940983471,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/large/allocs": {
+   "value": 29.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/large/alloc_bytes": {
+   "value": 10998.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/large/instructions": {
+   "value": 6465.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0002320077954619275,
+   "samples": 3
+  },
+  "micro/pane/paint_next/large/ns": {
+   "value": 1189.22,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.04817863809892204,
+   "samples": 3
+  },
+  "micro/pane/paint_next/large/allocs": {
+   "value": 31.6,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/large/alloc_bytes": {
+   "value": 28721.3,
+   "unit": "B",
+   "kind": "count",
+   "spread": 1.3926946203612553e-05,
+   "samples": 3
+  },
+  "micro/pane/paint_next/large/instructions": {
+   "value": 18989.7,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 4.739411365096959e-05,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/large/ns": {
+   "value": 9099.69,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.010102541954725961,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/large/allocs": {
+   "value": 78.61,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/large/alloc_bytes": {
+   "value": 47287.3,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/large/instructions": {
+   "value": 204781.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0013848941063868514,
+   "samples": 3
+  },
+  "micro/layout/pinned/nocolor/ns": {
+   "value": 68766.65,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0020411005551191483,
+   "samples": 3
+  },
+  "micro/layout/pinned/nocolor/allocs": {
+   "value": 97.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/nocolor/alloc_bytes": {
+   "value": 42336.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/nocolor/instructions": {
+   "value": 1719345.1,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00030840230969338264,
+   "samples": 3
+  },
+  "micro/layout/still/nocolor/ns": {
+   "value": 14008.34,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.002729802389148293,
+   "samples": 3
+  },
+  "micro/layout/still/nocolor/allocs": {
+   "value": 25.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/still/nocolor/alloc_bytes": {
+   "value": 10144.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/still/nocolor/instructions": {
+   "value": 352645.7,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.000182052411244355,
+   "samples": 3
+  },
+  "micro/pane/paint_full/nocolor/ns": {
+   "value": 1157.06,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.07117176291635689,
+   "samples": 3
+  },
+  "micro/pane/paint_full/nocolor/allocs": {
+   "value": 26.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_full/nocolor/alloc_bytes": {
+   "value": 9892.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_full/nocolor/instructions": {
+   "value": 23850.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.008993597564810506,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/nocolor/ns": {
+   "value": 237.3,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.019405815423514494,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/nocolor/allocs": {
+   "value": 25.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/nocolor/alloc_bytes": {
+   "value": 5284.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/nocolor/instructions": {
+   "value": 4605.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0010857056000694852,
+   "samples": 3
+  },
+  "micro/pane/paint_next/nocolor/ns": {
+   "value": 616.24,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.02046280669868866,
+   "samples": 3
+  },
+  "micro/pane/paint_next/nocolor/allocs": {
+   "value": 26.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/nocolor/alloc_bytes": {
+   "value": 9850.6,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/nocolor/instructions": {
+   "value": 12068.9,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.02270298038760782,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/nocolor/ns": {
+   "value": 3872.89,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.010077745559517622,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/nocolor/allocs": {
+   "value": 56.8,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/nocolor/alloc_bytes": {
+   "value": 16970.9,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/nocolor/instructions": {
+   "value": 88175.6,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.001609288737473958,
+   "samples": 3
+  },
+  "micro/layout/pinned/gradient_scroll/ns": {
+   "value": 68757.72,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.001906711272277784,
+   "samples": 3
+  },
+  "micro/layout/pinned/gradient_scroll/allocs": {
+   "value": 97.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/gradient_scroll/alloc_bytes": {
+   "value": 42336.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/gradient_scroll/instructions": {
+   "value": 1718007.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0005024426559379289,
+   "samples": 3
+  },
+  "micro/layout/still/gradient_scroll/ns": {
+   "value": 14082.0,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.006217866780286984,
+   "samples": 3
+  },
+  "micro/layout/still/gradient_scroll/allocs": {
+   "value": 25.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/still/gradient_scroll/alloc_bytes": {
+   "value": 10144.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/still/gradient_scroll/instructions": {
+   "value": 354052.8,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0005513301970779829,
+   "samples": 3
+  },
+  "micro/pane/paint_full/gradient_scroll/ns": {
+   "value": 1402.37,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0066066729892966004,
+   "samples": 3
+  },
+  "micro/pane/paint_full/gradient_scroll/allocs": {
+   "value": 28.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_full/gradient_scroll/alloc_bytes": {
+   "value": 21271.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_full/gradient_scroll/instructions": {
+   "value": 26109.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00044045608269850206,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/gradient_scroll/ns": {
+   "value": 270.52,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.019832175070235138,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/gradient_scroll/allocs": {
+   "value": 26.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/gradient_scroll/alloc_bytes": {
+   "value": 6871.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/gradient_scroll/instructions": {
+   "value": 5142.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0014584913365614607,
+   "samples": 3
+  },
+  "micro/pane/paint_next/gradient_scroll/ns": {
+   "value": 652.7,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.039620039834533494,
+   "samples": 3
+  },
+  "micro/pane/paint_next/gradient_scroll/allocs": {
+   "value": 27.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/gradient_scroll/alloc_bytes": {
+   "value": 11644.4,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/gradient_scroll/instructions": {
+   "value": 12323.7,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.005842401226904257,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/gradient_scroll/ns": {
+   "value": 5365.46,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.021667294136942444,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/gradient_scroll/allocs": {
+   "value": 66.6,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/gradient_scroll/alloc_bytes": {
+   "value": 21840.5,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/gradient_scroll/instructions": {
+   "value": 113213.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0011509228139753907,
+   "samples": 3
+  },
+  "micro/layout/pinned/raw_coloured/ns": {
+   "value": 666985.19,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.008286630772116629,
+   "samples": 3
+  },
+  "micro/layout/pinned/raw_coloured/allocs": {
+   "value": 1426.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/raw_coloured/alloc_bytes": {
+   "value": 340000.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/raw_coloured/instructions": {
+   "value": 15503331.2,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00046415508429576205,
+   "samples": 3
+  },
+  "micro/layout/still/raw_coloured/ns": {
+   "value": 10903.26,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.006508145270313569,
+   "samples": 3
+  },
+  "micro/layout/still/raw_coloured/allocs": {
+   "value": 32.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/still/raw_coloured/alloc_bytes": {
+   "value": 7752.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/still/raw_coloured/instructions": {
+   "value": 304106.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0008518402940026122,
+   "samples": 3
+  },
+  "micro/pane/paint_full/raw_coloured/ns": {
+   "value": 1295.22,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.02401522521270519,
+   "samples": 3
+  },
+  "micro/pane/paint_full/raw_coloured/allocs": {
+   "value": 28.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_full/raw_coloured/alloc_bytes": {
+   "value": 21644.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_full/raw_coloured/instructions": {
+   "value": 24664.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00024326658368573203,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/raw_coloured/ns": {
+   "value": 278.74,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.01460142067876872,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/raw_coloured/allocs": {
+   "value": 26.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/raw_coloured/alloc_bytes": {
+   "value": 7244.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/raw_coloured/instructions": {
+   "value": 5115.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/raw_coloured/ns": {
+   "value": 741.35,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.02121804815539206,
+   "samples": 3
+  },
+  "micro/pane/paint_next/raw_coloured/allocs": {
+   "value": 27.31,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/raw_coloured/alloc_bytes": {
+   "value": 15648.7,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/raw_coloured/instructions": {
+   "value": 13103.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 9.921013469692001e-05,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/raw_coloured/ns": {
+   "value": 5521.98,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.00670321152919792,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/raw_coloured/allocs": {
+   "value": 72.9,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/raw_coloured/alloc_bytes": {
+   "value": 28236.8,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/raw_coloured/instructions": {
+   "value": 101258.2,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0004207066686943998,
+   "samples": 3
+  },
+  "micro/layout/pinned/noart/ns": {
+   "value": 686.11,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0632770255498389,
+   "samples": 3
+  },
+  "micro/layout/pinned/noart/allocs": {
+   "value": 7.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/noart/alloc_bytes": {
+   "value": 2120.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/pinned/noart/instructions": {
+   "value": 15944.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 8.780457210948202e-05,
+   "samples": 3
+  },
+  "micro/layout/still/noart/ns": {
+   "value": 685.79,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.06375858498957394,
+   "samples": 3
+  },
+  "micro/layout/still/noart/allocs": {
+   "value": 7.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/still/noart/alloc_bytes": {
+   "value": 2120.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/layout/still/noart/instructions": {
+   "value": 15946.9,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 4.0760273156629514e-05,
+   "samples": 3
+  },
+  "micro/pane/paint_full/noart/ns": {
+   "value": 1230.56,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.007082141464048822,
+   "samples": 3
+  },
+  "micro/pane/paint_full/noart/allocs": {
+   "value": 26.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_full/noart/alloc_bytes": {
+   "value": 4064.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_full/noart/instructions": {
+   "value": 23828.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00023081797694338244,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/noart/ns": {
+   "value": 248.27,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.026100616264550763,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/noart/allocs": {
+   "value": 26.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/noart/alloc_bytes": {
+   "value": 4064.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_unchanged/noart/instructions": {
+   "value": 4376.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.001256769417087494,
+   "samples": 3
+  },
+  "micro/pane/paint_next/noart/ns": {
+   "value": 249.05,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.017365990764906712,
+   "samples": 3
+  },
+  "micro/pane/paint_next/noart/allocs": {
+   "value": 26.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/noart/alloc_bytes": {
+   "value": 4064.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/pane/paint_next/noart/instructions": {
+   "value": 4387.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0012536183985594784,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/noart/ns": {
+   "value": 1870.86,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.04093037426638031,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/noart/allocs": {
+   "value": 55.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/noart/alloc_bytes": {
+   "value": 10363.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/frame/compose_and_paint/noart/instructions": {
+   "value": 45353.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0028994582533134303,
+   "samples": 3
+  },
+  "micro/border/list/ns": {
+   "value": 370.14,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.011765818339006912,
+   "samples": 3
+  },
+  "micro/border/list/allocs": {
+   "value": 18.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/list/alloc_bytes": {
+   "value": 1374.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/list/instructions": {
+   "value": 6182.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.001803623422840593,
+   "samples": 3
+  },
+  "micro/border/decode/ns": {
+   "value": 864830.38,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0031963261975140466,
+   "samples": 3
+  },
+  "micro/border/decode/allocs": {
+   "value": 19.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/decode/alloc_bytes": {
+   "value": 8527863.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/decode/instructions": {
+   "value": 17793847.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 1.4030130515872747e-05,
+   "samples": 3
+  },
+  "micro/border/trimmed/ns": {
+   "value": 432655.34,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0014682587761426912,
+   "samples": 3
+  },
+  "micro/border/trimmed/allocs": {
+   "value": 1.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/trimmed/alloc_bytes": {
+   "value": 2775600.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/trimmed/instructions": {
+   "value": 8144472.1,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 6.139133406210338e-09,
+   "samples": 3
+  },
+  "micro/border/rotated_cw/ns": {
+   "value": 403574.16,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.002548350243875408,
+   "samples": 3
+  },
+  "micro/border/rotated_cw/allocs": {
+   "value": 1.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/rotated_cw/alloc_bytes": {
+   "value": 2775600.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/rotated_cw/instructions": {
+   "value": 8415981.7,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 7.72340082883651e-08,
+   "samples": 3
+  },
+  "micro/border/grayscale/ns": {
+   "value": 1882315.75,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0037771293153128003,
+   "samples": 3
+  },
+  "micro/border/grayscale/allocs": {
+   "value": 1.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/grayscale/alloc_bytes": {
+   "value": 2775600.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/grayscale/instructions": {
+   "value": 38294990.2,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 1.697349957802052e-07,
+   "samples": 3
+  },
+  "micro/border/resized/ns": {
+   "value": 1140934.25,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0039859308281787985,
+   "samples": 3
+  },
+  "micro/border/resized/allocs": {
+   "value": 1.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/resized/alloc_bytes": {
+   "value": 192000.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/resized/instructions": {
+   "value": 24429518.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 7.163465116258127e-07,
+   "samples": 3
+  },
+  "micro/border/dotted/ns": {
+   "value": 401868.41,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.002956738998220911,
+   "samples": 3
+  },
+  "micro/border/dotted/allocs": {
+   "value": 1.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/dotted/alloc_bytes": {
+   "value": 7680.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/dotted/instructions": {
+   "value": 12415890.2,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 1.7719228863670204e-06,
+   "samples": 3
+  },
+  "micro/border/plan_and_frame/cells/ns": {
+   "value": 665400.94,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.003195907718435228,
+   "samples": 3
+  },
+  "micro/border/plan_and_frame/cells/allocs": {
+   "value": 588.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/plan_and_frame/cells/alloc_bytes": {
+   "value": 57726.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/plan_and_frame/cells/instructions": {
+   "value": 19478439.4,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 2.0273698107380715e-05,
+   "samples": 3
+  },
+  "micro/border/plan_and_frame/image/ns": {
+   "value": 1933212.5,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.002044638904350637,
+   "samples": 3
+  },
+  "micro/border/plan_and_frame/image/allocs": {
+   "value": 4.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/plan_and_frame/image/alloc_bytes": {
+   "value": 720640.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/plan_and_frame/image/instructions": {
+   "value": 41740851.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 4.012855415908986e-07,
+   "samples": 3
+  },
+  "micro/border/transmit_and_place/ns": {
+   "value": 775992.25,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.00895156491575782,
+   "samples": 3
+  },
+  "micro/border/transmit_and_place/allocs": {
+   "value": 109.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/transmit_and_place/alloc_bytes": {
+   "value": 1272492.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/border/transmit_and_place/instructions": {
+   "value": 12748340.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 2.3756034118922735e-05,
+   "samples": 3
+  },
+  "micro/config/parse_example/ns": {
+   "value": 21951.94,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0049259883181168515,
+   "samples": 3
+  },
+  "micro/config/parse_example/allocs": {
+   "value": 46.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/config/parse_example/alloc_bytes": {
+   "value": 131046.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/config/parse_example/instructions": {
+   "value": 499342.9,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0002520312194285264,
+   "samples": 3
+  },
+  "micro/config/default/ns": {
+   "value": 67.91,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.058975114121631506,
+   "samples": 3
+  },
+  "micro/config/default/allocs": {
+   "value": 13.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/config/default/alloc_bytes": {
+   "value": 324.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/config/default/instructions": {
+   "value": 1253.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/config/load_file/ns": {
+   "value": 26851.93,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.00929262812766164,
+   "samples": 3
+  },
+  "micro/config/load_file/allocs": {
+   "value": 49.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/config/load_file/alloc_bytes": {
+   "value": 148405.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/config/load_file/instructions": {
+   "value": 522091.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0002710252896283506,
+   "samples": 3
+  },
+  "micro/cli/parse/ns": {
+   "value": 134.65,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.021537318975120723,
+   "samples": 3
+  },
+  "micro/cli/parse/allocs": {
+   "value": 11.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/cli/parse/alloc_bytes": {
+   "value": 161.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/cli/parse/instructions": {
+   "value": 2686.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.004746835443037975,
+   "samples": 3
+  },
+  "micro/color/strip_sgr/ns": {
+   "value": 346.35,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.03252490255521867,
+   "samples": 3
+  },
+  "micro/color/strip_sgr/allocs": {
+   "value": 1.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/color/strip_sgr/alloc_bytes": {
+   "value": 620.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/color/strip_sgr/instructions": {
+   "value": 9158.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/os/ns": {
+   "value": 3354.42,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0016724202693759657,
+   "samples": 3
+  },
+  "micro/fetch/module/os/allocs": {
+   "value": 6.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/os/alloc_bytes": {
+   "value": 548.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/os/instructions": {
+   "value": 3182.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/host/ns": {
+   "value": 9683.08,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.01677410493355431,
+   "samples": 3
+  },
+  "micro/fetch/module/host/allocs": {
+   "value": 10.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/host/alloc_bytes": {
+   "value": 8502.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/host/instructions": {
+   "value": 4813.4,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0031059126604896185,
+   "samples": 3
+  },
+  "micro/fetch/module/kernel/ns": {
+   "value": 3673.26,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0041162346253736165,
+   "samples": 3
+  },
+  "micro/fetch/module/kernel/allocs": {
+   "value": 4.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/kernel/alloc_bytes": {
+   "value": 193.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/kernel/instructions": {
+   "value": 1970.6,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0015984979194154528,
+   "samples": 3
+  },
+  "micro/fetch/module/uptime/ns": {
+   "value": 4616.81,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.02370901120037429,
+   "samples": 3
+  },
+  "micro/fetch/module/uptime/allocs": {
+   "value": 7.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/uptime/alloc_bytes": {
+   "value": 318.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/uptime/instructions": {
+   "value": 3915.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.00296296296296294,
+   "samples": 3
+  },
+  "micro/fetch/module/packages/ns": {
+   "value": 179634.84,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.012164566739948788,
+   "samples": 3
+  },
+  "micro/fetch/module/packages/allocs": {
+   "value": 1131.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/packages/alloc_bytes": {
+   "value": 23543.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/packages/instructions": {
+   "value": 268682.1,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 3.7218705674847714e-05,
+   "samples": 3
+  },
+  "micro/fetch/module/shell/ns": {
+   "value": 55.35,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.014634146341463327,
+   "samples": 3
+  },
+  "micro/fetch/module/shell/allocs": {
+   "value": 3.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/shell/alloc_bytes": {
+   "value": 137.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/shell/instructions": {
+   "value": 1017.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/wm/ns": {
+   "value": 53.25,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.10582159624413141,
+   "samples": 3
+  },
+  "micro/fetch/module/wm/allocs": {
+   "value": 3.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/wm/alloc_bytes": {
+   "value": 190.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/wm/instructions": {
+   "value": 818.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/terminal/ns": {
+   "value": 11047.14,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.006146387209721217,
+   "samples": 3
+  },
+  "micro/fetch/module/terminal/allocs": {
+   "value": 11.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/terminal/alloc_bytes": {
+   "value": 1211.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/terminal/instructions": {
+   "value": 7108.9,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0037980559580244482,
+   "samples": 3
+  },
+  "micro/fetch/module/cpu/ns": {
+   "value": 46875.18,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.002920466489130531,
+   "samples": 3
+  },
+  "micro/fetch/module/cpu/allocs": {
+   "value": 11.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/cpu/alloc_bytes": {
+   "value": 16659.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/cpu/instructions": {
+   "value": 37963.4,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0004820432311119561,
+   "samples": 3
+  },
+  "micro/fetch/module/gpu/ns": {
+   "value": 192124.66,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.003251341299706097,
+   "samples": 3
+  },
+  "micro/fetch/module/gpu/allocs": {
+   "value": 66.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/gpu/alloc_bytes": {
+   "value": 1704685.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/gpu/instructions": {
+   "value": 2251366.9,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 8.616987306647738e-06,
+   "samples": 3
+  },
+  "micro/fetch/module/memory/ns": {
+   "value": 9886.14,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.034323810911032836,
+   "samples": 3
+  },
+  "micro/fetch/module/memory/allocs": {
+   "value": 13.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/memory/alloc_bytes": {
+   "value": 4256.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/memory/instructions": {
+   "value": 11497.4,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.010745907770452546,
+   "samples": 3
+  },
+  "micro/fetch/module/swap/ns": {
+   "value": 10406.74,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.005889932870428385,
+   "samples": 3
+  },
+  "micro/fetch/module/swap/allocs": {
+   "value": 13.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/swap/alloc_bytes": {
+   "value": 4256.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/swap/instructions": {
+   "value": 23256.4,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.028162140314063958,
+   "samples": 3
+  },
+  "micro/fetch/module/disk/ns": {
+   "value": 24463.64,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.004613377240672303,
+   "samples": 3
+  },
+  "micro/fetch/module/disk/allocs": {
+   "value": 16.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/disk/alloc_bytes": {
+   "value": 8358.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/disk/instructions": {
+   "value": 29195.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.005935846277679755,
+   "samples": 3
+  },
+  "micro/fetch/module/disks/ns": {
+   "value": 47935.24,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.01564078953187666,
+   "samples": 3
+  },
+  "micro/fetch/module/disks/allocs": {
+   "value": 30.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/disks/alloc_bytes": {
+   "value": 17198.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/disks/instructions": {
+   "value": 58218.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0057628224947610706,
+   "samples": 3
+  },
+  "micro/fetch/module/display/ns": {
+   "value": 88392.13,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.027158233905875594,
+   "samples": 3
+  },
+  "micro/fetch/module/display/allocs": {
+   "value": 22.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/display/alloc_bytes": {
+   "value": 825.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/display/instructions": {
+   "value": 8008.0,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0020729270729270047,
+   "samples": 3
+  },
+  "micro/fetch/module/font/ns": {
+   "value": 3627.17,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.06344477926317212,
+   "samples": 3
+  },
+  "micro/fetch/module/font/allocs": {
+   "value": 9.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/font/alloc_bytes": {
+   "value": 700.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/font/instructions": {
+   "value": 3651.2,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0015337423312881942,
+   "samples": 3
+  },
+  "micro/fetch/module/battery/ns": {
+   "value": 3463.86,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.006795886669784696,
+   "samples": 3
+  },
+  "micro/fetch/module/battery/allocs": {
+   "value": 3.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/battery/alloc_bytes": {
+   "value": 191.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/battery/instructions": {
+   "value": 1446.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/temperature/ns": {
+   "value": 51240.04,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.00479771288234746,
+   "samples": 3
+  },
+  "micro/fetch/module/temperature/allocs": {
+   "value": 51.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/temperature/alloc_bytes": {
+   "value": 29859.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/temperature/instructions": {
+   "value": 26472.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.008958353007838378,
+   "samples": 3
+  },
+  "micro/fetch/module/shell_path/ns": {
+   "value": 41.66,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.012602016322611586,
+   "samples": 3
+  },
+  "micro/fetch/module/shell_path/allocs": {
+   "value": 2.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/shell_path/alloc_bytes": {
+   "value": 133.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/shell_path/instructions": {
+   "value": 720.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/os_age/ns": {
+   "value": 687.35,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.005921291918236779,
+   "samples": 3
+  },
+  "micro/fetch/module/os_age/allocs": {
+   "value": 2.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/os_age/alloc_bytes": {
+   "value": 128.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/os_age/instructions": {
+   "value": 1287.3,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/colors/ns": {
+   "value": 166.75,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.059490254872563646,
+   "samples": 3
+  },
+  "micro/fetch/module/colors/allocs": {
+   "value": 3.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/colors/alloc_bytes": {
+   "value": 408.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/module/colors/instructions": {
+   "value": 3685.8,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0001627869119321326,
+   "samples": 3
+  },
+  "micro/fetch/title/ns": {
+   "value": 3753.59,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0014045280705728667,
+   "samples": 3
+  },
+  "micro/fetch/title/allocs": {
+   "value": 6.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/title/alloc_bytes": {
+   "value": 87.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/title/instructions": {
+   "value": 2825.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.004300123871881115,
+   "samples": 3
+  },
+  "micro/fetch/gather_default/ns": {
+   "value": 299557.5,
+   "unit": "ns",
+   "kind": "time",
+   "spread": 0.0054937103215809985,
+   "samples": 3
+  },
+  "micro/fetch/gather_default/allocs": {
+   "value": 1216.0,
+   "unit": "allocs",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/gather_default/alloc_bytes": {
+   "value": 66291.0,
+   "unit": "B",
+   "kind": "count",
+   "spread": 0.0,
+   "samples": 3
+  },
+  "micro/fetch/gather_default/instructions": {
+   "value": 392952.5,
+   "unit": "instr",
+   "kind": "cpu_counter",
+   "spread": 0.0032710060376253537,
+   "samples": 3
+  }
+ }
+}

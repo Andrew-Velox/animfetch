@@ -53,6 +53,40 @@ macOS.
 
 Pick one with `-a <name>`, or set the default with `--set <name>`.
 
+### Bonsai
+
+```sh
+animfetch --pin -a bonsai                  # a new tree every time
+animfetch --pin -a bonsai --form kengai    # in a style of your choosing
+animfetch --pin -a bonsai --seed 42        # the same tree every time
+animfetch --set bonsai                     # make it the default
+```
+
+A tree grown when animfetch starts, on a mossy rock. Its leaves ripple and fall
+and the grass leans in the wind. It also answers what you do:
+
+| | default mode (`animfetch`) | `--pin` |
+|---|---|---|
+| a command succeeds | a breeze | a breeze |
+| a command fails | leaves shaken loose | a breeze |
+| typing `regrow` | a new tree | (run `animfetch --pin -a bonsai` again) |
+
+A pinned fetch cannot know how a command ended, and does not read your keyboard.
+It notices that a command finished, so one quicker than a frame goes unseen.
+
+`--form` (or `bonsai_form`) is `random` (the default, which invents a trunk),
+`moyogi`, `chokkan`, `shakan`, `fukinagashi`, `sokan`, `hokidachi`,
+`ishitsuki`, `nejikan`, `hankengai`, `kengai` or `bunjin`. `--seed` (or
+`bonsai_seed`) keeps one tree.
+
+In kitty, WezTerm and Ghostty it is drawn in real pixels, as Nozomi draws it.
+Elsewhere, including inside tmux, it is drawn with blocks of text, which keeps
+the shape and loses the detail; it needs truecolor. `bonsai_render = "cells"`
+forces the text form and `"image"` the pixels. Either way it takes up to 60 by
+20 cells and ignores `--style`; `--width` and `--height` make it smaller.
+
+Ported from [Nozomi](https://github.com/Andrew-Velox/nozomi).
+
 ## Install
 
 Arch Linux:

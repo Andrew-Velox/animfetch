@@ -7,10 +7,14 @@
 //! - [`cli`], [`config`]: what was asked for, and what is configured
 //! - [`fetch`]: the system's facts, collected into rows
 //! - [`anim`], [`render`]: the art and the composed frame
+//! - [`bonsai`]: the art that is grown rather than read from frames
 //! - [`layout`]: fitting both to the terminal
 //! - [`modes`], [`pin`], [`prompt`], [`term`]: running it
 
 mod anim;
+#[cfg(test)]
+mod bench;
+mod bonsai;
 mod border;
 mod cli;
 mod color;
@@ -31,7 +35,7 @@ use std::process::ExitCode;
 
 use anim::Animation;
 use cli::{Args, Parsed};
-use config::Config;
+use config::{BorderRender, Config};
 use layout::Fetch;
 
 fn main() -> ExitCode {
@@ -157,6 +161,17 @@ fn dispatch(args: Args, dir: Option<PathBuf>, mut cfg: Config) -> io::Result<Exi
     if cfg.color && cfg.gray {
         animation.grayscale();
     }
+    // Real pixels for the bonsai, on the terms a border picture gets them.
+    if let Some(planting) = &animation.bonsai {
+        let wanted = match cfg.bonsai_render {
+            BorderRender::Auto => border::kitty::supported(),
+            BorderRender::Image => true,
+            BorderRender::Cells => false,
+        };
+        if wanted && interactive && cfg.color {
+            planting.show_pictures();
+        }
+    }
 
     // A border that cannot be read is an error now, like an unknown animation,
     // rather than a pane that quietly has no ornament.
@@ -272,10 +287,12 @@ fn list_animations(dir: Option<&Path>, current: &str) {
             Some(path) => path.display().to_string(),
             None => "built in".to_string(),
         };
-        println!(
-            "{mark} {:width$}  {:>2} frames  {source}",
-            entry.name, entry.frames
-        );
+        // The one animation with no frames to count is grown on the spot.
+        let frames = match entry.frames {
+            0 => "    grown".to_string(),
+            n => format!("{n:>2} frames"),
+        };
+        println!("{mark} {:width$}  {frames}  {source}", entry.name);
     }
 
     if entries.is_empty() {

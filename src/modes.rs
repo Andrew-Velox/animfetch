@@ -5,11 +5,15 @@ use std::time::{Duration, Instant};
 
 use crossterm::event::{self, Event, KeyEventKind};
 
+use crate::bonsai;
 use crate::config::Config;
 use crate::layout::{Fetch, Layout, Split};
 use crate::prompt::{self, Action, Prompt};
 use crate::render::{self, Pane};
 use crate::term;
+
+/// Typed at the interactive prompt, grows another bonsai.
+const REGROW: &str = "regrow";
 
 /// Erase from the cursor to the end of the line.
 const CLEAR_LINE: &str = "\x1b[K";
@@ -26,7 +30,7 @@ pub fn shell_loop(fetch: &Fetch<'_>) -> io::Result<u8> {
     let mut pane = Pane::new();
     let mut live = crate::fetch::Live::new(cfg, fetch.items);
 
-    let (cols, mut rows) = term::size();
+    let (mut cols, mut rows) = term::size();
     let mut layout = Layout::pinned(fetch, cols, rows);
     let mut split = enter_split(&mut stdout, &layout, cfg, rows)?;
     // After the split, which clears the screen and so any picture on it.
@@ -43,9 +47,12 @@ pub fn shell_loop(fetch: &Fetch<'_>) -> io::Result<u8> {
     'session: loop {
         live.tick();
 
+        layout.animate(phase, cfg);
         if let Some(split) = &split {
             let lines = render::compose(&layout.scene_with(phase, live.items()), cfg);
-            pane.paint(&mut stdout, &lines, split.pane_h)?;
+            pane.paint_with(&mut stdout, &lines, split.pane_h, |all, out| {
+                layout.draw_art(all, split.pane_h, cfg, out);
+            })?;
         }
 
         if prompt_dirty {
@@ -72,10 +79,26 @@ pub fn shell_loop(fetch: &Fetch<'_>) -> io::Result<u8> {
                             write!(stdout, "\r{CLEAR_LINE}{}{command}\r\n", prompt.prefix())?;
                             stdout.flush()?;
 
+                            // Another bonsai. Only while one is showing, so
+                            // the word stays free for the shell otherwise.
+                            if command == REGROW
+                                && let Some(planting) = &fetch.animation.bonsai
+                            {
+                                planting.replant();
+                                layout = Layout::pinned(fetch, cols, rows);
+                                layout.show_borders(&mut stdout, &mut pane)?;
+                                prompt_dirty = true;
+                                continue 'session;
+                            }
+
                             match execute(&guard, &mut prompt, cfg, &command)? {
                                 Some(code) => status = code,
                                 None => break 'session,
                             }
+                            layout.react(match status {
+                                0 => bonsai::Event::Success,
+                                _ => bonsai::Event::Failure,
+                            });
 
                             // The child may have drawn over the pane.
                             pane.invalidate();
@@ -86,7 +109,7 @@ pub fn shell_loop(fetch: &Fetch<'_>) -> io::Result<u8> {
                     }
                 }
                 Event::Resize(w, h) => {
-                    rows = h;
+                    (cols, rows) = (w, h);
                     layout = Layout::pinned(fetch, w, h);
                     split = enter_split(&mut stdout, &layout, cfg, h)?;
                     layout.show_borders(&mut stdout, &mut pane)?;
@@ -110,9 +133,9 @@ pub fn shell_loop(fetch: &Fetch<'_>) -> io::Result<u8> {
         }
     }
 
-    if pane.has_overlay() {
+    if pane.has_overlay() || layout.has_pictures() {
         let mut gone = String::new();
-        crate::border::clear(&mut gone);
+        crate::border::clear_if_supported(&mut gone);
         write!(stdout, "{gone}")?;
     }
 
@@ -198,7 +221,7 @@ fn enter_split(
 pub fn play(fetch: &Fetch<'_>) -> io::Result<()> {
     let cfg = fetch.cfg;
     let (cols, rows) = term::size();
-    let layout = Layout::full_screen(fetch, cols, rows);
+    let mut layout = Layout::full_screen(fetch, cols, rows);
 
     let height = render::compose(&layout.scene(0), cfg).len();
     if height == 0 {
@@ -217,8 +240,11 @@ pub fn play(fetch: &Fetch<'_>) -> io::Result<()> {
 
     // The rows are reserved and the cursor is at the top of them.
     layout.print_borders(&mut stdout)?;
+    let mut art = String::new();
+    layout.draw_art_here(true, cfg, &mut art);
+    stdout.write_all(art.as_bytes())?;
 
-    let result = animate_in_place(&mut stdout, &layout, cfg, height);
+    let result = animate_in_place(&mut stdout, &mut layout, cfg, height);
 
     // Step below the art so the shell prompt lands after it.
     write!(stdout, "{}\x1b[{height}B\r", term::SHOW_CURSOR)?;
@@ -228,7 +254,7 @@ pub fn play(fetch: &Fetch<'_>) -> io::Result<()> {
 
 fn animate_in_place(
     out: &mut impl Write,
-    layout: &Layout<'_>,
+    layout: &mut Layout<'_>,
     cfg: &Config,
     height: usize,
 ) -> io::Result<()> {
@@ -238,6 +264,7 @@ fn animate_in_place(
     let mut phase = 0usize;
 
     while Instant::now() < deadline {
+        layout.animate(phase, cfg);
         let lines = render::compose(&layout.scene(phase), cfg);
 
         // One buffer, one write, same discipline as the interactive pane.
@@ -251,6 +278,7 @@ fn animate_in_place(
             buf.push_str(line);
         }
         buf.push_str("\x1b8");
+        layout.draw_art_here(false, cfg, &mut buf);
         out.write_all(buf.as_bytes())?;
         out.flush()?;
 
@@ -268,7 +296,7 @@ fn animate_in_place(
 /// One static frame, no raw mode, no clearing. Runs when piped, or on `--once`.
 pub fn draw_once(fetch: &Fetch<'_>) -> io::Result<()> {
     let (cols, rows) = term::size();
-    let layout = Layout::still(fetch, cols, rows);
+    let mut layout = Layout::still(fetch, cols, rows);
     let lines = render::compose(&layout.scene(0), fetch.cfg);
 
     let mut out = io::stdout().lock();
@@ -279,6 +307,9 @@ pub fn draw_once(fetch: &Fetch<'_>) -> io::Result<()> {
     if layout.has_pictures() {
         write!(out, "{}\x1b[{}A", "\n".repeat(lines.len()), lines.len())?;
         layout.print_borders(&mut out)?;
+        let mut art = String::new();
+        layout.draw_art_here(true, fetch.cfg, &mut art);
+        out.write_all(art.as_bytes())?;
     }
 
     for line in &lines {
