@@ -1,0 +1,19 @@
+# Colours from Catppuccin (MIT), as in kovidgoyal/kitty-themes.
+description = "Soft pastels on deep blue-grey"
+
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+cursor = "#f5e0dc"
+selection_background = "#f5e0dc"
+selection_foreground = "#1e1e2e"
+# black red green yellow blue magenta cyan white, then the bright ones
+colors = [
+  "#45475a", "#f38ba8", "#a6e3a1", "#f9e2af", "#89b4fa", "#f5c2e7", "#94e2d5", "#bac2de",
+  "#585b70", "#f38ba8", "#a6e3a1", "#f9e2af", "#89b4fa", "#f5c2e7", "#94e2d5", "#a6adc8",
+]
+
+# What the fetch itself wears.
+accent = "#89b4fa"
+value = "#cdd6f4"
+gradient = ["#f5c2e7", "#89b4fa", "#94e2d5"]
+leaves = "lavender"

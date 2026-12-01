@@ -1,0 +1,18 @@
+description = "Silver ornaments around a grey butterfly"
+
+theme = ""
+animation = "butterfly"
+style = "raw"
+art_color = "own"
+info_style = "minimal"
+color = true
+gray = true
+color_source = "config"
+accent = "#d0d0d0"
+value = "#b0b0b0"
+gradient = ["#ffffff", "#808080"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = "07"
+border_bottom = "12"

@@ -1,0 +1,18 @@
+description = "Mew in neon pink under city lights"
+
+theme = "tokyo-night"
+animation = "mew"
+style = "raw"
+art_color = "own"
+info_style = "sections"
+color = true
+gray = false
+color_source = "config"
+accent = "#ff9ecb"
+value = "#c0caf5"
+gradient = ["#bb9af7", "#7aa2f7", "#7dcfff"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

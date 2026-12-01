@@ -1,0 +1,18 @@
+description = "Saturn over a city at night"
+
+theme = "tokyo-night"
+animation = "saturn"
+style = "raw"
+art_color = "own"
+info_style = "iconic"
+color = true
+gray = false
+color_source = "config"
+accent = "#8ab4ff"
+value = "#c8d4f0"
+gradient = ["#c9b8ff", "#74a4ff", "#3d5aa8"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

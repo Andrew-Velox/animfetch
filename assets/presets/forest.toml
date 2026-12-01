@@ -1,0 +1,18 @@
+description = "A running fox among the trees"
+
+theme = "everforest"
+animation = "fox-run"
+style = "half"
+art_color = "own"
+info_style = "iconic"
+color = true
+gray = false
+color_source = "config"
+accent = "#e69875"
+value = "#d3c6aa"
+gradient = ["#dbbc7f", "#e69875", "#e67e80"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

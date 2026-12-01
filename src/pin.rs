@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 use crate::bonsai;
 use crate::layout::{Fetch, Layout, Split};
 use crate::render::Pane;
+use crate::theme as theme_colours;
 use crate::{palette, render, term};
 
 /// How often to re-check the terminal size while pinned.
@@ -138,6 +139,11 @@ pub fn start(fetch: &Fetch<'_>, existing: Existing) -> io::Result<Started> {
     result.map(|()| Started::Finished)
 }
 
+/// Whether a fetch is pinned to this terminal.
+pub fn pinned_here() -> bool {
+    matches!(live_owner(), Ok(Some(_)))
+}
+
 /// Stop the instance pinned to this terminal, if any.
 pub fn stop() -> io::Result<bool> {
     let mut stdout = io::stdout();
@@ -192,6 +198,8 @@ fn animate(fetch: &Fetch<'_>, shell_pgid: libc::pid_t, shell_pid: libc::pid_t) -
     // Only colours can change under a pinned fetch. `cfg` still owns geometry.
     let mut theme = cfg.clone();
     let mut palette = palette::Watch::new(cfg);
+    // The same for a theme that follows the desktop's terminal colours.
+    let mut desktop = theme_colours::Follow::new(cfg);
     // Ticked only while we hold the terminal, so nothing is read for a pane
     // that is hidden behind a full-screen program.
     let mut live = crate::fetch::Live::new(cfg, fetch.items);
@@ -269,8 +277,19 @@ fn animate(fetch: &Fetch<'_>, shell_pgid: libc::pid_t, shell_pid: libc::pid_t) -
         if Instant::now() >= next_resize_check {
             next_resize_check = Instant::now() + RESIZE_POLL;
 
-            // Rethemed since the last check; take the new colours.
-            if palette.changed() {
+            // Rethemed since the last check; take the new colours. Both are
+            // asked, so that neither is left to report the change next time.
+            let palette = palette.changed();
+            if desktop.changed() {
+                let sequences = theme_colours::follow(&mut theme, !cfg.leaves_chosen);
+                if holds_terminal && cfg.color {
+                    let _ = stdout.write_all(sequences.as_bytes());
+                }
+                if let Some(planting) = &fetch.animation.bonsai {
+                    layout.redress(planting.species(), &theme);
+                }
+                pane.invalidate();
+            } else if palette {
                 crate::palette::apply(&mut theme);
                 pane.invalidate();
             }

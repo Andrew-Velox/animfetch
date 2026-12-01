@@ -1,0 +1,18 @@
+description = "A maple turned orange, warm and retro"
+
+theme = "gruvbox-dark"
+animation = "maple"
+style = "half"
+art_color = "own"
+info_style = "tree"
+color = true
+gray = false
+color_source = "config"
+accent = "#e89a2b"
+value = "#fff0c8"
+gradient = ["#fff0c8", "#e89a2b", "#733a0c"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "autumn"
+border_left = ""
+border_bottom = ""

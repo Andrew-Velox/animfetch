@@ -1,0 +1,18 @@
+description = "A bonsai in blossom, rose and pine"
+
+theme = "rose-pine"
+animation = "bonsai"
+style = "half"
+art_color = "own"
+info_style = "card"
+color = true
+gray = false
+color_source = "config"
+accent = "#fb74b2"
+value = "#ffe6f2"
+gradient = ["#ffe6f2", "#fb74b2", "#8f2a5a"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "sakura"
+border_left = ""
+border_bottom = ""

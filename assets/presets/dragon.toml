@@ -1,0 +1,18 @@
+description = "A flying dragon at dusk"
+
+theme = "dracula"
+animation = "dragon"
+style = "raw"
+art_color = "own"
+info_style = "card"
+color = true
+gray = false
+color_source = "config"
+accent = "#e5a25a"
+value = "#f5e6d3"
+gradient = ["#f5e6d3", "#e5a25a", "#2f7f8f"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

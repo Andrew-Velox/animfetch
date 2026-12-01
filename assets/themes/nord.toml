@@ -1,0 +1,19 @@
+# Colours from Nord by Arctic Ice Studio, as in kovidgoyal/kitty-themes.
+description = "Cool arctic blues"
+
+background = "#2e3440"
+foreground = "#d8dee9"
+cursor = "#d8dee9"
+selection_background = "#434c5e"
+selection_foreground = "#d8dee9"
+# black red green yellow blue magenta cyan white, then the bright ones
+colors = [
+  "#3b4252", "#bf616a", "#a3be8c", "#ebcb8b", "#81a1c1", "#b48ead", "#88c0d0", "#e5e9f0",
+  "#4c566a", "#bf616a", "#a3be8c", "#d08770", "#5e81ac", "#b48ead", "#8fbcbb", "#eceff4",
+]
+
+# What the fetch itself wears.
+accent = "#88c0d0"
+value = "#d8dee9"
+gradient = ["#88c0d0", "#81a1c1", "#b48ead"]
+leaves = "sky"

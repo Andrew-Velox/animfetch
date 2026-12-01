@@ -1,0 +1,18 @@
+description = "The default look: a running cat"
+
+theme = ""
+animation = "cat-run"
+style = "half"
+art_color = "own"
+info_style = "classic"
+color = true
+gray = false
+color_source = "config"
+accent = "#74a4ff"
+value = "#c8ccd4"
+gradient = ["#f5c95c", "#f17f5b", "#f45c82", "#b07cf4", "#74a4ff"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

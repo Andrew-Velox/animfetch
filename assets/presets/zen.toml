@@ -1,0 +1,18 @@
+description = "A quiet pine bonsai on forest greens"
+
+theme = "everforest"
+animation = "bonsai"
+style = "half"
+art_color = "own"
+info_style = "minimal"
+color = true
+gray = false
+color_source = "config"
+accent = "#8fbf7f"
+value = "#d8e2d0"
+gradient = ["#e6f6d8", "#5c9e4a", "#1c4424"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "pine"
+border_left = ""
+border_bottom = ""

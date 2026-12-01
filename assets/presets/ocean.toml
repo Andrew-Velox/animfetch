@@ -1,0 +1,18 @@
+description = "A turning earth in deep sea blues"
+
+theme = "solarized-dark"
+animation = "earth"
+style = "raw"
+art_color = "own"
+info_style = "chips"
+color = true
+gray = false
+color_source = "config"
+accent = "#4cc7c0"
+value = "#d6f4f2"
+gradient = ["#9ff0d8", "#4cc7c0", "#2f7fc4"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

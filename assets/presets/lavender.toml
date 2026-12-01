@@ -1,0 +1,18 @@
+description = "A violet bonsai on soft pastels"
+
+theme = "catppuccin-mocha"
+animation = "bonsai"
+style = "half"
+art_color = "own"
+info_style = "sections"
+color = true
+gray = false
+color_source = "config"
+accent = "#a98be0"
+value = "#f2e8ff"
+gradient = ["#f2e8ff", "#a98be0", "#4b3290"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "lavender"
+border_left = ""
+border_bottom = ""

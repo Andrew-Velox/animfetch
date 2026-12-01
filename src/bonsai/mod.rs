@@ -16,7 +16,9 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Deserializer};
 
-use crate::config::Choice;
+use crate::border::kitty;
+use crate::color::Rgb;
+use crate::config::{BorderRender, Choice, Config};
 
 pub use garden::{Event, Garden};
 pub use pictures::clear as clear_pictures;
@@ -117,6 +119,47 @@ impl Choice for LeavesChoice {
         ("sky", LeavesChoice(Some(Leaves::Sky))),
         ("white", LeavesChoice(Some(Leaves::White))),
     ];
+}
+
+impl LeavesChoice {
+    /// The leaf colour closest in hue to `colour`, so a tree can take after a
+    /// palette it was not made for. A colour with hardly any hue gets pine.
+    pub fn nearest(colour: Rgb) -> Self {
+        let Some(wanted) = hue(colour) else {
+            return LeavesChoice(Some(Leaves::Pine));
+        };
+        let apart = |leaves: Leaves| {
+            let [_, middle, _] = leaves.anchors();
+            let [_, r, g, b] = middle.to_be_bytes();
+            let d = (hue(Rgb(r, g, b)).unwrap_or(0.0) - wanted).abs();
+            d.min(360.0 - d)
+        };
+        Self::WORDS
+            .iter()
+            .filter_map(|(_, choice)| choice.0)
+            // Its middle tone is pink, whatever it is called.
+            .filter(|&leaves| leaves != Leaves::White)
+            .min_by(|&a, &b| apart(a).total_cmp(&apart(b)))
+            .map_or_else(Self::default, |leaves| LeavesChoice(Some(leaves)))
+    }
+}
+
+/// The hue in degrees, or `None` for a grey or near it.
+fn hue(Rgb(r, g, b): Rgb) -> Option<f32> {
+    let (r, g, b) = (f32::from(r), f32::from(g), f32::from(b));
+    let high = r.max(g).max(b);
+    let span = high - r.min(g).min(b);
+    if span < 24.0 {
+        return None;
+    }
+    let sixth = if high == r {
+        ((g - b) / span).rem_euclid(6.0)
+    } else if high == g {
+        (b - r) / span + 2.0
+    } else {
+        (r - g) / span + 4.0
+    };
+    Some(sixth * 60.0)
 }
 
 impl<'de> Deserialize<'de> for LeavesChoice {
@@ -264,9 +307,16 @@ impl Planting {
         seed
     }
 
-    /// Draw it in real pixels: the terminal shows pictures.
-    pub fn show_pictures(&self) {
-        self.pictures.set(true);
+    /// Settle how it is drawn: in real pixels where `cfg` asks for them, or
+    /// leaves it to the terminal and this one shows pictures, so long as there
+    /// is a terminal to draw on and colour to draw in.
+    pub fn draw_for(&self, cfg: &Config, terminal: bool) {
+        let wanted = match cfg.bonsai_render {
+            BorderRender::Auto => kitty::supported(),
+            BorderRender::Image => true,
+            BorderRender::Cells => false,
+        };
+        self.pictures.set(wanted && terminal && cfg.color);
     }
 
     pub fn pictures(&self) -> bool {
@@ -343,6 +393,18 @@ mod tests {
         for (word, choice) in LeavesChoice::WORDS {
             assert_eq!(choice.word(), *word);
         }
+    }
+
+    #[test]
+    fn the_nearest_leaves_go_by_hue() {
+        let nearest = |r, g, b| LeavesChoice::nearest(Rgb(r, g, b)).word();
+        assert_eq!(nearest(0xe5, 0x53, 0x2f), "maple");
+        assert_eq!(nearest(0xfb, 0x74, 0xb2), "sakura");
+        assert_eq!(nearest(0x9a, 0x58, 0xdc), "violet");
+        assert_eq!(nearest(0x5a, 0xa4, 0xee), "sky");
+        assert_eq!(nearest(0x80, 0x80, 0x84), "pine");
+        // Pale colours, as a generated palette gives, still have a hue.
+        assert_ne!(nearest(0xcd, 0xe8, 0xb0), "white");
     }
 
     #[test]

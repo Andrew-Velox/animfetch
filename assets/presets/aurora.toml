@@ -1,0 +1,18 @@
+description = "A turning solid under northern lights"
+
+theme = "nord"
+animation = "icosahedron"
+style = "quad"
+art_color = "own"
+info_style = "chips"
+color = true
+gray = false
+color_source = "config"
+accent = "#88c0d0"
+value = "#d8dee9"
+gradient = ["#a3be8c", "#88c0d0", "#b48ead"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

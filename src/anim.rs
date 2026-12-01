@@ -391,8 +391,64 @@ pub struct Entry {
     pub name: String,
     /// `0` for a grown animation, which has none.
     pub frames: usize,
+    /// Whether its frames carry colours of their own.
+    pub coloured: bool,
     /// Where it came from, or `None` when it is compiled into the binary.
     pub path: Option<std::path::PathBuf>,
+}
+
+/// The three sorts of animation, as the list of them is divided.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+    /// Frames that carry colours of their own.
+    Coloured,
+    /// Frames of characters alone, coloured by the theme.
+    Plain,
+    /// Grown on the spot instead of read from frames.
+    Trees,
+}
+
+impl Kind {
+    /// In the order they are listed.
+    pub const ALL: [Kind; 3] = [Kind::Coloured, Kind::Plain, Kind::Trees];
+
+    /// What it is called, on screen and on the command line.
+    pub fn word(self) -> &'static str {
+        match self {
+            Kind::Coloured => "coloured",
+            Kind::Plain => "plain",
+            Kind::Trees => "trees",
+        }
+    }
+
+    pub fn about(self) -> &'static str {
+        match self {
+            Kind::Coloured => "Art with colours of its own",
+            Kind::Plain => "Art that takes your theme's colours",
+            Kind::Trees => "Trees grown on the spot, moving in the wind",
+        }
+    }
+
+    /// The one to show for the whole sort, when none of it is in use.
+    pub fn showpiece(self) -> &'static str {
+        match self {
+            Kind::Coloured => "dragon",
+            Kind::Plain => DEFAULT_NAME,
+            Kind::Trees => bonsai::MAPLE,
+        }
+    }
+}
+
+impl Entry {
+    /// Which sort it is, by what is in it: your own art sorts itself the same
+    /// way the built-in art does.
+    pub fn kind(&self) -> Kind {
+        match self {
+            Entry { frames: 0, .. } => Kind::Trees,
+            Entry { coloured: true, .. } => Kind::Coloured,
+            _ => Kind::Plain,
+        }
+    }
 }
 
 pub fn list(dir: Option<&Path>) -> Vec<Entry> {
@@ -401,12 +457,14 @@ pub fn list(dir: Option<&Path>) -> Vec<Entry> {
         .map(|(name, frames)| Entry {
             name: (*name).to_string(),
             frames: frames.len(),
+            coloured: carries_colour(frames),
             path: None,
         })
         .collect();
     entries.extend(bonsai::GROWN.map(|(name, _)| Entry {
         name: name.to_string(),
         frames: 0,
+        coloured: false,
         path: None,
     }));
 
@@ -421,14 +479,15 @@ pub fn list(dir: Option<&Path>) -> Vec<Entry> {
             let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
                 continue;
             };
-            let frames = read_frame_dir(&path).map_or(0, |f| f.len());
-            if frames == 0 {
+            let texts = read_frame_dir(&path).unwrap_or_default();
+            if texts.is_empty() {
                 continue;
             }
 
             let entry = Entry {
                 name: name.to_string(),
-                frames,
+                frames: texts.len(),
+                coloured: carries_colour(&texts),
                 path: Some(path.clone()),
             };
             match entries.iter_mut().find(|e| e.name == name) {
@@ -440,6 +499,11 @@ pub fn list(dir: Option<&Path>) -> Vec<Entry> {
 
     entries.sort_by(|a, b| a.name.cmp(&b.name));
     entries
+}
+
+/// Whether any of these frames holds a colour: an escape in the text.
+fn carries_colour(frames: &[impl AsRef<str>]) -> bool {
+    frames.iter().any(|f| f.as_ref().contains('\x1b'))
 }
 
 /// Every `.txt` in `dir`, sorted. Sorting defines frame order, so zero-pad.
@@ -751,6 +815,71 @@ mod tests {
         assert_eq!(mine[0].frames, 1);
 
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn the_list_knows_which_art_carries_colour() {
+        let listed = list(None);
+        let coloured = |name: &str| listed.iter().find(|e| e.name == name).unwrap().coloured;
+        assert!(coloured("dragon") && coloured("fire"));
+        assert!(!coloured("cat-run") && !coloured("saturn") && !coloured("bonsai"));
+
+        // The same answer as the frames themselves give once read.
+        for entry in listed.iter().filter(|e| e.frames > 0) {
+            let anim = Animation::load(None, &entry.name).unwrap();
+            let read = anim
+                .frames
+                .iter()
+                .any(|f| f.art.iter().any(|(_, colour)| colour.is_some()));
+            assert_eq!(entry.coloured, read, "{}", entry.name);
+        }
+    }
+
+    #[test]
+    fn every_animation_is_one_of_three_sorts() {
+        let listed = list(None);
+        let of = |kind| listed.iter().filter(move |e| e.kind() == kind);
+        let total: usize = Kind::ALL.iter().map(|&k| of(k).count()).sum();
+        assert_eq!(total, listed.len());
+        for kind in Kind::ALL {
+            assert!(
+                of(kind).any(|e| e.name == kind.showpiece()),
+                "{kind:?} has no {}",
+                kind.showpiece()
+            );
+        }
+        let trees: Vec<&str> = of(Kind::Trees).map(|e| e.name.as_str()).collect();
+        assert_eq!(trees, ["bonsai", "maple"]);
+    }
+
+    #[test]
+    fn the_art_folders_say_what_is_in_them() {
+        // `coloured/` holds art with colours of its own and `plain/` art
+        // without. The program goes by what is in a frame, so this is what
+        // keeps the folders from telling a different story.
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/anim");
+        let mut seen = 0;
+        let mut folders = vec![root.clone()];
+        while let Some(folder) = folders.pop() {
+            for path in fs::read_dir(&folder).unwrap().map(|e| e.unwrap().path()) {
+                if path.is_dir() {
+                    folders.push(path);
+                }
+            }
+            let frames = read_frame_dir(&folder).unwrap();
+            if frames.is_empty() {
+                continue;
+            }
+            let inside = folder.strip_prefix(&root).unwrap();
+            let coloured = match inside.iter().next().and_then(|s| s.to_str()) {
+                Some("coloured") => true,
+                Some("plain") => false,
+                _ => panic!("{inside:?} is in neither coloured/ nor plain/"),
+            };
+            assert_eq!(carries_colour(&frames), coloured, "{inside:?}");
+            seen += 1;
+        }
+        assert_eq!(seen, BUNDLED.len());
     }
 
     #[test]

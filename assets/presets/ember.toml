@@ -1,0 +1,18 @@
+description = "A burning fire"
+
+theme = "gruvbox-dark"
+animation = "fire"
+style = "raw"
+art_color = "own"
+info_style = "chips"
+color = true
+gray = false
+color_source = "config"
+accent = "#ff8a4c"
+value = "#ffe2cc"
+gradient = ["#ffd166", "#ff7b39", "#c2321d"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

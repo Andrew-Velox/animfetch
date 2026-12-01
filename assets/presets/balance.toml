@@ -1,0 +1,18 @@
+description = "Yin and yang, in two tones"
+
+theme = "kanagawa"
+animation = "yin-yang"
+style = "quad"
+art_color = "own"
+info_style = "card"
+color = true
+gray = false
+color_source = "config"
+accent = "#dcd7ba"
+value = "#c8c093"
+gradient = ["#dcd7ba", "#727169"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

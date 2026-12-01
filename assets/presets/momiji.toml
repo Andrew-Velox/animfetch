@@ -1,0 +1,18 @@
+description = "A red maple in ink and waves"
+
+theme = "kanagawa"
+animation = "maple"
+style = "half"
+art_color = "own"
+info_style = "boxed"
+color = true
+gray = false
+color_source = "config"
+accent = "#f26b52"
+value = "#ffe3d3"
+gradient = ["#ffe3d3", "#e5532f", "#66150f"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "maple"
+border_left = ""
+border_bottom = ""

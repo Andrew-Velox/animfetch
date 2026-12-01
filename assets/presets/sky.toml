@@ -1,0 +1,18 @@
+description = "A maple in winter blue, arctic and calm"
+
+theme = "nord"
+animation = "maple"
+style = "half"
+art_color = "own"
+info_style = "card"
+color = true
+gray = false
+color_source = "config"
+accent = "#5aa4ee"
+value = "#e4f2ff"
+gradient = ["#e4f2ff", "#5aa4ee", "#1f4f86"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "sky"
+border_left = ""
+border_bottom = ""

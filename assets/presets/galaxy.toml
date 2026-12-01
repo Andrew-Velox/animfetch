@@ -1,0 +1,18 @@
+description = "A black hole swallowing light"
+
+theme = "dracula"
+animation = "blackhole"
+style = "half"
+art_color = "own"
+info_style = "sections"
+color = true
+gray = false
+color_source = "config"
+accent = "#bd93f9"
+value = "#f8f8f2"
+gradient = ["#ff79c6", "#bd93f9", "#8be9fd"]
+gradient_scroll = false
+bonsai_form = "random"
+bonsai_leaves = "auto"
+border_left = ""
+border_bottom = ""

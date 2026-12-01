@@ -213,6 +213,136 @@ status is-interactive; and type -q animfetch; and animfetch --pin
 The guards keep it out of scripts and `scp`, which break on unexpected output.
 Never use bare `animfetch` here, since it waits for input.
 
+## Themes
+
+Colour themes for the whole terminal, with the fetch to match.
+
+```sh
+animfetch theme                  # pick one, previewed live
+animfetch theme auto             # follow your desktop's colours
+animfetch theme nord             # keep one by name
+animfetch theme default          # back to your terminal's own colours
+animfetch --list-themes
+```
+
+`animfetch theme` recolours the terminal as you move through the list with the
+arrows or the mouse: background, text and the sixteen terminal colours, shown by
+the fetch above and a sample below it. `Enter` or a click keeps the one shown;
+`Esc` puts your colours back.
+
+`auto`, first on the list, follows your desktop. It takes the terminal colours
+a theming tool generated (matugen with Quickshell, pywal, wallust, or whatever
+`theme_files` points at), dresses the fetch from the palette file as
+`--palette` does, and picks the leaf colour nearest the accent. A pinned fetch
+changes when those files do, so a new wallpaper recolours it by itself.
+
+The other themes are `catppuccin-mocha`, `catppuccin-latte`, `dracula`, `nord`,
+`gruvbox-dark`, `gruvbox-light`, `tokyo-night`, `rose-pine`, `everforest`,
+`solarized-dark`, `solarized-light` and `kanagawa`. Their colours are those of
+[kitty-themes](https://github.com/kovidgoyal/kitty-themes); each file in
+`assets/themes` names whose they are.
+
+Keeping one writes `theme = "<name>"` to the config. animfetch then sends the
+colours to each terminal it draws on, so the shell startup line above is what
+colours new terminals. It changes no terminal's settings files. A theme also
+sets the fetch's `accent`, `value` and `gradient`, over what the config says, and
+the leaf colour where `bonsai_leaves` is `auto`; `--palette` and `--leaves`
+still win for a run.
+
+Anything else that recolours open terminals, such as a wallpaper tool, will
+override a fixed theme there until animfetch draws on a new one. That is what
+`auto` is for.
+
+Your own go in `~/.config/animfetch/themes/<name>.toml`: copy one from
+`assets/themes`.
+
+## Presets
+
+A preset is a whole look: colour theme, animation, info layout and borders.
+
+```sh
+animfetch presets                # pick one, previewed live
+animfetch presets sakura         # keep one by name
+animfetch --preset zen --pin     # try one, changing nothing
+animfetch --list-presets
+animfetch --save-preset evening  # keep the look you have now
+```
+
+| presets | what they are |
+|---|---|
+| `classic` | the default look, on your terminal's own colours |
+| `wallpaper` | a bonsai following your desktop's colours (`theme = "auto"`) |
+| `zen` `sakura` `lavender` `paper` `latte` | bonsai; the last two are light |
+| `momiji` `autumn` `sky` `golden` | maples in four colours |
+| `midnight` `galaxy` `aurora` `ocean` | Saturn, a black hole, a turning solid, the earth |
+| `retro` `lagoon` `forest` `balance` | a cat, dolphins, a fox, yin and yang |
+| `ember` `dragon` `neon` `inferno` `liftoff` | coloured art |
+| `mono` `gothic` | grey, the second with silver borders |
+
+Each sets a colour theme, so the list recolours the terminal as you move through
+it and `Esc` puts your colours back. `classic`, `mono` and `gothic` set none.
+
+To keep the look you have, choose `+ save mine` at the head of the list and
+give it a name (small letters, digits, `-` and `_`), or use `--save-preset`.
+It joins the list. Saving a name of your own again replaces it, and deleting its
+file takes it off.
+
+Keeping a preset writes its settings into `config.toml`, replacing those of the
+same names, and leaves the rest of the file as it was. What was there before is
+copied to `config.toml.before-preset`. The settings are ordinary ones, so you
+can change any of them afterwards: `animfetch theme default` keeps a preset's
+art and layout and takes its colours off.
+
+Your own go in `~/.config/animfetch/presets/<name>.toml`, using the same keys
+as the config. A preset can set only how things look (`theme`, `animation`, `style`,
+`art`, `art_color`, `info_style`, `icons`, `color`, `gray`, `color_source`,
+`accent`, `value`, `gradient`, `gradient_scroll`, `fps`, `gap`, the `bonsai_`
+and `border_` keys) and a `description`. It cannot add rows or run commands.
+
+## Styles and layouts
+
+```sh
+animfetch style                  # how the art is drawn: pick, previewed live
+animfetch layout                 # how the info is laid out: the same
+animfetch style quad             # keep one by name
+animfetch layout card
+```
+
+Both lists work as the theme list does: arrows or the mouse to preview, `Enter`
+or a click to keep, `Esc` to cancel. Keeping one writes `style` or `info_style`
+to the config, and a fetch pinned in that terminal changes to it.
+
+The styles are `half`, `quad`, `ramp` and `raw`. A bonsai or maple has none, so
+while one is your animation the list shows them on `cat-run`. The layouts are
+`classic`, `boxed`, `tree`, `sections`, `chips`, `iconic`, `card` and
+`minimal`. `--style` and `--info` still change either for a single run.
+
+## Choosing an animation
+
+```sh
+animfetch animation              # pick a sort, then one of it
+animfetch animation trees        # go straight to one sort's list
+animfetch animation maple        # keep one by name
+```
+
+Animations come in three sorts, listed first:
+
+| sort | what it is |
+|---|---|
+| `coloured` | art with colours of its own |
+| `plain` | art of characters alone, which takes your theme's colours |
+| `trees` | the bonsai and maple, grown on the spot |
+
+Choose one to see its animations. Each is shown moving as you reach it, with the
+arrows or the mouse. `Enter` or a click opens a sort or keeps an animation;
+`Esc` or `Backspace` goes back from a list to the sorts, and leaves from there.
+Your own art is sorted by whether its frames carry colour. `animfetch anim` is
+the same command.
+
+Art with colours of its own needs the `raw` style to wear them, so the list
+shows it that way and keeping it sets `style = "raw"`, saying so. `-a` still
+changes the animation for a single run.
+
 ## Interactive mode keys
 
 | Key | Action |

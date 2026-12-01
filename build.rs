@@ -118,10 +118,13 @@ fn scan(dir: &Path, found: &mut std::collections::BTreeMap<String, String>) {
 
 /// Every directory holding `.txt` frames, at any depth.
 ///
-/// Nesting is allowed so art can be filed by category: `anim/animals/cat-run`
-/// and `anim/space/saturn` both work. The animation is named after its leaf
+/// Nesting is allowed so art can be filed by category: `anim/plain/animals/cat-run`
+/// and `anim/coloured/dragon` both work. The animation is named after its leaf
 /// directory, not its path, so `-a cat-run` keeps working wherever the folder
 /// is moved to.
+///
+/// Art with colours of its own goes under `coloured/` and the rest under
+/// `plain/`, and a test holds the two to that.
 fn collect(dir: &Path, out: &mut Vec<(String, Vec<String>)>) {
     let entries =
         fs::read_dir(dir).unwrap_or_else(|e| panic!("cannot read {}: {e}", dir.display()));
