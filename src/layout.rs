@@ -4,7 +4,7 @@
 use std::io::{self, Write};
 
 use crate::anim::Animation;
-use crate::bonsai::{self, Event, Garden, Variety};
+use crate::bonsai::{self, Event, Garden, Species, Variety};
 use crate::border::{self, Borders, Frame, Plan};
 use crate::config::Config;
 use crate::fetch::Item;
@@ -36,6 +36,8 @@ pub struct Layout<'a> {
     frame: Option<Frame>,
     /// A grown animation, which draws its one frame afresh as it goes.
     garden: Option<Garden>,
+    /// How a grown tree was planted, to grow it again in other colours.
+    planted: Option<(u32, Option<(usize, usize)>)>,
     /// The pane row the art starts on, for art that is a picture.
     art_top: usize,
     /// Whether the art may have left pictures on the screen to take away.
@@ -62,6 +64,7 @@ impl<'a> Layout<'a> {
         } = fetch;
         let w = cols as usize;
 
+        let mut planted = None;
         let (frames, art_w, frame, garden) = if w < Self::MIN_SPLIT_WIDTH {
             // One empty frame, so `phase % len` needs no special case.
             (vec![Vec::new()], 0, None, None)
@@ -108,12 +111,8 @@ impl<'a> Layout<'a> {
                     leaves: cfg.bonsai_leaves,
                 };
                 let cell = planting.pictures().then(term::cell_pixels).flatten();
-                match cell {
-                    Some(cell) => {
-                        Garden::pictured(variety, seed, art_w, art_h, cell)
-                    }
-                    None => Garden::new(variety, seed, art_w, art_h),
-                }
+                planted = Some((seed, cell));
+                grown(variety, seed, art_w, art_h, cell)
             });
 
             let frames = if let Some(garden) = &garden {
@@ -144,6 +143,7 @@ impl<'a> Layout<'a> {
         });
 
         Self {
+            planted,
             art_top,
             may_picture: animation.bonsai.as_ref().is_some_and(|p| p.pictures()),
             frames,
@@ -206,11 +206,32 @@ impl<'a> Layout<'a> {
         }
     }
 
+    /// Grow the tree again in the colours `cfg` now asks for: the same tree,
+    /// from the same seed, in the same place. Other art has nothing to redo.
+    pub fn redress(&mut self, species: Species, cfg: &Config) {
+        let (Some((seed, cell)), Some(old)) = (self.planted, &self.garden) else {
+            return;
+        };
+        let variety = Variety {
+            species,
+            form: cfg.bonsai_form,
+            leaves: cfg.bonsai_leaves,
+        };
+        let garden = grown(variety, seed, self.art_w, old.rows(), cell);
+        self.frames[0] = garden.lines(cfg);
+        self.garden = Some(garden);
+    }
+
     /// Let the art answer something that happened, if it is the kind that can.
     pub fn react(&mut self, event: Event) {
         if let Some(garden) = &mut self.garden {
             garden.react(event);
         }
+    }
+
+    /// Layout for a pane given exactly `rows` rows at the top of a terminal.
+    pub fn within(fetch: &Fetch<'a>, cols: u16, rows: usize) -> Self {
+        Self::build(fetch, cols, fetch.cfg.height(rows), usize::MAX)
     }
 
     /// Layout for the pinned pane on a terminal of this size.
@@ -311,6 +332,20 @@ impl<'a> Layout<'a> {
     pub fn has_pictures(&self) -> bool {
         self.frame.as_ref().is_some_and(Frame::has_images)
             || self.garden.as_ref().is_some_and(Garden::is_pictured)
+    }
+}
+
+/// A tree as a picture on cells of this many pixels, or else as text.
+fn grown(
+    variety: Variety,
+    seed: u32,
+    cols: usize,
+    rows: usize,
+    cell: Option<(usize, usize)>,
+) -> Garden {
+    match cell {
+        Some(cell) => Garden::pictured(variety, seed, cols, rows, cell),
+        None => Garden::new(variety, seed, cols, rows),
     }
 }
 
@@ -430,6 +465,37 @@ mod tests {
         let first = compose(&Layout::still(&fetch, 100, 50).scene(0), &cfg);
         let _ = Layout::still(&fetch, 50, 50);
         assert_eq!(compose(&Layout::still(&fetch, 100, 50).scene(0), &cfg), first);
+    }
+
+    #[test]
+    fn a_tree_is_grown_again_in_new_colours_and_stays_itself() {
+        let animation = Animation::load(None, "bonsai").unwrap();
+        let mut cfg = Config {
+            color: true,
+            ..Config::default()
+        };
+        let items = sample_items();
+        let fetch = Fetch {
+            animation: &animation,
+            cfg: &cfg.clone(),
+            title: "me@host",
+            items: &items,
+            borders: None,
+        };
+        let mut layout = Layout::pinned(&fetch, 100, 50);
+        let before = layout.frames[0].clone();
+
+        cfg.bonsai_leaves = crate::bonsai::LeavesChoice::nearest(crate::color::Rgb(230, 80, 40));
+        layout.redress(Species::Bonsai, &cfg);
+        let after = layout.frames[0].clone();
+        let shape = |lines: &[String]| {
+            lines
+                .iter()
+                .map(|l| crate::color::strip_sgr(l))
+                .collect::<Vec<_>>()
+        };
+        assert_ne!(before, after, "the colours did not change");
+        assert_eq!(shape(&before).len(), shape(&after).len());
     }
 
     #[test]

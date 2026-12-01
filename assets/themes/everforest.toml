@@ -1,0 +1,19 @@
+# Colours from Everforest by Sainnhe Park (MIT), as in kovidgoyal/kitty-themes.
+description = "Gentle forest greens"
+
+background = "#2d353b"
+foreground = "#d3c6aa"
+cursor = "#d3c6aa"
+selection_background = "#505a60"
+selection_foreground = "#9da9a0"
+# black red green yellow blue magenta cyan white, then the bright ones
+colors = [
+  "#343f44", "#e67e80", "#a7c080", "#dbbc7f", "#7fbbb3", "#d699b6", "#83c092", "#859289",
+  "#868d80", "#e67e80", "#a7c080", "#dbbc7f", "#7fbbb3", "#d699b6", "#83c092", "#9da9a0",
+]
+
+# What the fetch itself wears.
+accent = "#a7c080"
+value = "#d3c6aa"
+gradient = ["#dbbc7f", "#a7c080", "#83c092"]
+leaves = "matcha"

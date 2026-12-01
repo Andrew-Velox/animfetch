@@ -1,0 +1,19 @@
+# Colours from Kanagawa by Tommaso Laurenzi (MIT), as in kovidgoyal/kitty-themes.
+description = "Ink and waves, after Hokusai"
+
+background = "#1f1f28"
+foreground = "#dcd7ba"
+cursor = "#c8c093"
+selection_background = "#2d4f67"
+selection_foreground = "#c8c093"
+# black red green yellow blue magenta cyan white, then the bright ones
+colors = [
+  "#16161d", "#c34043", "#76946a", "#c0a36e", "#7e9cd8", "#957fb8", "#6a9589", "#c8c093",
+  "#727169", "#e82424", "#98bb6c", "#e6c384", "#7fb4ca", "#938aa9", "#7aa89f", "#dcd7ba",
+]
+
+# What the fetch itself wears.
+accent = "#7e9cd8"
+value = "#dcd7ba"
+gradient = ["#c0a36e", "#957fb8", "#7e9cd8"]
+leaves = "coral"

@@ -398,6 +398,15 @@ impl Module {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Config {
+    /// A colour theme for the whole terminal, with the fetch to match. Empty
+    /// is none.
+    pub theme: String,
+    /// Where `theme = "auto"` finds the desktop's terminal colours: kitty
+    /// colour files, preferred first. `~/` is expanded.
+    pub theme_files: Vec<String>,
+    /// Set when a flag chose the leaf colour, which a theme then leaves alone.
+    #[serde(skip)]
+    pub leaves_chosen: bool,
     /// Directory name under `<config>/anim/`, or the bundled animation.
     pub animation: String,
     /// The style of bonsai, when `animation` is `bonsai`.
@@ -495,6 +504,15 @@ pub struct Config {
 impl Default for Config {
     fn default() -> Self {
         Self {
+            theme: String::new(),
+            theme_files: vec![
+                "~/.local/state/quickshell/user/generated/terminal/kitty-theme.conf".into(),
+                "~/.cache/wal/colors-kitty.conf".into(),
+                "~/.cache/wallust/colors-kitty.conf".into(),
+                "~/.config/kitty/colors.conf".into(),
+                "~/.config/kitty/themes/matugen.conf".into(),
+            ],
+            leaves_chosen: false,
             animation: crate::anim::DEFAULT_NAME.into(),
             bonsai_form: FormChoice::default(),
             bonsai_leaves: LeavesChoice::default(),
@@ -707,12 +725,17 @@ pub fn load(dir: Option<&Path>) -> (Config, Option<String>) {
 }
 
 /// Write `key = value` into the config, creating it if needed.
+pub fn set_key(dir: &Path, key: &str, value: &str) -> std::io::Result<PathBuf> {
+    set_keys(dir, &[(key, value.to_string())])
+}
+
+/// Write several top-level settings into the config, creating it if needed.
 ///
 /// Edits the file as text so comments and every key left at its default
 /// survive; reserialising the parsed config would discard both. A trailing
-/// comment on the line being replaced is the one thing this loses.
-pub fn set_key(dir: &Path, key: &str, value: &str) -> std::io::Result<PathBuf> {
-    use std::io::ErrorKind;
+/// comment on a line being replaced is the one thing this loses.
+pub fn set_keys(dir: &Path, settings: &[(&str, String)]) -> std::io::Result<PathBuf> {
+    use std::io::{Error, ErrorKind};
 
     std::fs::create_dir_all(dir)?;
     let path = dir.join("config.toml");
@@ -722,35 +745,151 @@ pub fn set_key(dir: &Path, key: &str, value: &str) -> std::io::Result<PathBuf> {
         Err(e) if e.kind() == ErrorKind::NotFound => String::new(),
         Err(e) => return Err(e),
     };
+    let out = rewrite(&existing, settings);
 
-    // The key itself, not another that begins with it: `live` must not take
-    // over the `live_interval` line.
-    let assigns = |line: &str| {
-        line.trim_start()
-            .strip_prefix(key)
-            .is_some_and(|rest| rest.trim_start().starts_with('='))
-    };
-
-    let setting = format!("{key} = {value}");
-    let mut replaced = false;
-    let mut out = String::with_capacity(existing.len() + setting.len() + 1);
-
-    for line in existing.lines() {
-        if !replaced && assigns(line) {
-            out.push_str(&setting);
-            replaced = true;
-        } else {
-            out.push_str(line);
-        }
-        out.push('\n');
-    }
-    if !replaced {
-        out.push_str(&setting);
-        out.push('\n');
+    // A file that reads must go on reading. One already broken is its owner's
+    // to mend, and still takes the setting.
+    if toml::from_str::<Config>(&existing).is_ok()
+        && let Err(e) = toml::from_str::<Config>(&out)
+    {
+        return Err(Error::new(
+            ErrorKind::InvalidData,
+            format!(
+                "{} was left alone, as writing to it would break it: {}",
+                path.display(),
+                e.message()
+            ),
+        ));
     }
 
     std::fs::write(&path, out)?;
     Ok(path)
+}
+
+/// `text` with each setting in place of the line that made it, or added where
+/// a top-level key can still go: above the first table.
+fn rewrite(text: &str, settings: &[(&str, String)]) -> String {
+    // The key itself, not another that begins with it: `live` must not take
+    // over the `live_interval` line.
+    let assigns = |line: &str, key: &str| {
+        line.trim_start()
+            .strip_prefix(key)
+            .is_some_and(|rest| rest.trim_start().starts_with('='))
+    };
+    let mut done = vec![false; settings.len()];
+    let mut out = String::with_capacity(text.len() + settings.len() * 32);
+    let add_missing = |out: &mut String, done: &mut [bool]| {
+        for ((key, value), done) in settings.iter().zip(done) {
+            if !*done {
+                *done = true;
+                out.push_str(&format!("{key} = {value}\n"));
+            }
+        }
+    };
+
+    let mut lines = text.lines();
+    let mut in_table = false;
+    while let Some(line) = lines.next() {
+        if !in_table && line.trim_start().starts_with('[') {
+            if done.contains(&false) {
+                add_missing(&mut out, &mut done);
+                out.push('\n');
+            }
+            in_table = true;
+        }
+        // Below a table a key of the same name is the table's own.
+        if in_table {
+            out.push_str(line);
+            out.push('\n');
+            continue;
+        }
+
+        // One setting, with every line its value runs on to.
+        let mut whole = vec![line];
+        let mut open = Open::default();
+        open.read(line);
+        while open.unfinished() {
+            let Some(next) = lines.next() else { break };
+            open.read(next);
+            whole.push(next);
+        }
+
+        let found = settings
+            .iter()
+            .enumerate()
+            .position(|(i, (key, _))| !done[i] && assigns(line, key));
+        match found {
+            Some(i) => {
+                done[i] = true;
+                let (key, value) = &settings[i];
+                out.push_str(&format!("{key} = {value}\n"));
+            }
+            None => {
+                for line in whole {
+                    out.push_str(line);
+                    out.push('\n');
+                }
+            }
+        }
+    }
+    if !in_table {
+        add_missing(&mut out, &mut done);
+    }
+    out
+}
+
+/// What of a TOML value is still open at the end of a line.
+#[derive(Default)]
+struct Open {
+    brackets: i32,
+    /// The quotes a many-lined string will be closed by.
+    string: Option<&'static str>,
+}
+
+impl Open {
+    fn unfinished(&self) -> bool {
+        self.brackets > 0 || self.string.is_some()
+    }
+
+    fn read(&mut self, line: &str) {
+        const LONG: [&str; 2] = [r#"""""#, "'''"];
+
+        let mut rest = line;
+        loop {
+            if let Some(quotes) = self.string {
+                let Some(end) = rest.find(quotes) else { return };
+                rest = &rest[end + quotes.len()..];
+                self.string = None;
+            }
+            if let Some(quotes) = LONG.into_iter().find(|q| rest.starts_with(q)) {
+                self.string = Some(quotes);
+                rest = &rest[quotes.len()..];
+                continue;
+            }
+            let Some(c) = rest.chars().next() else { return };
+            rest = &rest[c.len_utf8()..];
+            match c {
+                '#' => return,
+                '[' | '{' => self.brackets += 1,
+                ']' | '}' => self.brackets -= 1,
+                // Skip a string, so what is inside it is not counted.
+                '"' | '\'' => {
+                    let mut chars = rest.char_indices();
+                    let mut end = rest.len();
+                    while let Some((i, s)) = chars.next() {
+                        if s == '\\' && c == '"' {
+                            chars.next();
+                        } else if s == c {
+                            end = i + 1;
+                            break;
+                        }
+                    }
+                    rest = &rest[end..];
+                }
+                _ => {}
+            }
+        }
+    }
 }
 
 #[cfg(test)]
@@ -783,6 +922,42 @@ mod tests {
         assert_eq!(out.matches("style =").count(), 1, "duplicated: {out}");
 
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_new_key_goes_above_the_first_table_and_a_tables_key_is_left_alone() {
+        let text = "fps = 8\n\n[[custom]]\nlabel = \"Me\"\nvalue = \"here\"\n";
+        let out = rewrite(text, &[("value", "\"#ffffff\"".to_string())]);
+        assert!(
+            out.find("value = \"#ffffff\"") < out.find("[[custom]]"),
+            "{out}"
+        );
+        assert!(out.contains("value = \"here\""), "{out}");
+        let cfg: Config = toml::from_str(&out).unwrap();
+        assert_eq!(cfg.custom.len(), 1);
+    }
+
+    #[test]
+    fn replacing_a_value_written_over_several_lines_takes_all_of_them() {
+        let text = r##"gradient = [
+  "#000000", # [ a bracket in a comment
+  "#111111",
+]
+footer = """
+[not a table]
+"""
+fps = 8
+"##;
+        let settings = [
+            ("gradient", "[\"#ffffff\"]".to_string()),
+            ("fps", "9".to_string()),
+        ];
+        let out = rewrite(text, &settings);
+        assert!(!out.contains("#111111"), "{out}");
+        assert!(out.contains("[not a table]"), "{out}");
+        let cfg: Config = toml::from_str(&out).unwrap();
+        assert_eq!(cfg.fps, 9.0);
+        assert_eq!(out.matches("fps =").count(), 1, "{out}");
     }
 
     #[test]

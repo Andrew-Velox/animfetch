@@ -13,6 +13,20 @@ use crate::config::{ArtColor, BorderRender, Choice, ColorSource, Config, InfoSty
 pub struct Args {
     pub animation: Option<String>,
     pub bonsai_form: Option<FormChoice>,
+    /// A colour theme for this run, or to keep with `--save`.
+    pub theme: Option<String>,
+    /// `animfetch theme`, with the name after it if one was given.
+    pub theme_command: Option<Option<String>>,
+    pub list_themes: bool,
+    /// A preset for this run, or to keep with `--save`.
+    pub preset: Option<String>,
+    /// `animfetch presets`, with the name after it if one was given.
+    pub preset_command: Option<Option<String>>,
+    pub list_presets: bool,
+    /// Keep the look in use as a preset of this name.
+    pub save_preset: Option<String>,
+    /// Something to say once a pin has set the screen up.
+    pub note: Option<String>,
     pub bonsai_leaves: Option<LeavesChoice>,
     pub bonsai_seed: Option<u32>,
     pub fps: Option<f32>,
@@ -47,6 +61,8 @@ pub struct Args {
 }
 
 /// What the command line comes to.
+// Made once a run and taken apart at once, so its size costs nothing.
+#[allow(clippy::large_enum_variant)]
 pub enum Parsed {
     Run(Args),
     Help,
@@ -58,6 +74,18 @@ type Argv<'a> = &'a mut dyn Iterator<Item = String>;
 /// The word after `flag`, or why there is not one.
 fn value(argv: Argv<'_>, flag: &str, needs: &str) -> Result<String, String> {
     argv.next().ok_or_else(|| format!("{flag} needs {needs}"))
+}
+
+/// The name that may follow `command`, which ends the line.
+fn last_word(argv: Argv<'_>, command: &str) -> Result<Option<String>, String> {
+    let name = argv.next();
+    if let Some(extra) = name.as_ref().filter(|n| n.starts_with('-')) {
+        return Err(format!("options go before `{command}`: {extra}"));
+    }
+    if argv.next().is_some() {
+        return Err(format!("{command} takes one name"));
+    }
+    Ok(name)
 }
 
 fn number<T: FromStr>(argv: Argv<'_>, flag: &str, needs: &str) -> Result<T, String> {
@@ -120,6 +148,15 @@ impl Args {
                 "--border-render" => {
                     args.border_render = Some(choice(argv, "--border-render", "border mode")?);
                 }
+                "theme" => args.theme_command = Some(last_word(argv, &arg)?),
+                "presets" | "preset" => args.preset_command = Some(last_word(argv, &arg)?),
+                "--theme" => args.theme = Some(value(argv, "--theme", "a theme name")?),
+                "--preset" => args.preset = Some(value(argv, "--preset", "a preset name")?),
+                "--list-themes" => args.list_themes = true,
+                "--list-presets" => args.list_presets = true,
+                "--save-preset" => {
+                    args.save_preset = Some(value(argv, "--save-preset", "a name for it")?);
+                }
                 "--set" => args.set = Some(value(argv, "--set", "an animation name")?),
                 "-a" | "--animation" => {
                     args.animation = Some(value(argv, "--animation", "a name")?);
@@ -178,6 +215,9 @@ impl Args {
 
     /// Lay these overrides over the config.
     pub fn apply(&self, cfg: &mut Config) {
+        if let Some(name) = &self.theme {
+            cfg.theme = theme_setting(name).to_string();
+        }
         if let Some(name) = &self.animation {
             cfg.animation = name.clone();
         }
@@ -185,6 +225,7 @@ impl Args {
             cfg.bonsai_form = v;
         }
         if let Some(v) = self.bonsai_leaves {
+            cfg.leaves_chosen = true;
             cfg.bonsai_leaves = v;
         }
         if let Some(v) = self.bonsai_seed {
@@ -257,6 +298,9 @@ impl Args {
     /// and its TOML value, in the order the config file lists them.
     pub fn saved(&self) -> Vec<(&'static str, String)> {
         let mut out = Vec::new();
+        if let Some(v) = &self.theme {
+            out.push(("theme", format!("{:?}", theme_setting(v))));
+        }
         if let Some(v) = &self.animation {
             out.push(("animation", format!("{v:?}")));
         }
@@ -334,10 +378,21 @@ impl Args {
     }
 }
 
+/// What the config holds for the theme called `name`.
+pub fn theme_setting(name: &str) -> &str {
+    if name == crate::theme::NONE {
+        ""
+    } else {
+        name
+    }
+}
+
 pub const HELP: &str = "\
 animfetch: animated system fetch with a live prompt
 
 Usage: animfetch [OPTIONS]
+       animfetch [OPTIONS] theme [NAME]
+       animfetch [OPTIONS] presets [NAME]
 
 Modes:
       --pin               Pin the fetch above your own shell and keep animating
@@ -346,6 +401,25 @@ Modes:
   -1, --once              Print one static frame and exit
   (default)               Interactive: fetch pinned above, animfetch's own
                           prompt below
+
+Colour themes, for the whole terminal with the fetch to match:
+  theme                   Choose one from a list, previewed live: move with the
+                          arrows or the mouse, Enter or click to keep it
+  theme <NAME>            Keep NAME; `theme auto` follows your desktop's
+                          colours as they change, `theme default` goes back to
+                          your terminal's own
+      --theme <NAME>      Use NAME for this run (with --save, keep it). The
+                          terminal keeps the colours until `theme default`
+      --list-themes       List the themes (* = the one in use)
+
+Presets, a whole look under one name (art, layout, colours):
+  presets                 Choose one from a list, previewed live
+  presets <NAME>          Keep NAME: its settings are written to config.toml
+      --preset <NAME>     Use NAME for this run only (with --save, keep it)
+      --list-presets      List the presets (* = the one your config holds)
+      --save-preset <NAME>
+                          Keep the look you have as a preset of your own (the
+                          list can do it too: `+ save mine`)
 
 Animations:
   -a, --animation <NAME>  Use NAME for this run only
@@ -427,6 +501,8 @@ While running:
 
 Config: ~/.config/animfetch/config.toml
 Art:    ~/.config/animfetch/anim/<name>/*.txt
+Themes: ~/.config/animfetch/themes/<name>.toml
+Presets: ~/.config/animfetch/presets/<name>.toml
 ";
 
 #[cfg(test)]
@@ -514,6 +590,51 @@ mod tests {
         assert!(toml::from_str::<Config>("bonsai_form = \"oak\"").is_err());
         assert!(err(&["--form", "oak"]).starts_with("unknown bonsai form: oak"));
         assert_eq!(err(&["--seed", "-1"]), "not a number: -1");
+    }
+
+    #[test]
+    fn the_theme_and_preset_commands_and_flags() {
+        assert_eq!(run(&["theme"]).theme_command, Some(None));
+        assert_eq!(run(&["presets"]).preset_command, Some(None));
+        assert_eq!(
+            run(&["--fps", "20", "theme", "nord"]).theme_command,
+            Some(Some("nord".to_string()))
+        );
+        assert_eq!(
+            run(&["preset", "zen"]).preset_command,
+            Some(Some("zen".to_string()))
+        );
+        assert_eq!(run(&["--theme", "nord"]).theme.as_deref(), Some("nord"));
+        assert_eq!(run(&["--preset", "zen"]).preset.as_deref(), Some("zen"));
+        assert!(run(&["--list-themes"]).list_themes);
+        assert!(run(&["--list-presets"]).list_presets);
+        assert_eq!(
+            run(&["--save-preset", "mine"]).save_preset.as_deref(),
+            Some("mine")
+        );
+        assert_eq!(err(&["--save-preset"]), "--save-preset needs a name for it");
+        assert_eq!(err(&["theme", "--pin"]), "options go before `theme`: --pin");
+        assert_eq!(err(&["presets", "zen", "sakura"]), "presets takes one name");
+        assert_eq!(err(&["--theme"]), "--theme needs a theme name");
+        assert_eq!(err(&["--preset"]), "--preset needs a preset name");
+        // One tried on is something to look at, so it replaces a pin.
+        assert_eq!(
+            run(&["--pin", "--theme", "nord"]).existing_pin(),
+            crate::pin::Existing::Replace
+        );
+    }
+
+    #[test]
+    fn a_theme_is_applied_and_saved_and_default_means_none() {
+        let mut cfg = Config::default();
+        run(&["--theme", "nord"]).apply(&mut cfg);
+        assert_eq!(cfg.theme, "nord");
+        run(&["--theme", "default"]).apply(&mut cfg);
+        assert_eq!(cfg.theme, "");
+        assert_eq!(
+            run(&["--theme", "default"]).saved(),
+            vec![("theme", "\"\"".to_string())]
+        );
     }
 
     #[test]

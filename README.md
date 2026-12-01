@@ -213,6 +213,81 @@ status is-interactive; and type -q animfetch; and animfetch --pin
 The guards keep it out of scripts and `scp`, which break on unexpected output.
 Never use bare `animfetch` here, since it waits for input.
 
+## Themes
+
+Colour themes for the whole terminal, with the fetch to match.
+
+```sh
+animfetch theme                  # pick one, previewed live
+animfetch theme auto             # follow your desktop's colours
+animfetch theme nord             # keep one by name
+animfetch theme default          # back to your terminal's own colours
+animfetch --list-themes
+```
+
+`animfetch theme` recolours the terminal as you move through the list with the
+arrows or the mouse: background, text and the sixteen terminal colours, shown by
+the fetch above and a sample below it. `Enter` or a click keeps the one shown;
+`Esc` puts your colours back.
+
+`auto`, first on the list, follows your desktop. It takes the terminal colours
+a theming tool generated (matugen with Quickshell, pywal, wallust, or whatever
+`theme_files` points at), dresses the fetch from the palette file as
+`--palette` does, and picks the leaf colour nearest the accent. A pinned fetch
+changes when those files do, so a new wallpaper recolours it by itself.
+
+The other themes are `catppuccin-mocha`, `catppuccin-latte`, `dracula`, `nord`,
+`gruvbox-dark`, `gruvbox-light`, `tokyo-night`, `rose-pine`, `everforest`,
+`solarized-dark`, `solarized-light` and `kanagawa`. Their colours are those of
+[kitty-themes](https://github.com/kovidgoyal/kitty-themes); each file in
+`assets/themes` names whose they are.
+
+Keeping one writes `theme = "<name>"` to the config. animfetch then sends the
+colours to each terminal it draws on, so the shell startup line above is what
+colours new terminals. It changes no terminal's settings files. A theme also
+sets the fetch's `accent`, `value`, `gradient` and leaf colour, over what the
+config says; `--palette` and `--leaves` still win for a run.
+
+Anything else that recolours open terminals, such as a wallpaper tool, will
+override a fixed theme there until animfetch draws on a new one. That is what
+`auto` is for.
+
+Your own go in `~/.config/animfetch/themes/<name>.toml`: copy one from
+`assets/themes`.
+
+## Presets
+
+A preset is a whole look: animation, info layout, colours and borders.
+
+```sh
+animfetch presets                # pick one, previewed live
+animfetch presets sakura         # keep one by name
+animfetch --preset zen --pin     # try one, changing nothing
+animfetch --list-presets
+animfetch --save-preset evening  # keep the look you have now
+```
+
+The presets are `classic`, `zen`, `sakura`, `momiji`, `autumn`, `lavender`,
+`midnight`, `ocean`, `ember`, `dragon`, `mono` and `wallpaper` (a bonsai
+coloured by your desktop palette).
+
+To keep the look you have, choose `+ save mine` at the head of the list and
+give it a name (small letters, digits, `-` and `_`), or use `--save-preset`.
+It joins the list. Saving a name of your own again replaces it, and deleting its
+file takes it off.
+
+Keeping a preset writes its settings into `config.toml`, replacing those of the
+same names, and leaves the rest of the file as it was. What was there before is
+copied to `config.toml.before-preset`. The settings are ordinary ones, so you
+can change any of them afterwards. A colour theme, if you have one, stays on
+top of a preset.
+
+Your own go in `~/.config/animfetch/presets/<name>.toml`, using the same keys
+as the config. A preset can set only how the fetch looks (`animation`, `style`,
+`art`, `art_color`, `info_style`, `icons`, `color`, `gray`, `color_source`,
+`accent`, `value`, `gradient`, `gradient_scroll`, `fps`, `gap`, the `bonsai_`
+and `border_` keys) and a `description`. It cannot add rows or run commands.
+
 ## Interactive mode keys
 
 | Key | Action |

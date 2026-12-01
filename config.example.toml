@@ -4,6 +4,21 @@
 # leave out keeps its default, and an unreadable file falls back to defaults
 # with a warning rather than refusing to start.
 
+# A colour theme for the whole terminal, with the fetch to match:
+# `animfetch --list-themes` names them, `animfetch theme` previews them. Empty is
+# none. While set it wins over `accent`, `value`, `gradient`, `color_source` and
+# the leaf colour below.
+# "auto" follows your desktop's colours, read from the first of these kitty
+# colour files that exists.
+theme = ""
+theme_files = [
+  "~/.local/state/quickshell/user/generated/terminal/kitty-theme.conf",
+  "~/.cache/wal/colors-kitty.conf",
+  "~/.cache/wallust/colors-kitty.conf",
+  "~/.config/kitty/colors.conf",
+  "~/.config/kitty/themes/matugen.conf",
+]
+
 # Animation to play. `animfetch --list` shows what is available, and
 # `animfetch --set <name>` rewrites this line for you.
 # "cat-run" is built into the binary; a directory of the same name overrides it.

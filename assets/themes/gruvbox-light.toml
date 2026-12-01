@@ -1,0 +1,19 @@
+# Colours from Gruvbox by Pavel Pertsev (MIT), as in kovidgoyal/kitty-themes.
+description = "Gruvbox on warm paper"
+
+background = "#fbf1c7"
+foreground = "#3c3836"
+cursor = "#665c54"
+selection_background = "#d65d0e"
+selection_foreground = "#3c3836"
+# black red green yellow blue magenta cyan white, then the bright ones
+colors = [
+  "#ebdbb2", "#cc241d", "#98971a", "#d79921", "#458588", "#b16286", "#689d6a", "#7c6f64",
+  "#928374", "#9d0006", "#79740e", "#b57614", "#076678", "#8f3f71", "#427b58", "#282828",
+]
+
+# What the fetch itself wears.
+accent = "#458588"
+value = "#3c3836"
+gradient = ["#cc241d", "#d79921", "#458588"]
+leaves = "autumn"

@@ -1,0 +1,19 @@
+# Colours from Solarized by Ethan Schoonover (MIT), as in kovidgoyal/kitty-themes.
+description = "Solarized, the dark one"
+
+background = "#002b36"
+foreground = "#839496"
+cursor = "#708183"
+selection_background = "#073642"
+selection_foreground = "#93a1a1"
+# black red green yellow blue magenta cyan white, then the bright ones
+colors = [
+  "#002731", "#d01b24", "#728905", "#a57705", "#2075c7", "#c61b6e", "#259185", "#e9e2cb",
+  "#001e26", "#bd3612", "#465a61", "#52676f", "#708183", "#5856b9", "#81908f", "#fcf4dc",
+]
+
+# What the fetch itself wears.
+accent = "#2075c7"
+value = "#839496"
+gradient = ["#259185", "#2075c7", "#c61b6e"]
+leaves = "juniper"

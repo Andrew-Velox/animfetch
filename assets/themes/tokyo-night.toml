@@ -1,0 +1,19 @@
+# Colours from Tokyo Night by Folke Lemaitre (MIT), as in kovidgoyal/kitty-themes.
+description = "Neon blues of a city at night"
+
+background = "#1a1b26"
+foreground = "#c0caf5"
+cursor = "#c0caf5"
+selection_background = "#283457"
+selection_foreground = "#c0caf5"
+# black red green yellow blue magenta cyan white, then the bright ones
+colors = [
+  "#15161e", "#f7768e", "#9ece6a", "#e0af68", "#7aa2f7", "#bb9af7", "#7dcfff", "#a9b1d6",
+  "#414868", "#ff899d", "#9fe044", "#faba4a", "#8db0ff", "#c7a9ff", "#a4daff", "#c0caf5",
+]
+
+# What the fetch itself wears.
+accent = "#7aa2f7"
+value = "#c0caf5"
+gradient = ["#bb9af7", "#7aa2f7", "#7dcfff"]
+leaves = "sky"
