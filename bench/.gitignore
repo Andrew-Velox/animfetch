@@ -1,0 +1,5 @@
+# Scratch builds and the harness's own binary.
+.work/
+__pycache__/
+# The saved binaries. `ab` needs them locally; they do not belong in history.
+results/*/bin/

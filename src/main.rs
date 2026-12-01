@@ -11,6 +11,8 @@
 //! - [`modes`], [`pin`], [`prompt`], [`term`]: running it
 
 mod anim;
+#[cfg(test)]
+mod bench;
 mod border;
 mod cli;
 mod color;
